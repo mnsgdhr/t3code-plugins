@@ -1,3 +1,4 @@
+import { groupChatTitle } from "./groupChatTitle";
 import {
   type ContextMenuSource,
   type EnvironmentId,
@@ -104,7 +105,7 @@ export function SidebarGroupChatSection(props: SidebarGroupChatSectionProps) {
           )}
           <UsersIcon className="size-3.5 shrink-0 text-pivot-accent" />
           <span className="truncate">
-            <T>Group discussion</T>
+            <T>Group chat</T>
           </span>
           {props.chats.length > 0 ? (
             <span className="ml-0.5 rounded bg-sidebar-control-surface px-1 text-3xs text-sidebar-foreground/80">
@@ -182,7 +183,7 @@ export function SidebarGroupChatSection(props: SidebarGroupChatSectionProps) {
                               : "bg-muted-foreground/45",
                       )}
                     />
-                    <span className="truncate">{chat.title}</span>
+                    <span className="truncate">{groupChatTitle(chat, gt)}</span>
                   </span>
                   <span className="shrink-0 text-3xs text-sidebar-muted-foreground">
                     <T>

@@ -1,3 +1,9 @@
+# v0.1.4 · Standalone Smart Router settings
+
+- Smart Router now shows its settings when installed without Provider Controls. The five featured plugins work together without adding a sixth plugin.
+- New group chats use the interface language in the sidebar, chat picker and panel tab. Existing messages retain their original text.
+- Use a clean upstream v0.1.14 checkout or uninstall the previous selection with its matching installer first. [Upgrade instructions](INSTALL.md)
+
 # v0.1.3 · English and Simplified Chinese
 
 - Switch the plugin controls between English and Simplified Chinese in T3 Code’s language settings. The installer includes the translations for your selection.

@@ -860,7 +860,7 @@ describe("PivotGroupChatService", () => {
         const assertBlocked = (effect: ReturnType<typeof service.startChat>) =>
           Effect.gen(function* () {
             const error = yield* Effect.flip(effect);
-            assert.include(error.message, "讨论尚未启动");
+            assert.include(error.message, "Model verification failed.");
             assert.include(error.message, "claude-opus-4-6");
             assert.include(error.message, "gemini-4-neon");
             assert.include(error.message, "Verification Required");

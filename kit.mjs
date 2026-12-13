@@ -21,7 +21,7 @@ const guard = (ok, message) => {
 };
 const lockName = ".t3code-plugins.json";
 const legacyLockName = ".pivot-kit.json";
-const lockVersion = "0.1.3";
+const lockVersion = "0.1.4";
 
 function active(condition, ids) {
   return (

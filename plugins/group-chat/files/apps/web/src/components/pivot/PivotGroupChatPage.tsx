@@ -1,3 +1,4 @@
+import { groupChatTitle } from "./groupChatTitle";
 import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
 import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
 import { type PivotGroupChatCreateInput } from "@t3tools/contracts";
@@ -127,10 +128,10 @@ export function PivotGroupChatPage() {
             >
               <ArrowLeftIcon className="size-4" />
             </Button>
-            <WorkspaceBreadcrumb ariaLabel={gt`Group discussion`}>
+            <WorkspaceBreadcrumb ariaLabel={gt`Group chat`}>
               <WorkspaceBreadcrumbItem>
                 <WorkspaceBreadcrumbText>
-                  <T>Group discussion</T>
+                  <T>Group chat</T>
                 </WorkspaceBreadcrumbText>
               </WorkspaceBreadcrumbItem>
               {activeChat ? (
@@ -138,7 +139,7 @@ export function PivotGroupChatPage() {
                   <WorkspaceBreadcrumbSeparator />
                   <WorkspaceBreadcrumbItem>
                     <WorkspaceBreadcrumbText className="max-w-64 truncate font-medium text-foreground">
-                      {activeChat.title}
+                      {groupChatTitle(activeChat, gt)}
                     </WorkspaceBreadcrumbText>
                   </WorkspaceBreadcrumbItem>
                 </>

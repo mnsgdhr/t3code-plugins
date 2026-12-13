@@ -168,7 +168,7 @@ const makePivotGroupChatRunner = Effect.gen(function* () {
         Effect.timeoutOption(input.timeout),
         Effect.mapError((cause) =>
           toQuotaAwareRunnerError({
-            prefix: `${input.label}调用失败`,
+            prefix: `${input.label} request failed`,
             detail: cause.detail,
             modelSelection: input.modelSelection,
           }),
@@ -177,20 +177,20 @@ const makePivotGroupChatRunner = Effect.gen(function* () {
 
     if (Option.isNone(resultOpt)) {
       return yield* new PivotGroupChatError({
-        message: `${input.label}超时（超过 ${input.timeout}）。`,
+        message: `${input.label} timed out after ${input.timeout}.`,
         code: "timeout",
       });
     }
     const text = resultOpt.value.transcription.trim();
     if (!text) {
       return yield* new PivotGroupChatError({
-        message: `${input.label}返回了空内容。`,
+        message: `${input.label} returned an empty response.`,
         code: "general",
       });
     }
     if (detectSoftQuotaReply(text)) {
       return yield* toQuotaAwareRunnerError({
-        prefix: `${input.label}额度不足`,
+        prefix: `${input.label} quota exhausted`,
         detail: text,
         modelSelection: input.modelSelection,
       });
@@ -201,7 +201,7 @@ const makePivotGroupChatRunner = Effect.gen(function* () {
     ) {
       const reply = text.replace(/\s+/g, " ").slice(0, 200);
       return yield* new PivotGroupChatError({
-        message: `${input.label}未返回预期的验证结果。模型回复：${reply}`,
+        message: `${input.label} returned an unexpected verification reply. ${reply}`,
       });
     }
     clearSmartRouterQuotaExhausted(
@@ -218,7 +218,7 @@ const makePivotGroupChatRunner = Effect.gen(function* () {
     const { cwd, projectId } = yield* resolveProjectCwd(chat.projectId);
     const participants = [
       ...chat.members,
-      { displayName: "中立监督员", modelSelection: chat.supervisor.modelSelection },
+      { displayName: "Supervisor", modelSelection: chat.supervisor.modelSelection },
     ];
     const selections = Map.groupBy(participants, ({ modelSelection }) =>
       JSON.stringify([modelSelection.instanceId, modelSelection.model, modelSelection.options]),
@@ -228,8 +228,8 @@ const makePivotGroupChatRunner = Effect.gen(function* () {
       (group) =>
         Effect.gen(function* () {
           const { modelSelection } = group[0]!;
-          const labels = group.map(({ displayName }) => displayName).join("、");
-          const label = `${labels}（${modelSelection.instanceId} / ${modelSelection.model}）`;
+          const labels = group.map(({ displayName }) => displayName).join(", ");
+          const label = `${labels} (${modelSelection.instanceId} / ${modelSelection.model})`;
           const token = `PIVOT-${NodeCrypto.randomBytes(6).toString("hex")}`;
           const response = yield* runTextCall({
             cwd,
@@ -247,7 +247,7 @@ const makePivotGroupChatRunner = Effect.gen(function* () {
     const errors = failures.filter((failure) => failure !== null);
     if (errors.length > 0) {
       return yield* new PivotGroupChatError({
-        message: ["模型验证未通过，讨论尚未启动。请检查以下模型后重试。", ...errors].join("\n"),
+        message: ["Model verification failed. Check the models below and retry.", ...errors].join("\n"),
       });
     }
   });

@@ -29,7 +29,9 @@
       : []),
 @@ 649 0 331 group-chat
     case "group-chat":
-      return surface.title ?? resolve(msg("Group chat"));
+      return surface.title === "新群聊"
+        ? resolve(msg("New group chat"))
+        : surface.title ?? resolve(msg("Group chat"));
 @@ 747 0 332 group-chat
     case "group-chat":
       return <Users className="size-3 shrink-0 text-pivot-accent" />;

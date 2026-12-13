@@ -13,7 +13,7 @@
 把下面这段话交给你的编程 Agent。只想装某一个功能，替换 `group-chat` 即可。
 
 ```text
-请从 https://github.com/mnsgdhr/t3code-plugins 的 v0.1.3 版本只安装 group-chat。
+请从 https://github.com/mnsgdhr/t3code-plugins 的 v0.1.4 版本只安装 group-chat。
 先读 INSTALL.md，在独立的上游 v0.1.14 源码副本里预览、安装并验证，
 最后告诉我怎么打开和卸载。不要动现有应用、真实数据、凭据或模型账号。
 ```

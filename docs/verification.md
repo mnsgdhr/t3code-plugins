@@ -1,3 +1,12 @@
+# v0.1.4 · Five-plugin Web walkthrough
+
+Installed only `group-chat smart-router sidebar devlog memory` in a fresh T3 Code v0.1.14 checkout. Ran T3’s Web scenarios against the development server with Replay (dev), fixture projects and local test data. The original five-plugin v0.1.3 selection hid the Smart Router editor. The installer suite now checks the runtime slot with Smart Router alone.
+
+- Switched from English to Simplified Chinese and back. Opened the device tree and created a group discussion. Verified the default chat title and the model verification error in both languages.
+- Opened Smart Router rules and the classifier tab. Changed a rule and saved it. Created a project memory and read it after switching languages.
+- Sent two requests through the Web composer, synced the timeline and checked the exported requirement. The timeline UI follows the language setting. Generated Markdown uses Chinese headings.
+- The replay provider returns fixed text. It cannot echo the random verification token, so the group correctly stopped before discussion. No live multi-model consensus or real quota failover was tested. Existing skills, generated content and some server diagnostics can retain their own language.
+
 # v0.1.3 · Language and screenshot checks
 
 Tested in a separate upstream v0.1.14 checkout with all 14 plugins selected.

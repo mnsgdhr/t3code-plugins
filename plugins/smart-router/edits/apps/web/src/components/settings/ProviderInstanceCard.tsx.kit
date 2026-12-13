@@ -1,0 +1,13 @@
+@@ 916 1 465 smart-router
+    instance.displayName?.trim() ||
+    (instance.driver === "smartRouter" ? gt`Smart Router` : driverOption?.label) ||
+    String(instance.driver);
+@@ 1513 0 467 smart-router
+      ) : runtime ? (
+        <div
+          inert={readOnly}
+          aria-disabled={readOnly || undefined}
+          className={readOnly ? "opacity-50 select-none" : undefined}
+        >
+          {runtime}
+        </div>

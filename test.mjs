@@ -64,6 +64,12 @@ try {
     }
     if (id === "group-chat") assert(Object.values(installed).includes("快速推演"));
     if (id === "smart-router") assert(Object.values(installed).includes("智能路由 · 自动分档"));
+    if (id === "smart-router") {
+      const components = join(dir, "apps/web/src/components/settings");
+      const editor = readFileSync(join(components, "ProviderInstanceCard.tsx"), "utf8");
+      assert.match(editor, /: runtime \? \(/, "Smart Router needs a runtime slot without provider-panel");
+      assert.match(editor, /gt`Smart Router`/);
+    }
     const files = plan.changes.join("\n");
     if (id !== "desktop-mcp") assert(!files.includes("mcp/toolkits/computer"));
     if (id !== "bot") assert(!files.includes("PivotAssistantExecutor.ts"));

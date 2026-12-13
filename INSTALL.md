@@ -4,9 +4,9 @@
 
 ## Scope
 
-Use a trusted development machine. Git, Node 22+ for the installer and Vite+ with the host’s pinned Node version are required. The tested pairing is t3code-plugins v0.1.3 and [upstream v0.1.14](https://github.com/pingdotgg/t3code/tree/c0eed7328db2609e5a535be704e90638aef1c111). A fresh host checkout also works when you already have a desktop app. Leave installed apps, other checkouts, live data, accounts and shell profiles untouched.
+Use a trusted development machine. Git, Node 22+ for the installer and Vite+ with the host’s pinned Node version are required. The tested pairing is t3code-plugins v0.1.4 and [upstream v0.1.14](https://github.com/pingdotgg/t3code/tree/c0eed7328db2609e5a535be704e90638aef1c111). A fresh host checkout also works when you already have a desktop app. Leave installed apps, other checkouts, live data, accounts and shell profiles untouched.
 
-Keep the generated `.t3code-plugins.json` and use the same release for removal. To upgrade from v0.1.0–v0.1.2, install in a fresh source checkout or remove plugins with the original release first. Preserve any local edits. Never delete the lock to bypass a conflict.
+Keep the generated `.t3code-plugins.json` and use the same release for removal. To upgrade from v0.1.0–v0.1.3, install in a fresh source checkout or remove plugins with the original release first. Preserve any local edits. Never delete the lock to bypass a conflict.
 
 ## Interface language
 
@@ -19,7 +19,7 @@ Choose English or Simplified Chinese in T3 Code’s language settings. The insta
 3. Preview and install. Replace `group-chat` with the requested ID. Multiple IDs can be separated by spaces.
 
 ```sh
-git clone --branch v0.1.3 --depth 1 https://github.com/mnsgdhr/t3code-plugins.git
+git clone --branch v0.1.4 --depth 1 https://github.com/mnsgdhr/t3code-plugins.git
 git clone --branch v0.1.14 --depth 1 -c core.autocrlf=false -c core.longpaths=true https://github.com/pingdotgg/t3code.git host
 node t3code-plugins/kit.mjs list
 node t3code-plugins/kit.mjs plan host group-chat
@@ -63,7 +63,7 @@ Removal restores managed source files. It does not erase databases, imported ses
 
 ## 中文安装说明
 
-让 Agent 在空目录按上方命令克隆两个指定版本，替换插件 ID 即可。安装器只需要 Git 和 Node，运行宿主还需要 Vite+。第一次安装固定为上游 v0.1.14，已有应用无需卸载。保留安装器生成的 `.t3code-plugins.json`，用同一版本的安装器增删插件。从 v0.1.0 至 v0.1.2 升级时，请使用新副本，或先用原版本卸载。遇到本地修改冲突请另外建干净副本，切勿覆盖自己的改动。
+让 Agent 在空目录按上方命令克隆两个指定版本，替换插件 ID 即可。安装器只需要 Git 和 Node，运行宿主还需要 Vite+。第一次安装固定为上游 v0.1.14，已有应用无需卸载。保留安装器生成的 `.t3code-plugins.json`，用同一版本的安装器增删插件。从 v0.1.0 至 v0.1.3 升级时，请使用新副本，或先用原版本卸载。遇到本地修改冲突请另外建干净副本，切勿覆盖自己的改动。
 
 从 `host` 目录执行 `vp i --frozen-lockfile` 和 `vp run dev`，在本机打开终端打印的配对链接，不要分享链接。只需检查构建时，在安装依赖后从 `host/apps/web` 执行 `vp run build`。变更前先停掉自己启动的开发进程。移除插件仅还原源码，不删除导入历史、数据库、下载模型或外部授权。
 

@@ -635,7 +635,8 @@
     },
     "apps/web/src/components/settings/ProviderInstanceCard.tsx": {
       "edits": [
-        "plugins/provider-panel/edits/apps/web/src/components/settings/ProviderInstanceCard.tsx.kit"
+        "plugins/provider-panel/edits/apps/web/src/components/settings/ProviderInstanceCard.tsx.kit",
+        "plugins/smart-router/edits/apps/web/src/components/settings/ProviderInstanceCard.tsx.kit"
       ]
     },
     "apps/web/src/components/settings/ProviderSettingsPanel.environment.browser.test.tsx": {
@@ -990,6 +991,10 @@
     "apps/web/src/state/routerMessages.ts": {
       "source": "plugins/smart-router/files/apps/web/src/state/routerMessages.ts",
       "when": "smart-router"
+    },
+    "apps/web/src/components/pivot/groupChatTitle.ts": {
+      "source": "plugins/group-chat/files/apps/web/src/components/pivot/groupChatTitle.ts",
+      "when": "group-chat"
     }
   }
 }

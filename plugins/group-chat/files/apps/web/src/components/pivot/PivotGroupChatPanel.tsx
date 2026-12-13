@@ -1,3 +1,4 @@
+import { groupChatTitle } from "./groupChatTitle";
 import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
 import { scopeThreadRef } from "@t3tools/client-runtime/environment";
 import { formatAttachmentSize } from "@t3tools/client-runtime/state/attachments";
@@ -120,6 +121,18 @@ function formatReportForMainThread(
   return lines.join("\n");
 }
 
+function groupChatError(message: string, gt: ReturnType<typeof useGT>) {
+  const [title, ...details] = message.split("\n");
+  if (title !== "Model verification failed. Check the models below and retry.") return message;
+  const lines = details.map((line) => {
+    const [source, reply] = line.split(" returned an unexpected verification reply. ", 2);
+    if (!source || reply === undefined) return line;
+    const models = source.replace(/\bSupervisor(?= \()/, gt`Supervisor`);
+    return gt`${{ models }} returned an unexpected verification reply. ${{ reply }}`;
+  });
+  return [gt`Model verification failed. Check the models below and retry.`, ...lines].join("\n");
+}
+
 function formatSpeakerStatus(chat: PivotGroupChatDetail, gt: ReturnType<typeof useGT>): string {
   const activeIds = chat.activeSpeakerMemberIds;
   if (chat.status === "synthesizing" || activeIds.includes("synthesizer")) {
@@ -157,7 +170,7 @@ function buildClientFallbackTranscript(
   gt: ReturnType<typeof useGT>,
 ): string {
   const lines = [
-    `# ${gt`Discussion transcript`} · ${chat.title}`,
+    `# ${gt`Discussion transcript`} · ${groupChatTitle(chat, gt)}`,
     "",
     `- ${gt`Topic`} · ${chat.topic || gt`Unspecified`}`,
     `- ${gt`Rounds`} · ${chat.currentRound}/${chat.maxRounds}`,
@@ -1228,7 +1241,7 @@ export function PivotGroupChatPanel(props: PivotGroupChatPanelProps) {
                 <option value="">{gt`+ New group chat`}</option>
                 {chats.map((chat) => (
                   <option key={chat.chatId} value={chat.chatId}>
-                    {chat.title} ({chat.currentRound}/{chat.maxRounds})
+                    {groupChatTitle(chat, gt)} ({chat.currentRound}/{chat.maxRounds})
                   </option>
                 ))}
               </select>
@@ -1390,7 +1403,7 @@ export function PivotGroupChatPanel(props: PivotGroupChatPanelProps) {
                         className="flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg border border-border/70 bg-card/50 px-3 py-2 text-left text-xs transition hover:border-primary/45 hover:bg-card"
                       >
                         <div className="min-w-0 flex-1">
-                          <div className="truncate font-medium text-foreground">{chat.title}</div>
+                          <div className="truncate font-medium text-foreground">{groupChatTitle(chat, gt)}</div>
                           {chat.topic ? (
                             <div className="truncate text-2xs text-muted-foreground">
                               {chat.topic}
@@ -1443,7 +1456,7 @@ export function PivotGroupChatPanel(props: PivotGroupChatPanelProps) {
                       >
                         <div className="flex w-full items-center justify-between gap-2">
                           <span className="truncate text-sm font-medium text-foreground">
-                            {chat.title}
+                            {groupChatTitle(chat, gt)}
                           </span>
                           <Badge variant="outline" size="sm">
                             <T>Round <Var>{chat.currentRound}</Var>/<Var>{chat.maxRounds}</Var></T>
@@ -1547,7 +1560,7 @@ export function PivotGroupChatPanel(props: PivotGroupChatPanelProps) {
                     role="alert"
                     className="rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-xs break-words whitespace-pre-wrap text-destructive"
                   >
-                    {actionError.message}
+                    {groupChatError(actionError.message, gt)}
                   </div>
                 ) : null}
 
