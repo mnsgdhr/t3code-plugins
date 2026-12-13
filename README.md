@@ -1,18 +1,16 @@
 ![t3code-plugins. Pick a feature. Ask your agent to install it.](docs/images/t3code-plugins.svg)
 
-[简体中文](README.zh-CN.md) · [Install with an agent](INSTALL.md) · [Screenshots](docs/gallery.md) · [What’s new vs upstream?](docs/upstream.md) · [Verification](docs/verification.md) · [Release notes](https://github.com/mnsgdhr/t3code-plugins/releases)
+[简体中文](README.zh-CN.md) · [Install with an agent](INSTALL.md) · [Gallery](docs/gallery.md) · [What’s new vs upstream?](docs/upstream.md) · [Verification](docs/verification.md) · [Release notes](https://github.com/mnsgdhr/t3code-plugins/releases)
 
 **Independent, unofficial source plugins for T3 Code v0.1.14.** No affiliation with or endorsement by T3 Tools, Inc. Early preview for a local source checkout. Many plugin controls are in Chinese.
 
-# t3code-plugins · 14 unofficial plugins for T3 Code
+<a id="pick-a-plugin"></a>
 
-## Let your agents review the same change
+# t3code-plugins · 7 new features and 7 upstream enhancements
 
-Ask Codex and Claude Code to investigate a regression. Give them the same thread, cap the discussion at two rounds, then ask a supervisor to summarize what they agree on and what still needs a test.
+**Featured plugins**　[Agent Council](#group-chat) · [Smart Router](#smart-router) · [Device Tree](#sidebar) · [Project Timeline](#devlog) · [Memory & Skills](#memory) · [9 more plugins](#more)
 
-[![Select three agents, a supervisor and a discussion mode](docs/images/group-chat.png)](plugins/group-chat/)
-
-**Copy this to your coding agent**
+Give this to your coding agent. Replace `group-chat` with any plugin ID to install just that feature.
 
 ```text
 Install only group-chat from https://github.com/mnsgdhr/t3code-plugins at v0.1.2.
@@ -21,32 +19,135 @@ the changes, install, verify and tell me how to start it and undo it.
 Leave my installed app, data, credentials and provider accounts alone.
 ```
 
-Replace `group-chat` with any ID below. For a first try without model calls, start with [Device Tree](plugins/sidebar/) or [Sketch Attachments](plugins/whiteboard/).
+Recorded in Chromium with sample data and scripted replies. [Browse stills without animation](docs/gallery.md).
 
-## Pick a plugin
+<a id="group-chat"></a>
 
-| Plugin | What it does |
+## 01　[Agent Council](plugins/group-chat/)
+
+**New feature** · `group-chat`
+
+How would three agents prevent duplicate payments? Give 2–6 agents the same problem, choose a supervisor and limit the number of rounds. Export the discussion as Markdown.
+
+<p align="center">
+  <img src="docs/images/group-chat.gif" alt="Switch models, set a six-round limit and inspect the example discussion.">
+</p>
+
+Switch models, set a six-round limit and inspect the example discussion.
+
+<details>
+<summary>Screenshot · Three agents review webhook retries</summary>
+
+![Three agents review webhook retries](docs/images/group-chat.png)
+
+</details>
+
+<a id="smart-router"></a>
+
+## 02　[Smart Router](plugins/smart-router/)
+
+**New feature** · `smart-router`
+
+Keep a small model for routine edits and a stronger one for architecture reviews. The router picks a tier each turn. Set primary and backup models, reasoning effort and quota fallback.
+
+<p align="center">
+  <img src="docs/images/smart-router.gif" alt="Change a tier’s model and reasoning effort, then restore recommendations.">
+</p>
+
+Change a tier’s model and reasoning effort, then restore recommendations.
+
+<details>
+<summary>Screenshot · Routing rules and automatic escalation</summary>
+
+![Routing rules and automatic escalation](docs/images/smart-router.png)
+
+</details>
+
+<a id="sidebar"></a>
+
+## 03　[Device Tree](plugins/sidebar/)
+
+**Upstream enhancement** · `sidebar`
+
+T3 Code groups projects by repository or path. This view adds **Device → Agent → Project → Thread** so you can find a local review while a build runs on another machine.
+
+<p align="center">
+  <img src="docs/images/sidebar.gif" alt="Collapse a project, an agent and a machine, then reopen each level.">
+</p>
+
+Collapse a project, an agent and a machine, then reopen each level.
+
+<details>
+<summary>Screenshot · Two machines with project and thread branches</summary>
+
+![Two machines with project and thread branches](docs/images/sidebar.png)
+
+</details>
+
+<a id="devlog"></a>
+
+## 04　[Project Timeline](plugins/devlog/)
+
+**New feature** · `devlog`
+
+Follow a checkout feature from its first request to rollout. Group related conversations into requirement cards, inspect the steps and jump back to the source thread.
+
+<p align="center">
+  <img src="docs/images/devlog.gif" alt="Hover over three cards to inspect verification, retries and release steps.">
+</p>
+
+Hover over three cards to inspect verification, retries and release steps.
+
+<details>
+<summary>Screenshot · Six requirements on a checkout timeline</summary>
+
+![Six requirements on a checkout timeline](docs/images/devlog.png)
+
+</details>
+
+<a id="memory"></a>
+
+## 05　[Memory & Skills](plugins/memory/)
+
+**New feature** · `memory`
+
+Find the fix for a recurring webhook failure across past threads. Review extracted notes, recall relevant context and turn a proven fix into a reusable skill.
+
+<p align="center">
+  <img src="docs/images/memory.gif" alt="Filter by Payments and project knowledge, then switch to Deploy.">
+</p>
+
+Filter by Payments and project knowledge, then switch to Deploy.
+
+<details>
+<summary>Screenshot · A saved fix with the option to create a skill</summary>
+
+![A saved fix with the option to create a skill](docs/images/memory.png)
+
+</details>
+
+<a id="more"></a>
+
+## 9 more plugins
+
+### New features · 3
+
+| Plugin | What it adds |
 |---|---|
-| [Agent Council](plugins/group-chat/) · `group-chat` | Ask 2–6 agents to review the same problem. A supervisor tracks new evidence and produces a Markdown report. |
-| [Smart Router](plugins/smart-router/) · `smart-router` | Choose a model per turn with four tiers, reasoning controls and quota fallback. |
-| [Device Tree](plugins/sidebar/) · `sidebar` | Browse Device → Agent → Project → Thread. Hide branches and bring them back. |
-| [Project Timeline](plugins/devlog/) · `devlog` | Turn threads into an editable requirements timeline. Trace a change back to its conversation. |
 | [Pivot Bot](plugins/bot/) · `bot` | Draft mail, check a calendar or hand a task to a connected device from one conversation. |
-| [Memory & Skills](plugins/memory/) · `memory` | Review extracted lessons, recall project context and promote a useful note into a reusable skill. |
-| [Code Hub](plugins/code-hub/) · `code-hub` | See which pull requests address which issues, including why they were linked. |
 | [Sketch Attachments](plugins/whiteboard/) · `whiteboard` | Sketch a flow or layout beside the composer and send it as a PNG. |
-| [Live Steps](plugins/checklist/) · `checklist` | Keep a live plan beside the composer as work moves from pending to done. |
-| [Session Sync](plugins/session-sync/) · `session-sync` | Refresh external coding sessions on connect and every two minutes while visible. |
-| [Provider Controls](plugins/provider-panel/) · `provider-panel` | Expand provider settings inline and find enabled instances first. |
-| [Quota Alerts](plugins/usage-alerts/) · `usage-alerts` | Jump from an unavailable usage report to the provider that needs sign-in. |
-| [Session Recovery](plugins/session-recovery/) · `session-recovery` | For a locked Codex thread, fork from the latest completed run when available. |
 | [Desktop MCP](plugins/desktop-mcp/) · `desktop-mcp` | Expose four macOS tools for listing windows, inspecting UI, taking screenshots and acting. |
 
-## What changed since last week?
+### Upstream enhancements · 6
 
-The [Project Timeline](plugins/devlog/) groups conversation history into requirements. Select a card to revisit the thread behind it. The example shows five completed changes and one in progress.
-
-[![Project history with six linked requirement cards](docs/images/devlog.png)](plugins/devlog/)
+| Plugin | What it adds |
+|---|---|
+| [Code Hub](plugins/code-hub/) · `code-hub` | Compare existing PRs and issues in one view and see the evidence behind each match. |
+| [Live Steps](plugins/checklist/) · `checklist` | Show the existing task list next to the composer and follow the current step. |
+| [Session Sync](plugins/session-sync/) · `session-sync` | Refresh external session imports on connection and every two minutes while the page is visible. |
+| [Provider Controls](plugins/provider-panel/) · `provider-panel` | Expand provider settings inline and put enabled instances first. |
+| [Quota Alerts](plugins/usage-alerts/) · `usage-alerts` | Jump from a usage warning to the affected account’s sign-in or setup page. |
+| [Session Recovery](plugins/session-recovery/) · `session-recovery` | Fork from the last completed run directly from a Codex lock error. |
 
 ## Try one, keep the rest out
 

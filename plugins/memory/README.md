@@ -6,6 +6,10 @@ Review extracted lessons, recall project context and promote a useful note into 
 
 审核自动提取的经验，按项目召回上下文，把有用的记录提升为技能。
 
+**New feature · 新增功能**　[GIF demo / 演示动图](../../docs/images/memory.gif)
+
+![A saved fix with the option to create a skill · sample data](../../docs/images/memory.png)
+
 ## Upstream comparison · 原版对照
 
 T3 Code v0.1.14 already has [provider skills](https://github.com/pingdotgg/t3code/blob/v0.1.14/apps/server/src/provider/Drivers/ClaudeSkills.ts). Extract project memories, review and recall them, then promote selected notes to skills.

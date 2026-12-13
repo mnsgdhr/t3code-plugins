@@ -6,7 +6,9 @@ Ask 2–6 agents to review the same problem. A supervisor tracks new evidence an
 
 让 2–6 个 Agent 对同一问题给出意见，监督员跟踪新增证据，汇总 Markdown 报告。
 
-![Agent Council · component test with synthetic data](../../docs/images/group-chat.png)
+**New feature · 新增功能**　[GIF demo / 演示动图](../../docs/images/group-chat.gif)
+
+![Three agents review webhook retries · sample data](../../docs/images/group-chat.png)
 
 ## Upstream comparison · 原版对照
 

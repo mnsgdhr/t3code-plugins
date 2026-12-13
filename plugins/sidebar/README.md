@@ -6,7 +6,9 @@ Browse Device → Agent → Project → Thread. Hide branches and bring them bac
 
 按设备 → Agent → 项目 → 会话浏览，支持隐藏和恢复。
 
-![Device Tree · component test with synthetic data](../../docs/images/sidebar.png)
+**Upstream enhancement · 原版增强**　[GIF demo / 演示动图](../../docs/images/sidebar.gif)
+
+![Two machines with project and thread branches · sample data](../../docs/images/sidebar.png)
 
 ## Upstream comparison · 原版对照
 

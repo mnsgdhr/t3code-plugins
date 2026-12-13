@@ -6,7 +6,9 @@ Choose a model per turn with four tiers, reasoning controls and quota fallback.
 
 按每轮任务选择模型，支持四档规则、思考强度和额度不足时切换。
 
-![Smart Router · component test with synthetic data](../../docs/images/smart-router.png)
+**New feature · 新增功能**　[GIF demo / 演示动图](../../docs/images/smart-router.gif)
+
+![Routing rules and automatic escalation · sample data](../../docs/images/smart-router.png)
 
 ## Upstream comparison · 原版对照
 

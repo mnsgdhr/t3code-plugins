@@ -6,7 +6,9 @@ Turn threads into an editable requirements timeline. Trace a change back to its 
 
 把多个会话整理成可编辑的需求时间线，回到原对话追踪改动。
 
-![Project Timeline · component test with synthetic data](../../docs/images/devlog.png)
+**New feature · 新增功能**　[GIF demo / 演示动图](../../docs/images/devlog.gif)
+
+![Six requirements on a checkout timeline · sample data](../../docs/images/devlog.png)
 
 ## Upstream comparison · 原版对照
 
