@@ -122,6 +122,9 @@ export interface BuildMemberTurnPromptInput {
   readonly nextRoundFocus: string | null;
 }
 
+const discussionLanguage =
+  "Use the language requested in the original discussion topic, otherwise the language of that topic. Apply it to every user-facing field including the title, summary, evidence and Markdown. Keep JSON keys, enum values and IDs unchanged.";
+
 export function buildMemberTurnPrompt(input: BuildMemberTurnPromptInput): string {
   const { chat, member, round, isIncrementalThreadTurn, currentRoundPriorMessages, allMessages } =
     input;
@@ -153,6 +156,7 @@ export function buildMemberTurnPrompt(input: BuildMemberTurnPromptInput): string
   ].join("\n");
 
   const roleHeader = [
+    discussionLanguage,
     `你正在参与多 Agent 群聊讨论「${chat.title}」。`,
     `你是 ${member.displayName} (memberId=${member.id})。不预先限定立场或性格，请独立、理性、客观地参与讨论。`,
     member.rolePrompt ? `补充说明：${member.rolePrompt}` : null,
@@ -298,6 +302,8 @@ export function buildSupervisorAuditPrompt(input: BuildSupervisorAuditPromptInpu
   ],
   "nextRoundFocus": "若 decision=continue，1 句话指明下轮只需解决哪 1~2 个关键卡点或优化空间；否则为 null"
 }`,
+    discussionLanguage,
+    "Schema examples illustrate structure only. For an English topic, write reason, summary, consensus points, positions and next steps in English unless requested otherwise.",
   ]
     .filter(Boolean)
     .join("\n");
@@ -1015,7 +1021,7 @@ export function buildFinalReportPrompt(input: BuildFinalReportPromptInput): stri
     "",
     "请**仅输出严格合法的 JSON 对象**（确保字符串内换行用 \\n 转义，不要输出未闭合的截断 JSON），格式如下：",
     `{
-  "title": "极简报告标题（中文）",
+  "title": "Concise title in the requested language",
   "summary": "1~2 句话高度浓缩结论（讨论了什么 + 最终结论或卡点）",
   "consensusPoints": ["极简共识1", "..."],
   "unresolvedIssues": [
@@ -1037,6 +1043,8 @@ export function buildFinalReportPrompt(input: BuildFinalReportPromptInput): stri
   "humanDecisionQuestions": ["需要人类直接拍板的选择题（若已共识则为空数组）"],
   "recommendedPlanMarkdown": "用极其精简的 Markdown 写成：\\n1. 1~2 行【一句话总览】；\\n2. 【Markdown 表格】对比共识点 / 卡点分歧与各 Agent 观点 / 可行方案利弊；\\n3. 如有流程、架构或分支对比，附 1 个简洁的 \`\`\`mermaid 代码块可视化；\\n4. 如已共识给精简执行清单，如有分歧给人类拍板选项表。"
 }`,
+    discussionLanguage,
+    "Schema examples illustrate structure only. For an English topic, write reason, summary, consensus points, positions and next steps in English unless requested otherwise.",
   ]
     .filter(Boolean)
     .join("\n\n");

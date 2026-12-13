@@ -61,7 +61,7 @@ interface ClusteringDecision {
 }
 
 export interface ProjectDevlogServiceShape {
-  readonly getDevlog: (projectId: string) => Effect.Effect<PivotProjectDevlog, PivotDevlogError>;
+  readonly getDevlog: (projectId: string, locale?: string) => Effect.Effect<PivotProjectDevlog, PivotDevlogError>;
   readonly syncDevlog: (
     input: PivotDevlogSyncInput & { readonly materializeToWorkspace?: boolean | undefined },
   ) => Effect.Effect<PivotProjectDevlog, PivotDevlogError>;
@@ -1262,6 +1262,7 @@ const makeProjectDevlogService = Effect.gen(function* () {
     fileChanges: ReadonlyArray<PivotDevlogFileChange>,
     conversationPitfalls: ReadonlyArray<PivotDevlogPitfall>,
     materializeToWorkspace = true,
+    locale?: string,
   ) {
     const projectMemories: ReadonlyArray<PivotMemoryItem> = Option.isSome(maybeMemoryStore)
       ? yield* maybeMemoryStore.value
@@ -1316,6 +1317,7 @@ const makeProjectDevlogService = Effect.gen(function* () {
       Option.isSome(maybePath)
     ) {
       docsExport = yield* materializeProjectLogDocs({
+        locale,
         fs: maybeFs.value,
         path: maybePath.value,
         workspaceRoot,
@@ -1380,6 +1382,7 @@ const makeProjectDevlogService = Effect.gen(function* () {
         fileChanges,
         conversationPitfalls,
         input.materializeToWorkspace !== false,
+        input.locale,
       );
     }
 
@@ -1497,6 +1500,7 @@ const makeProjectDevlogService = Effect.gen(function* () {
       fileChanges,
       conversationPitfalls,
       input.materializeToWorkspace !== false,
+      input.locale,
     );
   });
 
@@ -1506,8 +1510,8 @@ const makeProjectDevlogService = Effect.gen(function* () {
 
   const getDevlog: ProjectDevlogServiceShape["getDevlog"] = Effect.fn(
     "ProjectDevlogService.getDevlog",
-  )((projectId) =>
-    withProjectLock(projectId, syncDevlogUnlocked({ projectId, forceRebuild: false })),
+  )((projectId, locale) =>
+    withProjectLock(projectId, syncDevlogUnlocked({ projectId, locale, forceRebuild: false })),
   );
 
   const updateEntry: ProjectDevlogServiceShape["updateEntry"] = Effect.fn(
@@ -1518,6 +1522,7 @@ const makeProjectDevlogService = Effect.gen(function* () {
       Effect.gen(function* () {
         const current = yield* syncDevlogUnlocked({
           projectId: input.projectId,
+          locale: input.locale,
           forceRebuild: false,
         });
         const exists = current.entries.some((entry) => entry.id === input.entryId);
@@ -1548,6 +1553,8 @@ const makeProjectDevlogService = Effect.gen(function* () {
           current.workspaceRoot ?? null,
           current.fileChanges ?? [],
           current.pitfalls?.filter((p) => p.source === "conversation") ?? [],
+          true,
+          input.locale,
         );
       }),
     ),
@@ -1560,10 +1567,11 @@ const makeProjectDevlogService = Effect.gen(function* () {
       input.projectId,
       Effect.gen(function* () {
         if (input.sourceEntryId === input.targetEntryId) {
-          return yield* syncDevlogUnlocked({ projectId: input.projectId, forceRebuild: false });
+          return yield* syncDevlogUnlocked({ projectId: input.projectId, locale: input.locale, forceRebuild: false });
         }
         const current = yield* syncDevlogUnlocked({
           projectId: input.projectId,
+          locale: input.locale,
           forceRebuild: false,
         });
         const source = current.entries.find((e) => e.id === input.sourceEntryId);
@@ -1593,6 +1601,8 @@ const makeProjectDevlogService = Effect.gen(function* () {
           current.workspaceRoot ?? null,
           current.fileChanges ?? [],
           current.pitfalls?.filter((p) => p.source === "conversation") ?? [],
+          true,
+          input.locale,
         );
       }),
     ),
@@ -1606,6 +1616,7 @@ const makeProjectDevlogService = Effect.gen(function* () {
       Effect.gen(function* () {
         const current = yield* syncDevlogUnlocked({
           projectId: input.projectId,
+          locale: input.locale,
           forceRebuild: false,
         });
         const parent = current.entries.find((e) => e.id === input.entryId);
@@ -1682,6 +1693,8 @@ const makeProjectDevlogService = Effect.gen(function* () {
           current.workspaceRoot ?? null,
           current.fileChanges ?? [],
           current.pitfalls?.filter((p) => p.source === "conversation") ?? [],
+          true,
+          input.locale,
         );
       }),
     ),

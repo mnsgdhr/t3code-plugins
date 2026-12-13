@@ -4,6 +4,8 @@
 
 让 2–6 个 Agent 对同一问题给出意见，监督员跟踪新增证据，汇总 Markdown 报告。
 
+议题中可以指定回答语言，成员、监督者和最终报告会按要求作答。未指定时默认跟随议题语言。
+
 **新增功能**　[演示动图](../../docs/images/zh-CN/group-chat.gif)
 
 ![三个智能体讨论支付回调重试](../../docs/images/zh-CN/group-chat.png)
@@ -22,7 +24,7 @@
 
 ## 让 Agent 安装
 
-> 请按 mnsgdhr/t3code-plugins v0.1.4 的 [安装说明](../../INSTALL.md#中文安装说明)，在独立的 T3 Code v0.1.14 源码副本里只安装 `group-chat`。展示改动和验证结果。保留现有账号、真实数据和系统权限。
+> 请按 mnsgdhr/t3code-plugins v0.1.5 的 [安装说明](../../INSTALL.md#中文安装说明)，在独立的 T3 Code v0.1.14 源码副本里只安装 `group-chat`。展示改动和验证结果。保留现有账号、真实数据和系统权限。
 
 ```sh
 node kit.mjs plan ../host group-chat

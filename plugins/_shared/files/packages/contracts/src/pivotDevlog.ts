@@ -94,17 +94,20 @@ export const PivotProjectDevlog = Schema.Struct({
 export type PivotProjectDevlog = typeof PivotProjectDevlog.Type;
 
 export const PivotDevlogGetInput = Schema.Struct({
+  locale: Schema.optional(Schema.String),
   projectId: TrimmedNonEmptyString,
 });
 export type PivotDevlogGetInput = typeof PivotDevlogGetInput.Type;
 
 export const PivotDevlogSyncInput = Schema.Struct({
+  locale: Schema.optional(Schema.String),
   projectId: TrimmedNonEmptyString,
   forceRebuild: Schema.optional(Schema.Boolean),
 });
 export type PivotDevlogSyncInput = typeof PivotDevlogSyncInput.Type;
 
 export const PivotDevlogUpdateEntryInput = Schema.Struct({
+  locale: Schema.optional(Schema.String),
   projectId: TrimmedNonEmptyString,
   entryId: TrimmedNonEmptyString,
   title: Schema.optional(TrimmedNonEmptyString),
@@ -114,6 +117,7 @@ export const PivotDevlogUpdateEntryInput = Schema.Struct({
 export type PivotDevlogUpdateEntryInput = typeof PivotDevlogUpdateEntryInput.Type;
 
 export const PivotDevlogMergeEntriesInput = Schema.Struct({
+  locale: Schema.optional(Schema.String),
   projectId: TrimmedNonEmptyString,
   sourceEntryId: TrimmedNonEmptyString,
   targetEntryId: TrimmedNonEmptyString,
@@ -121,6 +125,7 @@ export const PivotDevlogMergeEntriesInput = Schema.Struct({
 export type PivotDevlogMergeEntriesInput = typeof PivotDevlogMergeEntriesInput.Type;
 
 export const PivotDevlogSplitIterationInput = Schema.Struct({
+  locale: Schema.optional(Schema.String),
   projectId: TrimmedNonEmptyString,
   entryId: TrimmedNonEmptyString,
   iterationId: TrimmedNonEmptyString,

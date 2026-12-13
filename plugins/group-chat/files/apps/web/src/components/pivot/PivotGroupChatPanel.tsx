@@ -1104,7 +1104,7 @@ export function PivotGroupChatPanel(props: PivotGroupChatPanelProps) {
           className="rounded-xl border border-primary/35 bg-primary/[0.06] p-3 text-xs"
         >
           <div className="mb-1 flex items-center justify-between gap-2">
-            <span className="font-semibold text-foreground">{msg.senderLabel}</span>
+            <span className="font-semibold text-foreground">{gt`You`}</span>
             {msg.round > 0 ? (
               <Badge variant="outline" size="sm">
                 <T>Interjection in round <Var>{msg.round}</Var></T>

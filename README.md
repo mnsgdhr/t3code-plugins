@@ -13,7 +13,7 @@
 Give this to your coding agent. Replace `group-chat` with any plugin ID to install just that feature.
 
 ```text
-Install only group-chat from https://github.com/mnsgdhr/t3code-plugins at v0.1.4.
+Install only group-chat from https://github.com/mnsgdhr/t3code-plugins at v0.1.5.
 Read INSTALL.md, use a separate upstream v0.1.14 source checkout, preview
 the changes, install, verify and tell me how to start it and undo it.
 Leave my installed app, data, credentials and provider accounts alone.
@@ -154,7 +154,7 @@ Filter by Payments and project knowledge, then switch to Deploy.
 With Node, Git and [Vite+](https://viteplus.dev/) installed, run these commands from a new directory. The installer itself uses only Node built-ins and Git.
 
 ```sh
-git clone --branch v0.1.4 --depth 1 https://github.com/mnsgdhr/t3code-plugins.git
+git clone --branch v0.1.5 --depth 1 https://github.com/mnsgdhr/t3code-plugins.git
 git clone --branch v0.1.14 --depth 1 -c core.autocrlf=false https://github.com/pingdotgg/t3code.git host
 node t3code-plugins/kit.mjs plan host sidebar
 node t3code-plugins/kit.mjs install host sidebar

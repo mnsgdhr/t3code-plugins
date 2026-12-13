@@ -4,6 +4,8 @@
 
 Turn threads into an editable requirements timeline. Trace a change back to its conversation.
 
+Open or sync the timeline after changing language. Generated Markdown headings, labels and empty states follow English or Simplified Chinese. The most recent export sets the language for the shared files. Original messages and manual notes stay unchanged.
+
 **New feature**　[GIF demo](../../docs/images/en/devlog.gif)
 
 ![Six requirements on a checkout timeline · sample data](../../docs/images/en/devlog.png)
@@ -22,7 +24,7 @@ Reads project history. Workspace export may write Markdown containing prompts an
 
 ## Ask your agent
 
-> Follow [INSTALL.md](../../INSTALL.md) from mnsgdhr/t3code-plugins at v0.1.4. Install only `devlog` in a separate v0.1.14 source checkout. Show me the diff and the verification result. Leave accounts, real data and OS permissions untouched.
+> Follow [INSTALL.md](../../INSTALL.md) from mnsgdhr/t3code-plugins at v0.1.5. Install only `devlog` in a separate v0.1.14 source checkout. Show me the diff and the verification result. Leave accounts, real data and OS permissions untouched.
 
 ```sh
 node kit.mjs plan ../host devlog

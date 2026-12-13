@@ -4,6 +4,8 @@
 
 把多个会话整理成可编辑的需求时间线，回到原对话追踪改动。
 
+切换语言后打开或同步项目日志，Markdown 的标题、字段和空状态会跟随中英文界面。多人共用同一目录时以最后一次导出的语言为准，原始消息和手写笔记保持原文。
+
 **新增功能**　[演示动图](../../docs/images/zh-CN/devlog.gif)
 
 ![结账项目的六个需求节点](../../docs/images/zh-CN/devlog.png)
@@ -22,7 +24,7 @@
 
 ## 让 Agent 安装
 
-> 请按 mnsgdhr/t3code-plugins v0.1.4 的 [安装说明](../../INSTALL.md#中文安装说明)，在独立的 T3 Code v0.1.14 源码副本里只安装 `devlog`。展示改动和验证结果。保留现有账号、真实数据和系统权限。
+> 请按 mnsgdhr/t3code-plugins v0.1.5 的 [安装说明](../../INSTALL.md#中文安装说明)，在独立的 T3 Code v0.1.14 源码副本里只安装 `devlog`。展示改动和验证结果。保留现有账号、真实数据和系统权限。
 
 ```sh
 node kit.mjs plan ../host devlog

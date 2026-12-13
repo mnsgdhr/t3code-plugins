@@ -10,7 +10,7 @@ import type {
   EnvironmentThreadShell,
 } from "@t3tools/client-runtime/state/shell";
 import { useNavigate, useSearch } from "@tanstack/react-router";
-import { T, useGT, Var } from "gt-react";
+import { T, useGT, useLocale, Var } from "gt-react";
 import {
   ArrowLeftIcon,
   CpuIcon,
@@ -79,6 +79,7 @@ function readInitialDevlogFontScale(): number {
 
 export function ProjectDevlogPage() {
   const gt = useGT();
+  const locale = useLocale();
   const navigate = useNavigate();
   const search = useSearch({ from: "/_chat/war-room" });
   const primaryEnvironmentId = usePrimaryEnvironmentId();
@@ -205,7 +206,7 @@ export function ProjectDevlogPage() {
       ? null
       : serverEnvironment.pivotDevlogGet({
           environmentId: targetEnvironmentId,
-          input: { projectId },
+          input: { projectId, locale },
         }),
   );
 
@@ -359,7 +360,7 @@ export function ProjectDevlogPage() {
       .then(() =>
         syncCmd({
           environmentId: targetEnvironmentId,
-          input: { projectId, forceRebuild },
+          input: { projectId, locale, forceRebuild },
         }),
       )
       .then((result) => {
@@ -389,6 +390,7 @@ export function ProjectDevlogPage() {
       environmentId: targetEnvironmentId,
       input: {
         projectId,
+        locale,
         entryId: payload.entryId,
         title: payload.title,
         summary: payload.summary,
@@ -414,7 +416,7 @@ export function ProjectDevlogPage() {
     setErrorMessage(null);
     void mergeEntriesCmd({
       environmentId: targetEnvironmentId,
-      input: { projectId, sourceEntryId, targetEntryId },
+      input: { projectId, locale, sourceEntryId, targetEntryId },
     }).then((result) => {
       if (!mountedRef.current || refKeyRef.current !== callRefKey) return;
       setBusyAction(null);
@@ -436,7 +438,7 @@ export function ProjectDevlogPage() {
     setErrorMessage(null);
     void splitIterationCmd({
       environmentId: targetEnvironmentId,
-      input: { projectId, entryId, iterationId },
+      input: { projectId, locale, entryId, iterationId },
     }).then((result) => {
       if (!mountedRef.current || refKeyRef.current !== callRefKey) return;
       setBusyAction(null);

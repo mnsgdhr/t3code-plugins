@@ -3,7 +3,7 @@ import * as PivotDevlog from "./pivot/ProjectDevlogService.ts";
 @@ 1606 0 204 devlog
       const pivotDevlog = yield* PivotDevlog.ProjectDevlogService;
 @@ 2575 0 222 devlog
-        [WS_METHODS.pivotDevlogGet]: (input) => pivotDevlog.getDevlog(input.projectId),
+        [WS_METHODS.pivotDevlogGet]: (input) => pivotDevlog.getDevlog(input.projectId, input.locale),
 @@ 2575 0 223 devlog
         [WS_METHODS.pivotDevlogSync]: (input) => pivotDevlog.syncDevlog(input),
 @@ 2575 0 224 devlog

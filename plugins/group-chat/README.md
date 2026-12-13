@@ -4,6 +4,8 @@
 
 Ask 2–6 agents to review the same problem. A supervisor tracks new evidence and produces a Markdown report.
 
+Ask for a language in the topic to guide the members, supervisor and final report. Otherwise they follow the topic language.
+
 **New feature**　[GIF demo](../../docs/images/en/group-chat.gif)
 
 ![Three agents review webhook retries · sample data](../../docs/images/en/group-chat.png)
@@ -22,7 +24,7 @@ Each participant and supervisor can consume quota. Context and attachments may g
 
 ## Ask your agent
 
-> Follow [INSTALL.md](../../INSTALL.md) from mnsgdhr/t3code-plugins at v0.1.4. Install only `group-chat` in a separate v0.1.14 source checkout. Show me the diff and the verification result. Leave accounts, real data and OS permissions untouched.
+> Follow [INSTALL.md](../../INSTALL.md) from mnsgdhr/t3code-plugins at v0.1.5. Install only `group-chat` in a separate v0.1.14 source checkout. Show me the diff and the verification result. Leave accounts, real data and OS permissions untouched.
 
 ```sh
 node kit.mjs plan ../host group-chat

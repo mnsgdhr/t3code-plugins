@@ -152,7 +152,7 @@ const makePivotGroupChatRunner = Effect.gen(function* () {
     readonly expectedResponse?: string;
   }) {
     const finalPrompt = input.expectPlainText
-      ? `${input.prompt}\n\n【输出格式兼容说明】如果运行环境要求返回 JSON 对象，请仅返回 {"transcription": "<你的完整中文 Markdown 发言内容>"}；否则直接输出 Markdown 正文即可。`
+      ? `${input.prompt}\n\n【输出格式兼容说明】如果运行环境要求返回 JSON 对象，请仅返回 {"transcription": "<按议题要求的语言撰写的完整 Markdown 发言内容>"}；否则直接输出 Markdown 正文即可。`
       : input.prompt;
     const resultOpt = yield* textGeneration
       .generateTranscriptionPostProcessing({
@@ -304,7 +304,7 @@ const makePivotGroupChatRunner = Effect.gen(function* () {
           commandId,
           threadId: newThreadId,
           projectId: input.projectId,
-          title: `[群聊] ${input.chat.title} · ${input.member.displayName}`,
+          title: `${input.chat.title} · ${input.member.displayName}`,
           titleRenamed: true,
           modelSelection: input.member.modelSelection,
           runtimeMode: "full-access",

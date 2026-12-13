@@ -28,8 +28,9 @@ export function formatReqCode(ordinal: number): string {
   return `REQ-${String(Math.max(1, ordinal)).padStart(3, "0")}`;
 }
 
-function formatStatusLabel(status: PivotDevlogEntry["status"]): string {
-  return status === "completed" ? "已完成 (`completed`)" : "进行中 (`in_progress`)";
+function formatStatusLabel(zh: boolean, status: PivotDevlogEntry["status"]): string {
+  if (!zh) return status === "completed" ? "Completed" : "In progress";
+  return status === "completed" ? "已完成" : "进行中";
 }
 
 function formatYamlString(raw: string): string {
@@ -137,14 +138,17 @@ function combinePitfalls(
   return combined.sort((a, b) => b.recordedAt.localeCompare(a.recordedAt));
 }
 
-function renderIndexDoc(input: {
-  readonly devlog: PivotProjectDevlog;
-  readonly linkedFacts: ReadonlyArray<PivotMemoryItem>;
-  readonly fileStats: ReadonlyArray<AggregatedFileStat>;
-  readonly pitfalls: ReadonlyArray<PivotDevlogPitfall>;
-  readonly decisionsCount: number;
-  readonly hasNotesMd: boolean;
-}): string {
+function renderIndexDoc(
+  zh: boolean,
+  input: {
+    readonly devlog: PivotProjectDevlog;
+    readonly linkedFacts: ReadonlyArray<PivotMemoryItem>;
+    readonly fileStats: ReadonlyArray<AggregatedFileStat>;
+    readonly pitfalls: ReadonlyArray<PivotDevlogPitfall>;
+    readonly decisionsCount: number;
+    readonly hasNotesMd: boolean;
+  },
+): string {
   const { devlog, linkedFacts, fileStats, pitfalls, decisionsCount, hasNotesMd } = input;
   const completedCount = devlog.entries.filter((e) => e.status === "completed").length;
   const inProgressCount = devlog.entries.length - completedCount;
@@ -152,34 +156,42 @@ function renderIndexDoc(input: {
 
   const lines: Array<string> = [
     DEVLOG_MANAGED_MARKER,
-    `# ${devlog.projectName}: 项目日志索引 (L0)`,
+    zh ? `# ${devlog.projectName}: 项目日志索引 (L0)` : `# ${devlog.projectName}: Project log (L0)`,
     "",
-    `> 更新时间：${devlog.updatedAt} | 需求：${devlog.entries.length}（完成 ${completedCount} / 进行中 ${inProgressCount}） | 改动文件：${fileStats.length} | 踩坑：${pitfalls.length} | 决策与事实：${decisionsCount}`,
+    zh
+      ? `> 更新时间：${devlog.updatedAt} | 需求：${devlog.entries.length}（完成 ${completedCount} / 进行中 ${inProgressCount}） | 改动文件：${fileStats.length} | 踩坑：${pitfalls.length} | 决策与事实：${decisionsCount}`
+      : `> Updated ${devlog.updatedAt} | Requirements ${devlog.entries.length} (complete ${completedCount} / in progress ${inProgressCount}) | Files changed ${fileStats.length} | Pitfalls ${pitfalls.length} | Decisions and facts ${decisionsCount}`,
     "",
   ];
 
   if (devlog.initialRequirement) {
     lines.push(
-      `**初始总目标**：${devlog.initialRequirementTitle ? `${devlog.initialRequirementTitle}: ` : ""}${clampText(devlog.initialRequirement, 160)}`,
+      zh
+        ? `**初始总目标**：${devlog.initialRequirementTitle ? `${devlog.initialRequirementTitle}: ` : ""}${clampText(devlog.initialRequirement, 160)}`
+        : `**Initial goal** ${devlog.initialRequirementTitle ? `${devlog.initialRequirementTitle}: ` : ""}${clampText(devlog.initialRequirement, 160)}`,
       "",
     );
   }
 
   if (linkedFacts.length > 0) {
-    lines.push("## 关联路径与环境事实", "");
+    lines.push(zh ? "## 关联路径与环境事实" : "## Paths and environment", "");
     for (const fact of linkedFacts.slice(0, 8)) {
-      lines.push(`- **${fact.title}**：${clampText(fact.content, 220)}`);
+      lines.push(
+        zh
+          ? `- **${fact.title}**：${clampText(fact.content, 220)}`
+          : `- **${fact.title}** ${clampText(fact.content, 220)}`,
+      );
     }
     lines.push("");
   }
 
-  lines.push("## 最新进展 (Top 5)", "");
+  lines.push(zh ? "## 最近五条进展" : "## Five latest updates", "");
   if (topRecent.length === 0) {
-    lines.push("- （暂无后续需求记录）");
+    lines.push(zh ? "- （暂无后续需求记录）" : "- No follow-up requirements yet.");
   } else {
     for (const entry of topRecent) {
       const code = formatReqCode(entry.ordinal);
-      const statusTag = entry.status === "completed" ? "done" : "in_progress";
+      const statusTag = formatStatusLabel(zh, entry.status);
       lines.push(
         `- [${code}](requirements/${code}.md) \`${statusTag}\` **${entry.title}**: ${clampText(entry.summary || entry.title, 72)}`,
       );
@@ -188,49 +200,77 @@ function renderIndexDoc(input: {
   lines.push("");
 
   lines.push(
-    "## 渐进式披露导航（按需读取，勿一次性全量读完）",
+    zh
+      ? "## 渐进式披露导航（按需读取，勿一次性全量读完）"
+      : "## Read only the files relevant to your task",
     "",
-    "| 需要了解的内容 | 读取文件 | 层级 |",
+    zh ? "| 需要了解的内容 | 读取文件 | 层级 |" : "| Topic | File | Level |",
     "| --- | --- | --- |",
-    "| 项目里程碑与当前进度时间线 | [PROGRESS.md](PROGRESS.md) | L1 |",
-    "| 全部需求总表与状态索引 | [REQUIREMENTS.md](REQUIREMENTS.md) | L1 |",
-    "| 修改文件清单与热点统计 | [CHANGES.md](CHANGES.md) | L1 |",
-    "| 历史踩坑、报错根因与解决方案 | [PITFALLS.md](PITFALLS.md) | L1 |",
-    "| 项目约束、架构决策与关联路径/URL | [DECISIONS.md](DECISIONS.md) | L1 |",
-    "| 某项需求完整上下文与原始提示词 | `requirements/REQ-NNN.md` | L2 |",
+    zh
+      ? "| 项目里程碑与当前进度时间线 | [PROGRESS.md](PROGRESS.md) | L1 |"
+      : "| Milestones and progress | [PROGRESS.md](PROGRESS.md) | L1 |",
+    zh
+      ? "| 全部需求总表与状态索引 | [REQUIREMENTS.md](REQUIREMENTS.md) | L1 |"
+      : "| Requirements and status | [REQUIREMENTS.md](REQUIREMENTS.md) | L1 |",
+    zh
+      ? "| 修改文件清单与热点统计 | [CHANGES.md](CHANGES.md) | L1 |"
+      : "| Changed files and edit counts | [CHANGES.md](CHANGES.md) | L1 |",
+    zh
+      ? "| 历史踩坑、报错根因与解决方案 | [PITFALLS.md](PITFALLS.md) | L1 |"
+      : "| Problems, root causes and fixes | [PITFALLS.md](PITFALLS.md) | L1 |",
+    zh
+      ? "| 项目约束、架构决策与关联路径/URL | [DECISIONS.md](DECISIONS.md) | L1 |"
+      : "| Constraints, decisions, paths and URLs | [DECISIONS.md](DECISIONS.md) | L1 |",
+    zh
+      ? "| 某项需求完整上下文与原始提示词 | `requirements/REQ-NNN.md` | L2 |"
+      : "| Requirement history and original prompts | `requirements/REQ-NNN.md` | L2 |",
   );
   if (hasNotesMd) {
-    lines.push("| 人工补充笔记（非托管保留） | [NOTES.md](NOTES.md) | L1 |");
+    lines.push(
+      zh
+        ? "| 人工补充笔记（非托管保留） | [NOTES.md](NOTES.md) | L1 |"
+        : "| Manual notes (preserved) | [NOTES.md](NOTES.md) | L1 |",
+    );
   }
   lines.push("");
 
   return lines.join("\n");
 }
 
-function renderProgressDoc(devlog: PivotProjectDevlog): string {
+function renderProgressDoc(zh: boolean, devlog: PivotProjectDevlog): string {
   const completedCount = devlog.entries.filter((e) => e.status === "completed").length;
   const lines: Array<string> = [
     DEVLOG_MANAGED_MARKER,
-    `# ${devlog.projectName}: 项目进展时间线 (L1)`,
+    zh
+      ? `# ${devlog.projectName}: 项目进展时间线 (L1)`
+      : `# ${devlog.projectName}: Project timeline (L1)`,
     "",
-    `- **项目名称**：${devlog.projectName}`,
-    `- **项目启动**：${devlog.projectStartedAt ?? "未知"}`,
-    `- **最后更新**：${devlog.updatedAt}`,
-    `- **总会话数**：${devlog.totalThreadCount} | **总需求节点**：${devlog.entries.length}（已完成 ${completedCount}）`,
-    `- **整理引擎**：${devlog.engineUsed}`,
+    zh ? `- **项目名称**：${devlog.projectName}` : `- **Project** ${devlog.projectName}`,
+    zh
+      ? `- **项目启动**：${devlog.projectStartedAt ?? "未知"}`
+      : `- **Started** ${devlog.projectStartedAt ?? "Unknown"}`,
+    zh ? `- **最后更新**：${devlog.updatedAt}` : `- **Last updated** ${devlog.updatedAt}`,
+    zh
+      ? `- **总会话数**：${devlog.totalThreadCount} | **总需求节点**：${devlog.entries.length}（已完成 ${completedCount}）`
+      : `- **Threads** ${devlog.totalThreadCount} | **Requirements** ${devlog.entries.length} (Completed ${completedCount})`,
+    zh ? `- **整理引擎**：${devlog.engineUsed}` : `- **Engine** ${devlog.engineUsed}`,
     "",
-    "## 初始总需求",
+    zh ? "## 初始总需求" : "## Initial requirement",
     "",
-    devlog.initialRequirementTitle ? `### ${devlog.initialRequirementTitle}` : "### 项目起点",
+    devlog.initialRequirementTitle
+      ? `### ${devlog.initialRequirementTitle}`
+      : zh
+        ? "### 项目起点"
+        : "### Starting point",
     "",
-    devlog.initialRequirement || "（未记录初始需求）",
+    devlog.initialRequirement || (zh ? "（未记录初始需求）" : "No initial requirement recorded."),
     "",
-    "## 里程碑进展",
+    zh ? "## 里程碑进展" : "## Milestones",
     "",
   ];
 
   if (devlog.entries.length === 0) {
-    lines.push("暂无后续需求节点。", "");
+    lines.push(zh ? "暂无后续需求节点。" : "No follow-up requirements yet.", "");
     return lines.join("\n");
   }
 
@@ -240,20 +280,26 @@ function renderProgressDoc(devlog: PivotProjectDevlog): string {
     lines.push(
       `### ${code} · ${entry.title}`,
       "",
-      `- **状态**：${formatStatusLabel(entry.status)}`,
-      `- **时间**：${entry.firstRequestedAt.slice(0, 10)} → ${entry.lastUpdatedAt.slice(0, 10)}`,
-      `- **迭代数**：${entry.iterations.length} | **涉及文件数**：${touchedCount} | **详情**：[${code}.md](requirements/${code}.md)`,
-      `- **摘要**：${entry.summary}`,
+      zh
+        ? `- **状态**：${formatStatusLabel(zh, entry.status)}`
+        : `- **Status** ${formatStatusLabel(zh, entry.status)}`,
+      zh
+        ? `- **时间**：${entry.firstRequestedAt.slice(0, 10)} → ${entry.lastUpdatedAt.slice(0, 10)}`
+        : `- **Dates** ${entry.firstRequestedAt.slice(0, 10)} → ${entry.lastUpdatedAt.slice(0, 10)}`,
+      zh
+        ? `- **迭代数**：${entry.iterations.length} | **涉及文件数**：${touchedCount} | **详情**：[${code}.md](requirements/${code}.md)`
+        : `- **Iterations** ${entry.iterations.length} | **Files** ${touchedCount} | **Details** [${code}.md](requirements/${code}.md)`,
+      zh ? `- **摘要**：${entry.summary}` : `- **Summary** ${entry.summary}`,
     );
     const subs = entry.subRequirements ?? [];
     if (subs.length > 0) {
-      lines.push("- **子需求**：");
+      lines.push(zh ? "- **子需求**：" : "- **Subtasks** ");
       for (const sub of subs) {
-        lines.push(`  - ${sub.title}：${sub.summary}`);
+        lines.push(zh ? `  - ${sub.title}：${sub.summary}` : `  - ${sub.title} ${sub.summary}`);
       }
     }
     if (entry.changes.length > 0) {
-      lines.push("- **关键变更**：");
+      lines.push(zh ? "- **关键变更**：" : "- **Key changes** ");
       for (const change of entry.changes) {
         lines.push(`  - ${change}`);
       }
@@ -264,14 +310,18 @@ function renderProgressDoc(devlog: PivotProjectDevlog): string {
   return lines.join("\n");
 }
 
-function renderRequirementsDoc(devlog: PivotProjectDevlog): string {
+function renderRequirementsDoc(zh: boolean, devlog: PivotProjectDevlog): string {
   const lines: Array<string> = [
     DEVLOG_MANAGED_MARKER,
-    `# ${devlog.projectName}: 需求总表 (L1)`,
+    zh ? `# ${devlog.projectName}: 需求总表 (L1)` : `# ${devlog.projectName}: Requirements (L1)`,
     "",
-    `> 共 ${devlog.entries.length} 项需求记录。点击「详情」进入对应 L2 文档查看完整历史与原始路径上下文。`,
+    zh
+      ? `> 共 ${devlog.entries.length} 项需求记录。点击「详情」进入对应 L2 文档查看完整历史与原始路径上下文。`
+      : `> Requirements listed: ${devlog.entries.length}. Open the detail links for the full history and original paths.`,
     "",
-    "| 编号 | 需求标题 | 状态 | 首次提出 | 最近更新 | 子需求 | 迭代 | 文件数 | 摘要 | 详情 |",
+    zh
+      ? "| 编号 | 需求标题 | 状态 | 首次提出 | 最近更新 | 子需求 | 迭代 | 文件数 | 摘要 | 详情 |"
+      : "| ID | Requirement | Status | First requested | Last updated | Subtasks | Iterations | Files | Summary | Details |",
     "| --- | --- | --- | --- | --- | ---: | ---: | ---: | --- | --- |",
   ];
 
@@ -280,7 +330,7 @@ function renderRequirementsDoc(devlog: PivotProjectDevlog): string {
     const subCount = entry.subRequirements?.length ?? 0;
     const touchedCount = entry.touchedFiles?.length ?? 0;
     lines.push(
-      `| ${code} | ${escapeTableCell(entry.title)} | ${entry.status} | ${entry.firstRequestedAt.slice(0, 10)} | ${entry.lastUpdatedAt.slice(0, 10)} | ${subCount} | ${entry.iterations.length} | ${touchedCount} | ${escapeTableCell(clampText(entry.summary, 64))} | [${code}](requirements/${code}.md) |`,
+      `| ${code} | ${escapeTableCell(entry.title)} | ${formatStatusLabel(zh, entry.status)} | ${entry.firstRequestedAt.slice(0, 10)} | ${entry.lastUpdatedAt.slice(0, 10)} | ${subCount} | ${entry.iterations.length} | ${touchedCount} | ${escapeTableCell(clampText(entry.summary, 64))} | [${code}](requirements/${code}.md) |`,
     );
   }
   lines.push("");
@@ -288,24 +338,36 @@ function renderRequirementsDoc(devlog: PivotProjectDevlog): string {
 }
 
 function renderChangesDoc(
+  zh: boolean,
   devlog: PivotProjectDevlog,
   fileStats: ReadonlyArray<AggregatedFileStat>,
 ): string {
   const lines: Array<string> = [
     DEVLOG_MANAGED_MARKER,
-    `# ${devlog.projectName}: 代码修改与变更台账 (L1)`,
+    zh
+      ? `# ${devlog.projectName}: 代码修改与变更台账 (L1)`
+      : `# ${devlog.projectName}: Change log (L1)`,
     "",
-    `> 统计自底层会话真实 \`file_change\` 记录与各需求变更摘要。共记录 ${fileStats.length} 个被修改文件。`,
+    zh
+      ? `> 统计自底层会话真实 \`file_change\` 记录与各需求变更摘要。共记录 ${fileStats.length} 个被修改文件。`
+      : `> Based on recorded \`file_change\` events and requirement summaries. Files changed ${fileStats.length}.`,
     "",
-    "## 文件变更热点统计",
+    zh ? "## 文件变更热点统计" : "## Most frequently edited files",
     "",
   ];
 
   if (fileStats.length === 0) {
-    lines.push("暂未捕获到结构化 `file_change` 记录（可通过下方按需求摘要查看）。", "");
+    lines.push(
+      zh
+        ? "暂未捕获到结构化 `file_change` 记录（可通过下方按需求摘要查看）。"
+        : "No structured `file_change` events yet. See the summaries below.",
+      "",
+    );
   } else {
     lines.push(
-      "| 文件路径 | 修改次数 | 新增/删除行数 | 关联需求 | 最近更新 |",
+      zh
+        ? "| 文件路径 | 修改次数 | 新增/删除行数 | 关联需求 | 最近更新 |"
+        : "| File | Edits | Lines added/removed | Requirements | Last updated |",
       "| --- | ---: | --- | --- | --- |",
     );
     for (const stat of fileStats) {
@@ -316,16 +378,20 @@ function renderChangesDoc(
     lines.push("");
   }
 
-  lines.push("## 按需求分组的变更摘要", "");
+  lines.push(zh ? "## 按需求分组的变更摘要" : "## Changes by requirement", "");
   if (devlog.entries.length === 0) {
-    lines.push("暂无需求变更记录。", "");
+    lines.push(zh ? "暂无需求变更记录。" : "No changes recorded.", "");
   } else {
     for (const entry of devlog.entries) {
       const code = formatReqCode(entry.ordinal);
       lines.push(`### ${code} · ${entry.title}`, "");
       const touched = entry.touchedFiles ?? [];
       if (touched.length > 0) {
-        lines.push(`- **修改文件**：${touched.map((f) => `\`${f}\``).join("、")}`);
+        lines.push(
+          zh
+            ? `- **修改文件**：${touched.map((f) => `\`${f}\``).join("、")}`
+            : `- **Files changed** ${touched.map((f) => `\`${f}\``).join(", ")}`,
+        );
       }
       if (entry.changes.length > 0) {
         for (const ch of entry.changes) {
@@ -342,19 +408,24 @@ function renderChangesDoc(
 }
 
 function renderPitfallsDoc(
+  zh: boolean,
   devlog: PivotProjectDevlog,
   pitfalls: ReadonlyArray<PivotDevlogPitfall>,
 ): string {
   const lines: Array<string> = [
     DEVLOG_MANAGED_MARKER,
-    `# ${devlog.projectName}: 踩坑与排错记录 (L1)`,
+    zh
+      ? `# ${devlog.projectName}: 踩坑与排错记录 (L1)`
+      : `# ${devlog.projectName}: Troubleshooting (L1)`,
     "",
-    `> 汇总项目级 pitfall 记忆与会话排错闭环（共 ${pitfalls.length} 条）。排查同类问题前优先检索本文件。`,
+    zh
+      ? `> 汇总项目级 pitfall 记忆与会话排错闭环（共 ${pitfalls.length} 条）。排查同类问题前优先检索本文件。`
+      : `> Project and conversation troubleshooting notes (${pitfalls.length}). Check these notes before investigating similar issues.`,
     "",
   ];
 
   if (pitfalls.length === 0) {
-    lines.push("暂无踩坑记录。", "");
+    lines.push(zh ? "暂无踩坑记录。" : "No pitfalls recorded.", "");
     return lines.join("\n");
   }
 
@@ -362,12 +433,18 @@ function renderPitfallsDoc(
     lines.push(
       `### ${pit.title}`,
       "",
-      `- **来源**：\`${pit.source}\` | **记录时间**：${pit.recordedAt.slice(0, 10)}${pit.threadId ? ` | **会话**：\`${pit.threadId}\`` : ""}`,
-      `- **现象/问题**：${pit.symptom}`,
-      `- **根因与解法**：${pit.resolution}`,
+      zh
+        ? `- **来源**：\`${pit.source}\` | **记录时间**：${pit.recordedAt.slice(0, 10)}${pit.threadId ? ` | **会话**：\`${pit.threadId}\`` : ""}`
+        : `- **Source** \`${pit.source}\` | **Recorded** ${pit.recordedAt.slice(0, 10)}${pit.threadId ? ` | **Thread** \`${pit.threadId}\`` : ""}`,
+      zh ? `- **现象/问题**：${pit.symptom}` : `- **Symptom** ${pit.symptom}`,
+      zh ? `- **根因与解法**：${pit.resolution}` : `- **Root cause and fix** ${pit.resolution}`,
     );
     if (pit.files.length > 0) {
-      lines.push(`- **相关文件**：${pit.files.map((f) => `\`${f}\``).join("、")}`);
+      lines.push(
+        zh
+          ? `- **相关文件**：${pit.files.map((f) => `\`${f}\``).join("、")}`
+          : `- **Related files** ${pit.files.map((f) => `\`${f}\``).join(", ")}`,
+      );
     }
     lines.push("");
   }
@@ -376,19 +453,29 @@ function renderPitfallsDoc(
 }
 
 function renderDecisionsDoc(
+  zh: boolean,
   devlog: PivotProjectDevlog,
   decisions: ReadonlyArray<PivotMemoryItem>,
 ): string {
   const lines: Array<string> = [
     DEVLOG_MANAGED_MARKER,
-    `# ${devlog.projectName}: 约束、决策与环境事实 (L1)`,
+    zh
+      ? `# ${devlog.projectName}: 约束、决策与环境事实 (L1)`
+      : `# ${devlog.projectName}: Constraints, decisions and environment (L1)`,
     "",
-    `> 记录项目关联仓库路径、服务地址、架构决策与长期红线（共 ${decisions.length} 条有效记录，保留完整路径与 URL）。`,
+    zh
+      ? `> 记录项目关联仓库路径、服务地址、架构决策与长期红线（共 ${decisions.length} 条有效记录，保留完整路径与 URL）。`
+      : `> Repository paths, service URLs, decisions and constraints (${decisions.length} active records). Paths and URLs are preserved in full.`,
     "",
   ];
 
   if (decisions.length === 0) {
-    lines.push("暂无已激活的约束、决策或环境事实记录。", "");
+    lines.push(
+      zh
+        ? "暂无已激活的约束、决策或环境事实记录。"
+        : "No active constraints, decisions or environment notes.",
+      "",
+    );
     return lines.join("\n");
   }
 
@@ -396,8 +483,10 @@ function renderDecisionsDoc(
     lines.push(
       `### [${item.category}] ${item.title}`,
       "",
-      `- **层级**：\`${item.tier}\` | **置顶**：${item.pinned ? "是" : "否"} | **记录日期**：${item.recordedAt.slice(0, 10)}`,
-      `- **完整内容**：${item.content}`,
+      zh
+        ? `- **层级**：\`${item.tier}\` | **置顶**：${item.pinned ? "是" : "否"} | **记录日期**：${item.recordedAt.slice(0, 10)}`
+        : `- **Level** \`${item.tier}\` | **Pinned** ${item.pinned ? "Yes" : "No"} | **Recorded** ${item.recordedAt.slice(0, 10)}`,
+      zh ? `- **完整内容**：${item.content}` : `- **Content** ${item.content}`,
       "",
     );
   }
@@ -405,11 +494,14 @@ function renderDecisionsDoc(
   return lines.join("\n");
 }
 
-function renderRequirementDetailDoc(input: {
-  readonly entry: PivotDevlogEntry;
-  readonly fileChanges: ReadonlyArray<PivotDevlogFileChange>;
-  readonly pitfalls: ReadonlyArray<PivotDevlogPitfall>;
-}): string {
+function renderRequirementDetailDoc(
+  zh: boolean,
+  input: {
+    readonly entry: PivotDevlogEntry;
+    readonly fileChanges: ReadonlyArray<PivotDevlogFileChange>;
+    readonly pitfalls: ReadonlyArray<PivotDevlogPitfall>;
+  },
+): string {
   const { entry, fileChanges, pitfalls } = input;
   const code = formatReqCode(entry.ordinal);
   const touched = entry.touchedFiles ?? [];
@@ -446,39 +538,51 @@ function renderRequirementDetailDoc(input: {
     DEVLOG_MANAGED_MARKER,
     `# ${code} · ${entry.title}`,
     "",
-    `> 返回索引：[INDEX.md](../INDEX.md) | 需求总表：[REQUIREMENTS.md](../REQUIREMENTS.md)`,
+    zh
+      ? `> 返回索引：[INDEX.md](../INDEX.md) | 需求总表：[REQUIREMENTS.md](../REQUIREMENTS.md)`
+      : `> Back to index [INDEX.md](../INDEX.md) | Requirements [REQUIREMENTS.md](../REQUIREMENTS.md)`,
     "",
-    "## 需求概述",
+    zh ? "## 需求概述" : "## Overview",
     "",
     entry.summary || entry.title,
     "",
-    `- **状态**：${formatStatusLabel(entry.status)}`,
-    `- **首次提出**：${entry.firstRequestedAt}`,
-    `- **最近更新**：${entry.lastUpdatedAt}`,
-    `- **关联会话**：${entry.threadIds.map((id) => `\`${id}\``).join("、")}`,
+    zh
+      ? `- **状态**：${formatStatusLabel(zh, entry.status)}`
+      : `- **Status** ${formatStatusLabel(zh, entry.status)}`,
+    zh
+      ? `- **首次提出**：${entry.firstRequestedAt}`
+      : `- **First requested** ${entry.firstRequestedAt}`,
+    zh ? `- **最近更新**：${entry.lastUpdatedAt}` : `- **Last updated** ${entry.lastUpdatedAt}`,
+    zh
+      ? `- **关联会话**：${entry.threadIds.map((id) => `\`${id}\``).join("、")}`
+      : `- **Related threads** ${entry.threadIds.map((id) => `\`${id}\``).join(", ")}`,
     "",
   ];
 
   const subs = entry.subRequirements ?? [];
   if (subs.length > 0) {
-    lines.push("## 子需求拆解", "");
+    lines.push(zh ? "## 子需求拆解" : "## Subtasks", "");
     for (let i = 0; i < subs.length; i += 1) {
       const sub = subs[i]!;
       lines.push(
         `### ${entry.ordinal}.${i + 1} ${sub.title}`,
         "",
-        `- **说明**：${sub.summary}`,
-        `- **包含迭代**：${sub.iterationIds.map((id) => `\`${id}\``).join("、")}`,
+        zh ? `- **说明**：${sub.summary}` : `- **Description** ${sub.summary}`,
+        zh
+          ? `- **包含迭代**：${sub.iterationIds.map((id) => `\`${id}\``).join("、")}`
+          : `- **Iterations** ${sub.iterationIds.map((id) => `\`${id}\``).join(", ")}`,
         "",
       );
     }
   }
 
-  lines.push("## 涉及修改的文件", "");
+  lines.push(zh ? "## 涉及修改的文件" : "## Files changed", "");
   if (entryFileMap.size > 0) {
     for (const [fileName, stat] of entryFileMap.entries()) {
       lines.push(
-        `- \`${fileName}\`（修改 ${stat.touches} 次，+${stat.additions} / -${stat.deletions}）`,
+        zh
+          ? `- \`${fileName}\`（修改 ${stat.touches} 次，+${stat.additions} / -${stat.deletions}）`
+          : `- \`${fileName}\` (edits ${stat.touches}, +${stat.additions} / -${stat.deletions})`,
       );
     }
   } else if (touched.length > 0) {
@@ -486,28 +590,38 @@ function renderRequirementDetailDoc(input: {
       lines.push(`- \`${fileName}\``);
     }
   } else {
-    lines.push("- 暂未记录结构化 `file_change`（详见下方迭代改动摘要）。");
+    lines.push(
+      zh
+        ? "- 暂未记录结构化 `file_change`（详见下方迭代改动摘要）。"
+        : "- No structured `file_change` events. See the iteration summaries below.",
+    );
   }
   lines.push("");
 
-  lines.push("## 完整迭代记录", "");
+  lines.push(zh ? "## 完整迭代记录" : "## Iteration history", "");
   for (let i = 0; i < entry.iterations.length; i += 1) {
     const iter = entry.iterations[i]!;
     const promptBody = iter.rawUserPrompt?.trim() || iter.userPrompt;
     lines.push(
-      `### 迭代 ${i + 1}（${iter.createdAt}）`,
+      zh ? `### 迭代 ${i + 1}（${iter.createdAt}）` : `### Iteration ${i + 1} (${iter.createdAt})`,
       "",
-      `- **会话**：${iter.threadTitle || iter.threadId}（\`${iter.threadId}\`）`,
-      `- **原始用户指令**：${promptBody}`,
-      `- **改动摘要**：${iter.changeSummary}`,
+      zh
+        ? `- **会话**：${iter.threadTitle || iter.threadId}（\`${iter.threadId}\`）`
+        : `- **Thread** ${iter.threadTitle || iter.threadId} (\`${iter.threadId}\`)`,
+      zh ? `- **原始用户指令**：${promptBody}` : `- **Original request** ${promptBody}`,
+      zh ? `- **改动摘要**：${iter.changeSummary}` : `- **Change summary** ${iter.changeSummary}`,
       "",
     );
   }
 
   if (relatedPitfalls.length > 0) {
-    lines.push("## 相关踩坑提醒", "");
+    lines.push(zh ? "## 相关踩坑提醒" : "## Related pitfalls", "");
     for (const pit of relatedPitfalls) {
-      lines.push(`- **${pit.title}**：${pit.symptom} → ${pit.resolution}`);
+      lines.push(
+        zh
+          ? `- **${pit.title}**：${pit.symptom} → ${pit.resolution}`
+          : `- **${pit.title}** ${pit.symptom} → ${pit.resolution}`,
+      );
     }
     lines.push("");
   }
@@ -519,10 +633,12 @@ export const materializeProjectLogDocs = Effect.fn("ProjectLogMaterializer.mater
   function* (input: {
     readonly fs: FileSystem.FileSystem;
     readonly path: Path.Path;
+    readonly locale?: string | undefined;
     readonly workspaceRoot: string;
     readonly devlog: PivotProjectDevlog;
     readonly projectMemories: ReadonlyArray<PivotMemoryItem>;
   }): Effect.fn.Return<PivotDevlogDocsExport | null> {
+    const zh = (input.locale ?? "zh").startsWith("zh");
     const trimmedRoot = input.workspaceRoot.trim();
     if (!trimmedRoot) return null;
 
@@ -561,7 +677,7 @@ export const materializeProjectLogDocs = Effect.fn("ProjectLogMaterializer.mater
     const docsToWrite: Array<{ readonly filePath: string; readonly content: string }> = [
       {
         filePath: input.path.join(rootDir, "INDEX.md"),
-        content: renderIndexDoc({
+        content: renderIndexDoc(zh, {
           devlog: input.devlog,
           linkedFacts,
           fileStats,
@@ -572,23 +688,23 @@ export const materializeProjectLogDocs = Effect.fn("ProjectLogMaterializer.mater
       },
       {
         filePath: input.path.join(rootDir, "PROGRESS.md"),
-        content: renderProgressDoc(input.devlog),
+        content: renderProgressDoc(zh, input.devlog),
       },
       {
         filePath: input.path.join(rootDir, "REQUIREMENTS.md"),
-        content: renderRequirementsDoc(input.devlog),
+        content: renderRequirementsDoc(zh, input.devlog),
       },
       {
         filePath: input.path.join(rootDir, "CHANGES.md"),
-        content: renderChangesDoc(input.devlog, fileStats),
+        content: renderChangesDoc(zh, input.devlog, fileStats),
       },
       {
         filePath: input.path.join(rootDir, "PITFALLS.md"),
-        content: renderPitfallsDoc(input.devlog, pitfalls),
+        content: renderPitfallsDoc(zh, input.devlog, pitfalls),
       },
       {
         filePath: input.path.join(rootDir, "DECISIONS.md"),
-        content: renderDecisionsDoc(input.devlog, decisions),
+        content: renderDecisionsDoc(zh, input.devlog, decisions),
       },
     ];
 
@@ -599,7 +715,7 @@ export const materializeProjectLogDocs = Effect.fn("ProjectLogMaterializer.mater
       expectedReqFiles.add(fileName);
       docsToWrite.push({
         filePath: input.path.join(reqDir, fileName),
-        content: renderRequirementDetailDoc({
+        content: renderRequirementDetailDoc(zh, {
           entry,
           fileChanges,
           pitfalls,

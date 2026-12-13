@@ -1,3 +1,11 @@
+# v0.1.5 · Bilingual project logs and group reports
+
+- Project Timeline exports now follow the interface language when you open or sync the timeline. This includes the index, five topic files and per-requirement histories. Original text, paths, IDs and manual notes stay intact.
+- Group Chat now asks members and supervisors to follow the language requested in the topic, including the verdict and final report. The author label follows the interface.
+- Tested against T3 Code v0.1.14 with real Codex models for discussions and routing, plus a Web export round trip in English and Simplified Chinese. The router used built-in rules with no local Qwen weights.
+
+[Verification and limits](https://github.com/mnsgdhr/t3code-plugins/blob/v0.1.5/docs/verification.md) · [Installation and upgrade](https://github.com/mnsgdhr/t3code-plugins/blob/v0.1.5/INSTALL.md)
+
 # v0.1.4 · Standalone Smart Router settings
 
 - Smart Router now shows its settings when installed without Provider Controls. The five featured plugins work together without adding a sixth plugin.

@@ -854,6 +854,17 @@ describe("ProjectDevlogService (Project-wide requirement timeline & merging)", (
         expect(NodeFS.existsSync(NodePath.join(reqDir, "REQ-999.md"))).toBe(false);
         expect(NodeFS.existsSync(NodePath.join(notesDir, "NOTES.md"))).toBe(true);
 
+        const notesPath = NodePath.join(notesDir, "NOTES.md");
+        const readRequirement = () => NodeFS.readFileSync(NodePath.join(reqDir, "REQ-001.md"), "utf8");
+        NodeFS.writeFileSync(notesPath, "Keep this note 原文");
+        yield* devlogService.getDevlog("proj-disk", "en");
+        expect(readRequirement()).toContain("## Overview");
+        expect(readRequirement()).toContain("/Users/dev/projects/demoapp");
+        yield* devlogService.getDevlog("proj-disk", "zh-CN");
+        expect(readRequirement()).toContain("## 需求概述");
+        expect(readRequirement()).not.toContain("## Overview");
+        expect(NodeFS.readFileSync(notesPath, "utf8")).toBe("Keep this note 原文");
+
         // AGENTS.md & CLAUDE.md synced
         const agentsMd = NodeFS.readFileSync(NodePath.join(tempProj, "AGENTS.md"), "utf8");
         expect(agentsMd).toContain("/Users/dev/projects/demoapp");

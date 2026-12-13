@@ -1,3 +1,11 @@
+# v0.1.5 · Live discussions, routing and Markdown exports
+
+Tested with group-chat, smart-router, sidebar, devlog and memory on upstream T3 Code v0.1.14 (`c0eed732`). Used an isolated server, a disposable repository and synthetic tasks. The live checks used the T3 server RPC and CLI.
+
+- Two Codex members (`gpt-6-luna` and `gpt-5.6-luna`) passed verification, discussed duplicate payment events and agreed on event ID deduplication. Checked both replies, the supervisor verdict and the report in English and Simplified Chinese. Deep mode used two read-only threads to inspect a sample README and reached consensus in English.
+- Smart Router completed four real requests. Cheap selected `gpt-5.6-luna`, fast selected `gpt-6.3-astra`, standard selected `gpt-6-astra` and hard selected `gpt-6.2-sol`. The short hard response triggered the over-routing heuristic. Also checked manual cheap selection and feedback. Automatic selection used the built-in fallback rules. Local Qwen, cross-provider failover and quota exhaustion were outside this run.
+- The Web scenario created two threads using Replay, then opened and synced the same timeline in English, Simplified Chinese and English again. Checked the files on disk including the requirement history and a user-owned NOTES.md. Language changes apply to generated labels. They leave source material in its original language.
+
 # v0.1.4 · Five-plugin Web walkthrough
 
 Installed only `group-chat smart-router sidebar devlog memory` in a fresh T3 Code v0.1.14 checkout. Ran T3’s Web scenarios against the development server with Replay (dev), fixture projects and local test data. The original five-plugin v0.1.3 selection hid the Smart Router editor. The installer suite now checks the runtime slot with Smart Router alone.
