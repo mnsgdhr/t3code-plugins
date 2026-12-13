@@ -1,13 +1,13 @@
 @@ 19 0 438 session-recovery
   formatProviderErrorMessage,
   isCodexThreadInUseErrorMessage,
-@@ 49 0 439 session-recovery
+@@ 50 0 439 session-recovery
   GitForkIcon,
-@@ 382 0 440 session-recovery
+@@ 426 0 440 session-recovery
   const [forkingThreadInUse, setForkingThreadInUse] = useState(false);
-@@ 403 1 441 session-recovery
+@@ 450 1 441 session-recovery
   const labelOnly = item !== undefined && inspectorRepeatsLabel(item, previewText, m);
-@@ 456 0 442 session-recovery
+@@ 505 0 442 session-recovery
     let threadInUseForkRunId: (typeof ctx.runs)[number]["id"] | null = null;
     if (
       !warning &&
@@ -22,9 +22,9 @@
         }
       }
     }
-@@ 483 1 443 session-recovery
+@@ 532 1 443 session-recovery
             {formatProviderErrorMessage(item.failure.message, m)}
-@@ 498 0 444 session-recovery
+@@ 547 0 444 session-recovery
         {threadInUseForkRunId !== null && ctx.onForkFromRun ? (
           <div className="ms-7 pb-1">
             <Button

@@ -10,7 +10,7 @@ Choose a model per turn with four tiers, reasoning controls and quota fallback.
 
 ## Upstream comparison
 
-T3 Code v0.1.14 already has a [model picker](https://github.com/pingdotgg/t3code/blob/v0.1.14/apps/web/src/components/chat/ProviderModelPicker.tsx). Classify each turn into four tiers, choose a model and retry on quota limits.
+T3 Code v0.1.16 already has a [model picker](https://github.com/pingdotgg/t3code/blob/v0.1.16/apps/web/src/components/chat/ProviderModelPicker.tsx). Classify each turn into four tiers, choose a model and retry on quota limits.
 
 ## Try it
 
@@ -22,7 +22,7 @@ Changes new-thread model preference and can route work to a different provider. 
 
 ## Ask your agent
 
-> Follow [INSTALL.md](../../INSTALL.md) from mnsgdhr/t3code-plugins at v0.1.5. Install only `smart-router` in a separate v0.1.14 source checkout. Show me the diff and the verification result. Leave accounts, real data and OS permissions untouched.
+> Follow [INSTALL.md](../../INSTALL.md) from mnsgdhr/t3code-plugins at v0.1.6. Install only `smart-router` in a separate v0.1.16 source checkout. Show me the diff and the verification result. Leave accounts, real data and OS permissions untouched.
 
 ```sh
 node kit.mjs plan ../host smart-router

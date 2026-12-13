@@ -1,60 +1,60 @@
-@@ 148 0 197 memory
+@@ 167 0 197 memory
 import * as PivotMemorySkill from "./pivot/PivotMemorySkillService.ts";
-@@ 1606 0 205 memory
+@@ 2072 0 205 memory
       const pivotMemorySkill = yield* PivotMemorySkill.PivotMemorySkillService;
-@@ 2575 0 227 memory
+@@ 3199 0 227 memory
         [WS_METHODS.pivotSkillList]: (input) => pivotMemorySkill.listSkills(input),
-@@ 2575 0 228 memory
+@@ 3199 0 228 memory
         [WS_METHODS.pivotSkillSave]: (input) => pivotMemorySkill.saveSkill(input),
-@@ 2575 0 229 memory
+@@ 3199 0 229 memory
         [WS_METHODS.pivotSkillDelete]: (input) => pivotMemorySkill.deleteSkill(input),
-@@ 2575 0 230 memory
+@@ 3199 0 230 memory
         [WS_METHODS.pivotSkillToggle]: (input) => pivotMemorySkill.toggleSkill(input),
-@@ 2575 0 231 memory
+@@ 3199 0 231 memory
         [WS_METHODS.pivotSkillImport]: (input) => pivotMemorySkill.importExternalSkills(input),
-@@ 2575 0 232 memory
+@@ 3199 0 232 memory
         [WS_METHODS.pivotSkillEnrichAll]: (input) => pivotMemorySkill.enrichSkills(input),
-@@ 2575 0 233 memory
+@@ 3199 0 233 memory
         [WS_METHODS.pivotSkillSyncSymlinks]: (input) => pivotMemorySkill.syncSkillSymlinks(input),
-@@ 2575 0 234 memory
+@@ 3199 0 234 memory
         [WS_METHODS.pivotMemoryList]: (input) => pivotMemorySkill.listMemories(input),
-@@ 2575 0 235 memory
+@@ 3199 0 235 memory
         [WS_METHODS.pivotMemorySave]: (input) => pivotMemorySkill.saveMemory(input),
-@@ 2575 0 236 memory
+@@ 3199 0 236 memory
         [WS_METHODS.pivotMemoryUpdateStatus]: (input) => pivotMemorySkill.updateMemoryStatus(input),
-@@ 2575 0 237 memory
+@@ 3199 0 237 memory
         [WS_METHODS.pivotMemoryDelete]: (input) => pivotMemorySkill.deleteMemory(input),
-@@ 2575 0 238 memory
+@@ 3199 0 238 memory
         [WS_METHODS.pivotMemoryExtractProject]: (input) =>
-@@ 2575 0 239 memory
+@@ 3199 0 239 memory
           pivotMemorySkill.extractProjectMemories(input),
-@@ 2575 0 240 memory
+@@ 3199 0 240 memory
         [WS_METHODS.pivotMemoryProjectRules]: (input) => pivotMemorySkill.getProjectRules(input),
-@@ 2575 0 241 memory
+@@ 3199 0 241 memory
         [WS_METHODS.pivotMemorySyncProjectRules]: (input) =>
-@@ 2575 0 242 memory
+@@ 3199 0 242 memory
           pivotMemorySkill.syncProjectRules(input),
-@@ 2575 0 243 memory
+@@ 3199 0 243 memory
         [WS_METHODS.pivotMemoryScanExternal]: (input) =>
-@@ 2575 0 244 memory
+@@ 3199 0 244 memory
           pivotMemorySkill.scanExternalMemories(input),
-@@ 2575 0 245 memory
+@@ 3199 0 245 memory
         [WS_METHODS.pivotMemoryImportExternal]: (input) =>
-@@ 2575 0 246 memory
+@@ 3199 0 246 memory
           pivotMemorySkill.importExternalMemories(input),
-@@ 2575 0 247 memory
+@@ 3199 0 247 memory
         [WS_METHODS.pivotMemoryDistill]: (input) => pivotMemorySkill.distillMemories(input),
-@@ 2575 0 248 memory
+@@ 3199 0 248 memory
         [WS_METHODS.pivotMemoryPromoteToSkill]: (input) =>
-@@ 2575 0 249 memory
+@@ 3199 0 249 memory
           pivotMemorySkill.promoteMemoryToSkill(input),
-@@ 2575 0 250 memory
+@@ 3199 0 250 memory
         [WS_METHODS.pivotMemoryRecallPreview]: (input) => pivotMemorySkill.recallPreview(input),
-@@ 2575 0 251 memory
+@@ 3199 0 251 memory
         [WS_METHODS.pivotMemoryCuratorStatus]: (input) => pivotMemorySkill.getCuratorStatus(input),
-@@ 2575 0 252 memory
+@@ 3199 0 252 memory
         [WS_METHODS.pivotMemoryCuratorUpdateConfig]: (input) =>
-@@ 2575 0 253 memory
+@@ 3199 0 253 memory
           pivotMemorySkill.updateCuratorConfig(input),
-@@ 2575 0 254 memory
+@@ 3199 0 254 memory
         [WS_METHODS.pivotMemoryCuratorRun]: (input) => pivotMemorySkill.runExperienceCurator(input),

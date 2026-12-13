@@ -1,24 +1,21 @@
-@@ 197 0 151 smart-router|memory|bot|devlog
+@@ 207 0 151 smart-router|memory|bot|devlog
 import { LocalRouterRuntimeServiceLive } from "./pivot/LocalRouterRuntimeService.ts";
-@@ 197 0 152 smart-router|bot
+@@ 207 0 152 smart-router|bot
 import { RouterEvalStoreLive } from "./pivot/RouterEvalStore.ts";
 import { RouterEvalServiceLive } from "./pivot/RouterEvalService.ts";
-@@ 197 0 153 devlog|memory
+@@ 207 0 153 devlog|memory
 import { ProjectDevlogServiceLive } from "./pivot/ProjectDevlogService.ts";
 import { ProjectDevlogStoreLive } from "./pivot/ProjectDevlogStore.ts";
 import { PivotMemorySkillStoreLive } from "./pivot/PivotMemorySkillStore.ts";
-@@ 197 0 157 bot|desktop-mcp
+@@ 207 0 157 bot|desktop-mcp
 import { PivotComputerUseServiceLive } from "./pivot/PivotComputerUseService.ts";
-@@ 197 0 160 bot|group-chat|desktop-mcp
+@@ 207 0 160 bot|group-chat|desktop-mcp
 import * as PivotAssistantHttp from "./pivot/PivotAssistantHttp.ts";
-@@ 942 0 171 bot|group-chat|desktop-mcp
+@@ 966 0 171 bot|group-chat|desktop-mcp
     PivotAssistantHttp.layer,
-@@ 980 0 173 desktop-mcp&!group-chat&!bot
+@@ 1005 0 173 desktop-mcp&!group-chat&!bot
   Layer.provide(PivotComputerUseServiceLive),
-@@ 802 43 4003 smart-router|devlog|memory|bot|group-chat
-)
-  .pipe(
-    Layer.provideMerge(layerOrchestrationApplication),
+@@ 827 0 4003 smart-router|devlog|memory|bot|group-chat
 // @kit devlog
     Layer.provideMerge(ProjectDevlogServiceLive),
 // @kit *
@@ -34,58 +31,8 @@ import * as PivotAssistantHttp from "./pivot/PivotAssistantHttp.ts";
 // @kit smart-router|memory|bot|devlog
     Layer.provideMerge(LocalRouterRuntimeServiceLive),
 // @kit *
-    Layer.provideMerge(TextGeneration.layer),
-    // One hub, which the feeders above and the workflow store inside the runtime publish to.
-    Layer.provideMerge(MilestoneHub.layer),
-    Layer.provideMerge(Layer.merge(layerTaskFolders, LayoutCommandApprovalWrites.layer)),
-    Layer.provideMerge(RuntimeLayer.layerEventInfrastructure),
-    // Settlement registers queued settle scripts in PendingSettleScripts; storage cleanup reads them.
-    Layer.provideMerge(
-      Layer.mergeAll(ProjectStore.layer, ThreadSearch.layer, PendingSettleScripts.layer),
-    ),
-    Layer.provideMerge(SecretCheck.layer),
-    Layer.provideMerge(SecretResolver.layer),
-  )
-  .pipe(
-    // Above the settings it writes when a theme is applied.
-    Layer.provideMerge(EnvironmentTheme.layer),
-    Layer.provideMerge(layerServerSettings),
-    Layer.provideMerge(layerSourceControlProviderRegistry),
-    Layer.provideMerge(layerGit),
-    Layer.provideMerge(layerVcs),
-    Layer.provideMerge(Layer.mergeAll(layerTerminal, layerPreview, layerDevice)),
-    Layer.provideMerge(layerPersistence),
-    Layer.provideMerge(Layer.mergeAll(Keybindings.layer, UsageLimitSources.layer)),
-    Layer.provideMerge(ProviderRegistry.layer),
-    Layer.provideMerge(
-      ProviderInstanceRegistryHydration.layer.pipe(
-        Layer.provide(SqlitePersistence.layerConfig),
-        Layer.provide(layerNativeTelemetry),
-      ),
-    ),
-    // One gate for the server, below hydration so the Claude adapter sees it: layers memoize by
-    // reference, so the runtime layer shares it.
-    Layer.provideMerge(ProviderInstallationGate.layer),
-    // Provider hydration builds the Claude runner, which reports agents to the same scanner the
-    // terminal and preview layers share.
-    Layer.provideMerge(layerPortScanner),
-    Layer.provideMerge(
-      Layer.mergeAll(
-        AntigravityInstallation.AntigravityInstallation.layer.pipe(
-          Layer.provide(layerServerSettings),
-        ),
-        CodexInstallation.CodexInstallation.layer,
-      ),
-    ),
-  );
-@@ 974 49 4004 bot|group-chat&desktop-mcp
-)
-  .pipe(
-    Layer.provide(
-      PullRequestReviewGuideService.layer.pipe(Layer.provide(PullRequestReviewGuides.layer)),
-    ),
-    // delegate_task to a linked environment, from /mcp and the follower above.
-    Layer.provide(RemoteDelegation.layer.pipe(Layer.provide(ProjectionStoreV2.layer))),
+).pipe(
+@@ 1005 0 4004 bot|group-chat&desktop-mcp
 // @kit bot
     Layer.provide(
       PivotAssistantServiceLive.pipe(
@@ -102,48 +49,4 @@ import * as PivotAssistantHttp from "./pivot/PivotAssistantHttp.ts";
       ),
     ),
 // @kit *
-    // Links agents ask for: shown in a thread from /mcp, answered over WebSocket.
-    Layer.provide(PeerLinkRequests.layer),
-    // Moving a thread to a linked environment, from Settings, menus and agents,
-    // and applying one moved here (t3_thread_import).
-    Layer.provide(
-      Layer.merge(
-        ThreadHandoff.layer.pipe(Layer.provide(ProjectionStoreV2.layer)),
-        HandoffImport.layer,
-      ).pipe(Layer.provideMerge(HandoffGit.layer)),
-    ),
-    // Share the service so HTTP/WS clients single-flight reads and invalidate each other's cached patches.
-    Layer.provide(layerPullRequestService),
-    Layer.provide(layerThreadIssueService),
-    Layer.provide(layerIssueService),
-  )
-  .pipe(
-    // The same activity instance RunExecutionService reports to, by layer memoization.
-    Layer.provide(
-      ServerBrowser.layer.pipe(
-        Layer.provide(Layer.merge(DesktopBrowserChannel.layer, PreviewAgentActivity.layer)),
-      ),
-    ),
-    Layer.provide(PreviewBrowser.layer),
-    // Links to other environments, shared by clients (WebSocket) and agents (/mcp).
-    Layer.provide(
-      Layer.mergeAll(PeerForwarding.layer, PeerThreadRelay.layer, PeerClientPairing.layer).pipe(
-        Layer.provideMerge(PeerMcpClient.layer),
-        Layer.provideMerge(PeerLinks.layer),
-      ),
-    ),
-    Layer.provide(
-      SpeechService.layer.pipe(
-        Layer.provide(layerServerSettings),
-        Layer.provide(SpeechModelStore.layer),
-      ),
-    ),
-    Layer.provide(CloudSpeech.layer.pipe(Layer.provide(SecretResolver.layer))),
-    Layer.provide(layerServerSettings),
-    Layer.provide(PreviewAutomationBroker.layer),
-    Layer.provide(ServerSelfUpdate.layer.pipe(Layer.provide(layerDesktopAppUpdate))),
-    Layer.provide(ProviderMaintenanceRunner.layer),
-    Layer.provide(layerCommandReadiness),
-    Layer.provide(ServerHttp.layerBrowserApiCors),
-    Layer.provide(ServerHttp.layerHttpCompression),
-  );
+).pipe(

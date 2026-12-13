@@ -1,11 +1,11 @@
-@@ 90 0 85 memory
+@@ 99 0 85 memory
 import { PivotMemorySkillService } from "../pivot/PivotMemorySkillService.ts";
-@@ 438 0 86 memory
+@@ 478 0 86 memory
     const maybeMemorySkill = yield* Effect.serviceOption(PivotMemorySkillService);
-@@ 1409 2 87 memory
+@@ 1754 2 87 memory
       // Inject Pivot unified memory & on-demand central skills before dispatching to any provider.
       const baseUserText =
-@@ 1414 0 88 memory
+@@ 1759 0 88 memory
       const shouldInjectPivotContext =
         Option.isSome(maybeMemorySkill) &&
         !slashCommand &&

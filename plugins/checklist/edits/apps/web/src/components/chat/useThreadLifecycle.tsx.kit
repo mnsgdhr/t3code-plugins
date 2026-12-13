@@ -1,19 +1,19 @@
 @@ 4 1 454 checklist
 import type { EnvironmentThreadShell, ThreadStructure } from "@t3tools/client-runtime/state/shell";
-@@ 80 0 455 checklist
+@@ 85 0 455 checklist
   shouldShowGoalBanner,
-@@ 94 0 456 checklist
+@@ 99 0 456 checklist
 const EMPTY_PROJECTION_MESSAGES: ThreadStructure["messages"] = [];
-@@ 121 0 457 checklist
+@@ 128 0 457 checklist
   /** True while the user has a newly sent turn that the server has not yet acknowledged. */
   readonly hasPendingOptimisticTurn?: boolean;
-@@ 124 0 458 checklist
+@@ 131 0 458 checklist
   readonly projectionMessages?: ThreadStructure["messages"];
-@@ 175 0 459 checklist
+@@ 183 0 459 checklist
     hasPendingOptimisticTurn = false,
-@@ 177 0 460 checklist
+@@ 185 0 460 checklist
     projectionMessages = EMPTY_PROJECTION_MESSAGES,
-@@ 609 0 461 checklist
+@@ 625 0 461 checklist
   const showActiveGoal = shouldShowGoalBanner({
     goal: activeGoal,
     isWorking,
@@ -21,5 +21,5 @@ const EMPTY_PROJECTION_MESSAGES: ThreadStructure["messages"] = [];
     messages: projectionMessages,
     latestRunId: activeLatestRun?.runId ?? null,
   });
-@@ 610 1 462 checklist
+@@ 626 1 462 checklist
     activeThread && activeGoal !== null && showActiveGoal

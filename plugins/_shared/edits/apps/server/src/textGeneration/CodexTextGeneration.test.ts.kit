@@ -1,10 +1,10 @@
-@@ 572 1 175 bot|group-chat
+@@ 653 1 175 bot|group-chat
           generateTranscriptionPostProcessing: ({ modelSelection }) =>
             Effect.sync(() => {
               calls.push(modelSelection);
               return { transcription: "Checked selected model" };
             }),
-@@ 613 0 176 bot|group-chat
+@@ 694 0 176 bot|group-chat
     if (primaryState === "signed out") {
       yield* service.generateTranscriptionPostProcessing({
         cwd: "/tmp",

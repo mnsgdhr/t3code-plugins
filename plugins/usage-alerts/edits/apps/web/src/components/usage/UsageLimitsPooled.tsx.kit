@@ -1,16 +1,16 @@
-@@ 15 0 528 usage-alerts
+@@ 16 0 528 usage-alerts
 import { useNavigate } from "@tanstack/react-router";
-@@ 38 1 529 usage-alerts
+@@ 39 1 529 usage-alerts
 import { Alert, AlertAction, AlertTitle } from "../ui/alert";
-@@ 43 1 530 usage-alerts
+@@ 44 1 530 usage-alerts
   collectLimitNoticeItems,
   type LimitNoticeItem,
-@@ 696 1 531 usage-alerts
+@@ 816 1 531 usage-alerts
   const notices = collectLimitNoticeItems(presentations, m);
-@@ 791 1 532 usage-alerts
+@@ 910 1 532 usage-alerts
 function LimitNotices({ notices }: { readonly notices: readonly LimitNoticeItem[] }) {
   const navigate = useNavigate();
-@@ 793 0 533 usage-alerts
+@@ 912 0 533 usage-alerts
   const hasAction = notices.some((notice) => notice.providerAction !== undefined);
   if (!hasAction) {
     return (
@@ -24,7 +24,7 @@ function LimitNotices({ notices }: { readonly notices: readonly LimitNoticeItem[
       </Alert>
     );
   }
-@@ 794 8 534 usage-alerts
+@@ 913 8 534 usage-alerts
     <div className="flex flex-col gap-2">
       {notices.map((notice) => {
         const action = notice.providerAction;

@@ -1,10 +1,10 @@
-@@ 23 0 708 session-recovery
+@@ 27 0 708 session-recovery
   formatProviderErrorMessage,
   formatProviderErrorTitle,
   formatSystemNoticeMessage,
-@@ 672 1 709 session-recovery
+@@ 676 1 709 session-recovery
   if (item.type === "system_notice") return formatSystemNoticeMessage(item.message, resolve);
-@@ 674 0 710 session-recovery
+@@ 678 0 710 session-recovery
   if (item.type === "error") {
     return (
       formatProviderErrorTitle(item.title, resolve) ??
@@ -13,6 +13,6 @@
         : resolve(msg("Provider error")))
     );
   }
-@@ 714 4 711 session-recovery
-@@ 795 1 712 session-recovery
+@@ 718 4 711 session-recovery
+@@ 801 1 712 session-recovery
       return formatProviderErrorMessage(item.failure.message, resolve);

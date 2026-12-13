@@ -3,7 +3,7 @@
 @@ 22 0 538 smart-router
   let lastUsedModelSelection: { instanceId: string; model: string } | null = null;
   let smartRouterDefaultSelection: { instanceId: string; model: string } | null = null;
-@@ 101 0 539 smart-router
+@@ 104 0 539 smart-router
     get lastUsedModelSelection() {
       return lastUsedModelSelection;
     },
@@ -16,16 +16,16 @@
     setSmartRouterDefaultSelection(selection: { instanceId: string; model: string } | null) {
       smartRouterDefaultSelection = selection;
     },
-@@ 113 0 540 smart-router
+@@ 116 0 540 smart-router
       lastUsedModelSelection = null;
       smartRouterDefaultSelection = null;
-@@ 133 0 541 smart-router
+@@ 137 0 541 smart-router
       draftStore.setModelSelection.mockClear();
-@@ 135 1 542 smart-router
-@@ 223 0 543 smart-router
+@@ 139 1 542 smart-router
+@@ 227 0 543 smart-router
     getLastUsedModelSelection: () => testState.lastUsedModelSelection,
-@@ 230 1 544 smart-router
-@@ 232 1 545 smart-router
+@@ 234 1 544 smart-router
+@@ 236 1 545 smart-router
 vi.mock("../providerInstances", () => ({
   isProviderInstanceSelectableForProject: () => true,
   resolveDefaultProviderModelSelection: () => null,
@@ -46,7 +46,7 @@ vi.mock("../providerInstances", () => ({
     };
   },
 }));
-@@ 342 0 546 smart-router
+@@ 346 0 546 smart-router
 
   it("prioritizes the user's last-used model selection when opening a new thread", async () => {
     testState.reset(null);

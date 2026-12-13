@@ -1,27 +1,27 @@
-@@ 227 0 297 checklist
+@@ 240 0 297 checklist
 import { LiveStepChecklistDock } from "./chat/LiveStepChecklistDock";
-@@ 466 0 301 checklist
+@@ 489 0 301 checklist
 const EMPTY_PROJECTION_MESSAGES: ThreadStructure["messages"] = [];
-@@ 2738 0 308 checklist
+@@ 2877 0 308 checklist
   const hasPendingOptimisticTurn = optimisticUserMessages.some(
     (message) =>
       message.inputIntent !== "queued_turn" &&
       !serverProjection?.messages.some((committed) => committed.id === message.id),
   );
-@@ 2772 0 309 checklist
+@@ 2912 0 309 checklist
     hasPendingOptimisticTurn,
-@@ 2775 0 310 checklist
+@@ 2915 0 310 checklist
     projectionMessages: serverProjection?.messages ?? EMPTY_PROJECTION_MESSAGES,
-@@ 2806 5 311 checklist
+@@ 2950 6 311 checklist
   const pendingHandoff =
     isWorking || hasPendingOptimisticTurn
       ? null
       : resolvePendingHandoff(
           serverProjection,
           pendingHandoffSelectionUsable ? pendingHandoffSelection : null,
-          providerStatuses,
+          providerStatuses, freshSessionPending,
         );
-@@ 4072 0 317 checklist
+@@ 4287 0 317 checklist
                     {!isDraftHeroState && serverProjection ? (
                       <LiveStepChecklistDock
                         environmentId={

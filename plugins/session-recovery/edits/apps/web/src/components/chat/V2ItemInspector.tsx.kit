@@ -4,9 +4,9 @@ import {
   formatProviderErrorMessage,
   formatSystemNoticeMessage,
 } from "@t3tools/client-runtime/work-log/presentation";
-@@ 345 0 450 session-recovery
+@@ 379 0 450 session-recovery
   const messages = useMessages();
-@@ 524 2 451 session-recovery
+@@ 572 2 451 session-recovery
       {item.type === "system_notice" ? (
         <StructuredValue value={formatSystemNoticeMessage(item.message, messages)} />
       ) : null}

@@ -1,36 +1,36 @@
-@@ 148 0 198 bot
+@@ 167 0 198 bot
 import * as PivotAssistant from "./pivot/PivotAssistantService.ts";
-@@ 1606 0 206 bot
+@@ 2072 0 206 bot
       const pivotAssistant = yield* PivotAssistant.PivotAssistantService;
-@@ 2575 0 255 bot
+@@ 3199 0 255 bot
         [WS_METHODS.pivotAssistantSnapshot]: (input) => pivotAssistant.getSnapshot(input),
-@@ 2575 0 256 bot
+@@ 3199 0 256 bot
         [WS_METHODS.pivotAssistantSend]: (input) => pivotAssistant.sendMessage(input),
-@@ 2575 0 257 bot
+@@ 3199 0 257 bot
         [WS_METHODS.pivotAssistantResolveAction]: (input) => pivotAssistant.resolveAction(input),
-@@ 2575 0 258 bot
+@@ 3199 0 258 bot
         [WS_METHODS.pivotAssistantClear]: (input) => pivotAssistant.clearMessages(input),
-@@ 2575 0 259 bot
+@@ 3199 0 259 bot
         [WS_METHODS.pivotConnectorsList]: (input) => pivotAssistant.listConnectors(input),
-@@ 2575 0 260 bot
+@@ 3199 0 260 bot
         [WS_METHODS.pivotGoogleSaveConfig]: (input) => pivotAssistant.saveGoogleConfig(input),
-@@ 2575 0 261 bot
+@@ 3199 0 261 bot
         [WS_METHODS.pivotGoogleStartOAuth]: (input) => pivotAssistant.startGoogleOAuth(input),
-@@ 2575 0 262 bot
+@@ 3199 0 262 bot
         [WS_METHODS.pivotGoogleConnectToken]: (input) => pivotAssistant.connectGoogleToken(input),
-@@ 2575 0 263 bot
+@@ 3199 0 263 bot
         [WS_METHODS.pivotGoogleTest]: () => pivotAssistant.testGoogleConnection(),
-@@ 2575 0 264 bot
+@@ 3199 0 264 bot
         [WS_METHODS.pivotGoogleDisconnect]: (input) => pivotAssistant.disconnectGoogle(input),
-@@ 2575 0 265 bot
+@@ 3199 0 265 bot
         [WS_METHODS.pivotComposioSaveKey]: (input) => pivotAssistant.saveComposioKey(input),
-@@ 2575 0 266 bot
+@@ 3199 0 266 bot
         [WS_METHODS.pivotComposioStartConnect]: (input) =>
-@@ 2575 0 267 bot
+@@ 3199 0 267 bot
           pivotAssistant.startComposioConnect(input),
-@@ 2575 0 268 bot
+@@ 3199 0 268 bot
         [WS_METHODS.pivotComposioSync]: (input) => pivotAssistant.syncComposioConnections(input),
-@@ 2575 0 269 bot
+@@ 3199 0 269 bot
         [WS_METHODS.pivotComposioDisconnect]: (input) => pivotAssistant.disconnectComposio(input),
-@@ 4086 0 287 bot
+@@ 4745 0 287 bot
     const pivotAssistant = yield* PivotAssistant.PivotAssistantService;

@@ -1,4 +1,4 @@
-@@ 468 0 772 smart-router
+@@ 471 0 772 smart-router
 import {
   PivotRouterDecisionRecord,
   PivotRouterError,
@@ -19,31 +19,31 @@ import {
   PivotRouterTestClassifyResult,
   PivotRouterTrainLoraInput,
 } from "./pivotRouterEval.ts";
-@@ 691 0 777 smart-router
+@@ 694 0 777 smart-router
   pivotRouterStatus: "pivot.router.status",
-@@ 691 0 778 smart-router
+@@ 694 0 778 smart-router
   pivotRouterDownloadModel: "pivot.router.downloadModel",
-@@ 691 0 779 smart-router
+@@ 694 0 779 smart-router
   pivotRouterStartRuntime: "pivot.router.startRuntime",
-@@ 691 0 780 smart-router
+@@ 694 0 780 smart-router
   pivotRouterStopRuntime: "pivot.router.stopRuntime",
-@@ 691 0 781 smart-router
+@@ 694 0 781 smart-router
   pivotRouterTestClassify: "pivot.router.testClassify",
-@@ 691 0 782 smart-router
+@@ 694 0 782 smart-router
   pivotRouterEvalSummary: "pivot.router.evalSummary",
-@@ 691 0 783 smart-router
+@@ 694 0 783 smart-router
   pivotRouterLatestForThread: "pivot.router.latestForThread",
-@@ 691 0 784 smart-router
+@@ 694 0 784 smart-router
   pivotRouterSubmitFeedback: "pivot.router.submitFeedback",
-@@ 691 0 785 smart-router
+@@ 694 0 785 smart-router
   pivotRouterRunShadowEval: "pivot.router.runShadowEval",
-@@ 691 0 786 smart-router
+@@ 694 0 786 smart-router
   pivotRouterExportDataset: "pivot.router.exportDataset",
-@@ 691 0 787 smart-router
+@@ 694 0 787 smart-router
   pivotRouterTrainLora: "pivot.router.trainLora",
-@@ 691 0 788 smart-router
+@@ 694 0 788 smart-router
   pivotRouterRollbackLora: "pivot.router.rollbackLora",
-@@ 2574 0 842 smart-router
+@@ 2604 0 842 smart-router
 const WsPivotRouterStatusRpc = Rpc.make(WS_METHODS.pivotRouterStatus, {
   payload: PivotRouterStatusInput,
   success: PivotRouterRuntimeStatus,
@@ -110,33 +110,33 @@ const WsPivotRouterTrainLoraRpc = Rpc.make(WS_METHODS.pivotRouterTrainLora, {
   error: Schema.Union([PivotRouterError, EnvironmentAuthorizationError]),
 });
 
-@@ 2574 0 847 smart-router
+@@ 2604 0 847 smart-router
 const WsPivotRouterRollbackLoraRpc = Rpc.make(WS_METHODS.pivotRouterRollbackLora, {
   payload: PivotRouterRollbackLoraInput,
   success: PivotRouterEvalSummary,
   error: Schema.Union([PivotRouterError, EnvironmentAuthorizationError]),
 });
-@@ 2942 0 848 smart-router
+@@ 2972 0 848 smart-router
   WsPivotRouterStatusRpc,
-@@ 2942 0 849 smart-router
+@@ 2972 0 849 smart-router
   WsPivotRouterDownloadModelRpc,
-@@ 2942 0 850 smart-router
+@@ 2972 0 850 smart-router
   WsPivotRouterStartRuntimeRpc,
-@@ 2942 0 851 smart-router
+@@ 2972 0 851 smart-router
   WsPivotRouterStopRuntimeRpc,
-@@ 2942 0 852 smart-router
+@@ 2972 0 852 smart-router
   WsPivotRouterTestClassifyRpc,
-@@ 2942 0 853 smart-router
+@@ 2972 0 853 smart-router
   WsPivotRouterEvalSummaryRpc,
-@@ 2942 0 854 smart-router
+@@ 2972 0 854 smart-router
   WsPivotRouterLatestForThreadRpc,
-@@ 2942 0 855 smart-router
+@@ 2972 0 855 smart-router
   WsPivotRouterSubmitFeedbackRpc,
-@@ 2942 0 856 smart-router
+@@ 2972 0 856 smart-router
   WsPivotRouterRunShadowEvalRpc,
-@@ 2942 0 857 smart-router
+@@ 2972 0 857 smart-router
   WsPivotRouterExportDatasetRpc,
-@@ 2942 0 858 smart-router
+@@ 2972 0 858 smart-router
   WsPivotRouterTrainLoraRpc,
-@@ 2942 0 859 smart-router
+@@ 2972 0 859 smart-router
   WsPivotRouterRollbackLoraRpc,

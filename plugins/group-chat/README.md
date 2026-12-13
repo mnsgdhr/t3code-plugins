@@ -12,7 +12,7 @@ Ask for a language in the topic to guide the members, supervisor and final repor
 
 ## Upstream comparison
 
-T3 Code v0.1.14 already has [delegated tasks](https://github.com/pingdotgg/t3code/blob/v0.1.14/apps/server/src/orchestration-v2/DelegatedTaskQuestionReactor.ts). Run a shared discussion with 2–6 agents, a supervisor, round limits and a Markdown transcript.
+T3 Code v0.1.16 already has [delegated tasks](https://github.com/pingdotgg/t3code/blob/v0.1.16/apps/server/src/orchestration-v2/DelegatedTaskQuestionReactor.ts). Run a shared discussion with 2–6 agents, a supervisor, round limits and a Markdown transcript.
 
 ## Try it
 
@@ -24,7 +24,7 @@ Each participant and supervisor can consume quota. Context and attachments may g
 
 ## Ask your agent
 
-> Follow [INSTALL.md](../../INSTALL.md) from mnsgdhr/t3code-plugins at v0.1.5. Install only `group-chat` in a separate v0.1.14 source checkout. Show me the diff and the verification result. Leave accounts, real data and OS permissions untouched.
+> Follow [INSTALL.md](../../INSTALL.md) from mnsgdhr/t3code-plugins at v0.1.6. Install only `group-chat` in a separate v0.1.16 source checkout. Show me the diff and the verification result. Leave accounts, real data and OS permissions untouched.
 
 ```sh
 node kit.mjs plan ../host group-chat

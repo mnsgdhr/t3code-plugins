@@ -1,4 +1,4 @@
-@@ 468 0 773 devlog
+@@ 471 0 773 devlog
 import {
   PivotDevlogError,
   PivotDevlogGetInput,
@@ -8,17 +8,17 @@ import {
   PivotDevlogUpdateEntryInput,
   PivotProjectDevlog,
 } from "./pivotDevlog.ts";
-@@ 691 0 789 devlog
+@@ 694 0 789 devlog
   pivotDevlogGet: "pivot.devlog.get",
-@@ 691 0 790 devlog
+@@ 694 0 790 devlog
   pivotDevlogSync: "pivot.devlog.sync",
-@@ 691 0 791 devlog
+@@ 694 0 791 devlog
   pivotDevlogUpdateEntry: "pivot.devlog.updateEntry",
-@@ 691 0 792 devlog
+@@ 694 0 792 devlog
   pivotDevlogMergeEntries: "pivot.devlog.mergeEntries",
-@@ 691 0 793 devlog
+@@ 694 0 793 devlog
   pivotDevlogSplitIteration: "pivot.devlog.splitIteration",
-@@ 2574 0 843 devlog
+@@ 2604 0 843 devlog
 const WsPivotDevlogGetRpc = Rpc.make(WS_METHODS.pivotDevlogGet, {
   payload: PivotDevlogGetInput,
   success: PivotProjectDevlog,
@@ -49,13 +49,13 @@ const WsPivotDevlogSplitIterationRpc = Rpc.make(WS_METHODS.pivotDevlogSplitItera
   error: Schema.Union([PivotDevlogError, EnvironmentAuthorizationError]),
 });
 
-@@ 2942 0 860 devlog
+@@ 2972 0 860 devlog
   WsPivotDevlogGetRpc,
-@@ 2942 0 861 devlog
+@@ 2972 0 861 devlog
   WsPivotDevlogSyncRpc,
-@@ 2942 0 862 devlog
+@@ 2972 0 862 devlog
   WsPivotDevlogUpdateEntryRpc,
-@@ 2942 0 863 devlog
+@@ 2972 0 863 devlog
   WsPivotDevlogMergeEntriesRpc,
-@@ 2942 0 864 devlog
+@@ 2972 0 864 devlog
   WsPivotDevlogSplitIterationRpc,

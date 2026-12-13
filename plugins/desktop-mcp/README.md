@@ -6,7 +6,7 @@ Expose four macOS tools for listing windows, inspecting UI, taking screenshots a
 
 ## Upstream comparison
 
-T3 Code v0.1.14 already has [device tools for simulators and emulators](https://github.com/pingdotgg/t3code/blob/v0.1.14/apps/server/src/mcp/toolkits/device/tools.ts). Add four macOS desktop tools for window discovery, UI inspection, screenshots and actions. Requires OS permissions.
+T3 Code v0.1.16 already has [device tools for simulators and emulators](https://github.com/pingdotgg/t3code/blob/v0.1.16/apps/server/src/mcp/toolkits/device/tools.ts). Add four macOS desktop tools for window discovery, UI inspection, screenshots and actions. Requires OS permissions.
 
 ## Try it
 
@@ -18,7 +18,7 @@ High access. Can expose private windows or change desktop state. Requires macOS 
 
 ## Ask your agent
 
-> Follow [INSTALL.md](../../INSTALL.md) from mnsgdhr/t3code-plugins at v0.1.5. Install only `desktop-mcp` in a separate v0.1.14 source checkout. Show me the diff and the verification result. Leave accounts, real data and OS permissions untouched.
+> Follow [INSTALL.md](../../INSTALL.md) from mnsgdhr/t3code-plugins at v0.1.6. Install only `desktop-mcp` in a separate v0.1.16 source checkout. Show me the diff and the verification result. Leave accounts, real data and OS permissions untouched.
 
 ```sh
 node kit.mjs plan ../host desktop-mcp

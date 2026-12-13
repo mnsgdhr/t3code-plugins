@@ -1,9 +1,9 @@
-@@ 80 0 337 sidebar
-  EyeIcon,
-  EyeOffIcon,
-@@ 82 0 338 sidebar
-  FolderTreeIcon,
-@@ 297 0 345 sidebar
+@@ 81 0 337 sidebar
+import { EyeIcon,   EyeOffIcon } from "lucide-react";
+import { SidebarHeaderIconButton } from "./sidebar/SidebarThreadHeader";
+@@ 81 0 338 sidebar
+import { FolderTreeIcon } from "lucide-react";
+@@ 298 0 345 sidebar
 import { SidebarDeviceTreeSection } from "./sidebar/SidebarDeviceTreeSection";
 import {
   deviceAgentSyncKey,
@@ -23,31 +23,31 @@ import {
   type SidebarDeviceTreeHiddenState,
   type SidebarDeviceTreeNode,
 } from "./sidebar/sidebarDeviceTree";
-@@ 463 0 347 sidebar
+@@ 482 0 347 sidebar
   readonly deviceTreeMode?: boolean;
-@@ 477 0 348 sidebar
+@@ 496 0 348 sidebar
     deviceTreeMode = false,
-@@ 480 1 349 sidebar
+@@ 499 1 349 sidebar
   // Folders already separate the work, so boring/tree modes have no Working shelf.
-@@ 482 1 350 sidebar
+@@ 501 1 350 sidebar
     useClientSettings((s) => s.sidebarWorkingShelfEnabled) &&
     folderGroups === null &&
     !deviceTreeMode;
-@@ 529 1 351 sidebar
+@@ 548 1 351 sidebar
     sortActiveBySend: folderGroups !== null || deviceTreeMode,
-@@ 535 1 352 sidebar
+@@ 554 1 352 sidebar
   // Older settled threads load in pages; in device tree mode we eagerly load them so imported
   // and settled conversations appear directly beneath their owning project.
-@@ 541 2 353 sidebar
+@@ 560 2 353 sidebar
     expanded: settledShelfExpanded || deviceTreeMode,
     visibleCount: deviceTreeMode ? Math.max(settledVisibleCount, 200) : settledVisibleCount,
-@@ 574 1 354 sidebar
-@@ 577 2 355 sidebar
+@@ 593 1 354 sidebar
+@@ 596 2 355 sidebar
           const hidden = collapsed
             ? folder.threads
             : tail.filter((thread) => threadShellKey(thread) !== routeRowThreadKey);
           const listsAll = !collapsed && (showAll || hidden.length === 0);
-@@ 582 6 356 sidebar
+@@ 601 6 356 sidebar
             threads: collapsed
               ? EMPTY_THREADS
               : listsAll
@@ -56,10 +56,10 @@ import {
                     ...folder.threads.slice(0, previewCount),
                     ...routeThreadOnly(tail, routeRowThreadKey),
                   ],
-@@ 638 0 357 sidebar
+@@ 656 0 357 sidebar
     projectExpandedById,
     setProjectExpanded,
-@@ 850 0 358 sidebar
+@@ 894 0 358 sidebar
   const projectGroupByRefKey = new Map(
     projectGroups.flatMap((group) =>
       group.memberProjects.map(
@@ -67,11 +67,11 @@ import {
       ),
     ),
   );
-@@ 877 0 359 sidebar
+@@ 913 0 359 sidebar
     environments,
-@@ 885 0 360 sidebar
+@@ 920 0 360 sidebar
     projectGroupByRefKey,
-@@ 947 0 361 sidebar
+@@ 968 0 361 sidebar
 const SIDEBAR_DEVICE_TREE_ENABLED_KEY = "pivot.sidebar.deviceTreeMode";
 const SIDEBAR_COLLAPSED_DEVICES_KEY = "pivot.sidebar.collapsedDevices";
 const SIDEBAR_COLLAPSED_DEVICE_AGENTS_KEY = "pivot.sidebar.collapsedDeviceAgents";
@@ -95,11 +95,11 @@ function updateBooleanRecordFlag(
   delete next[key];
   return next;
 }
-@@ 951 0 362 sidebar
+@@ 972 0 362 sidebar
     environments,
-@@ 959 0 363 sidebar
+@@ 979 0 363 sidebar
     projectGroupByRefKey,
-@@ 1032 0 364 sidebar
+@@ 1055 0 364 sidebar
   const [deviceTreeEnabled, setDeviceTreeEnabled] = useLocalStorage(
     SIDEBAR_DEVICE_TREE_ENABLED_KEY,
     false,
@@ -139,15 +139,15 @@ function updateBooleanRecordFlag(
   const [showAllSettledProjectKeys, setShowAllSettledProjectKeys] = useState<ReadonlySet<string>>(
     () => new Set(),
   );
-@@ 1160 0 368 sidebar
+@@ 1173 0 368 sidebar
   const visibilityThreads = threads.filter((thread) => {
     const hidden = isSidebarThreadHidden(thread, sidebarHiddenState);
     return showHiddenView ? hidden : !hidden;
   });
-@@ 1163 2 369 sidebar
+@@ 1176 2 369 sidebar
       ? visibilityThreads
       : visibilityThreads.map((thread) =>
-@@ 1342 0 370 sidebar
+@@ 1300 0 370 sidebar
 // @kit devlog
   const openProjectFolderDevlog = useStableCallback((group: SidebarProjectSnapshot) => {
     if (isMobile) setOpenMobile(false);
@@ -362,7 +362,7 @@ function updateBooleanRecordFlag(
           sidebarDeviceProjectHiddenKey(member.environmentId, String(member.id))
         ] === true,
     );
-@@ 1350 0 371 sidebar
+@@ 1308 0 371 sidebar
       const allMembersHiddenByProject =
         group.memberProjects.length > 0 &&
         group.memberProjects.every(
@@ -374,7 +374,7 @@ function updateBooleanRecordFlag(
       const anyMemberHiddenByDevice = group.memberProjects.some(
         (member) => hiddenDevicesById[String(member.environmentId)] === true,
       );
-@@ 1355 0 372 sidebar
+@@ 1313 0 372 sidebar
               {
                 id: "sync-sessions",
                 label: gt`Sync external sessions`,
@@ -383,7 +383,7 @@ function updateBooleanRecordFlag(
 // @kit devlog
               { id: "devlog", label: gt`Project timeline` },
 // @kit *
-@@ 1364 0 373 sidebar
+@@ 1322 0 373 sidebar
               allMembersHiddenByProject
                 ? {
                     id: "unhide",
@@ -404,7 +404,7 @@ function updateBooleanRecordFlag(
                       icon: "eye-off",
                       separatorBefore: true,
                     },
-@@ 1374 0 374 sidebar
+@@ 1332 0 374 sidebar
           case "sync-sessions":
             handleManualSyncProjectFolderSessions(group);
             return;
@@ -413,7 +413,7 @@ function updateBooleanRecordFlag(
             openProjectFolderDevlog(group);
             return;
 // @kit *
-@@ 1384 0 375 sidebar
+@@ 1342 0 375 sidebar
           case "hide":
           case "unhide": {
             const nextHidden = clicked.value === "hide";
@@ -427,13 +427,13 @@ function updateBooleanRecordFlag(
               setDeviceHidden(member.environmentId, false);
             }
             return;
-@@ 1412 0 376 sidebar
+@@ 1368 0 376 sidebar
     projectExpandedById,
     setProjectExpanded,
-@@ 1417 2 377 sidebar
+@@ 1373 2 377 sidebar
     orderedThreadKeys: rawOrderedThreadKeys,
     threadByKey: rawThreadByKey,
-@@ 1436 6 378 sidebar
+@@ 1392 6 378 sidebar
     deviceTreeMode: deviceTreeEnabled,
     folderGroups:
       !deviceTreeEnabled && boringSidebarEnabled
@@ -445,9 +445,9 @@ function updateBooleanRecordFlag(
             showHiddenView ? hasAnyHiddenProjectInGroup(group) : !isProjectGroupHidden(group),
           )
         : null,
-@@ 1443 1 379 sidebar
+@@ 1399 1 379 sidebar
       showHiddenView || scopedProjectGroups.length > 0 || (group.pinned && !group.archived),
-@@ 1446 0 380 sidebar
+@@ 1402 0 380 sidebar
   const handleToggleProjectFolder = useStableCallback((group: SidebarProjectSnapshot) => {
     const keys = sidebarFolderExpansionKeys(group);
     const wasExpanded = resolveProjectExpanded(projectExpandedById, keys);
@@ -504,7 +504,7 @@ function updateBooleanRecordFlag(
       : deviceTreeNodes.flatMap((device) =>
           device.agents.flatMap((agent) => agent.projects.flatMap((project) => project.threads)),
         );
-  const orderedThreadKeys =
+  const allOrderedThreadKeys =
     deviceTreeNodes === null
       ? rawOrderedThreadKeys
       : [
@@ -889,10 +889,10 @@ function updateBooleanRecordFlag(
       })();
     },
   );
-@@ 1559 2 381 sidebar
+@@ 1538 2 381 sidebar
   // Search and the hidden tab hide them, so they drop out while open.
   const listedDraftIds = isSearchingThreads || showHiddenView ? EMPTY_DRAFT_IDS : draftIds;
-@@ 1642 0 382 sidebar
+@@ 1621 0 382 sidebar
     if (deviceTreeEnabled) {
       const envKey = String(thread.environmentId);
       const agentKey = resolveThreadAgentKey(thread);
@@ -912,20 +912,20 @@ function updateBooleanRecordFlag(
         setProjectExpanded([projectRowKey], true);
       }
     }
-@@ 1905 0 383 sidebar
+@@ 1898 0 383 sidebar
     deviceTreeNodes !== null ||
-@@ 2114 1 384 sidebar
+@@ 2259 1 384 sidebar
   const hasProjectFolders =
     (projectFolders !== null && projectFolders.length > 0) ||
     (deviceTreeNodes !== null && deviceTreeNodes.length > 0);
-@@ 2151 4 385 sidebar
+@@ 2338 4 385 sidebar
     if (deviceTreeNodes === null) {
       items.push({ kind: "marker", marker: "settled-header" });
       const settledRows = rowsOf(renderedSettledThreads, "settled");
       items.push({ kind: "marker", marker: "settled-placeholder" });
       items.push(...settledRows);
     }
-@@ 2188 0 386 sidebar
+@@ 2386 0 386 sidebar
     deviceTreeNodes
       ?.map(
         (device) =>
@@ -939,7 +939,7 @@ function updateBooleanRecordFlag(
             .join(";")}`,
       )
       .join("\n") ?? "",
-@@ 3502 0 389 sidebar
+@@ 3528 0 389 sidebar
               hiddenViewToggle={
                 <SidebarHeaderIconButton
                   data-testid="sidebar-hidden-view-toggle"
@@ -984,9 +984,7 @@ function updateBooleanRecordFlag(
                   <FolderTreeIcon />
                 </SidebarHeaderIconButton>
               }
-@@ 3617 1 390 sidebar
-          (showHiddenView || visibleDraftSessionCount === 0) &&
-@@ 3625 1 391 sidebar
+@@ 3643 1 391 sidebar
               {showHiddenView ? (
                 <>
                   <span>
@@ -1001,14 +999,14 @@ function updateBooleanRecordFlag(
                   </button>
                 </>
               ) : projects.length === 0 ? (
-@@ 3695 0 392 sidebar
+@@ 3727 0 392 sidebar
                       deviceTreeRow = false,
-@@ 3720 0 393 sidebar
+@@ 3755 0 393 sidebar
                           deviceTreeRow={deviceTreeRow}
-@@ 3807 2 394 sidebar
+@@ 3858 2 394 sidebar
                         draftIds={listedDraftIds}
                         routeDraftComposer={showHiddenView ? null : routeDraftComposer}
-@@ 3822 2 395 sidebar
+@@ 3957 2 395 sidebar
                         // Tree/Folder modes draw active rows in their own hierarchy below.
                         if (
                           (deviceTreeNodes !== null || projectFolders !== null) &&
@@ -1016,7 +1014,7 @@ function updateBooleanRecordFlag(
                         ) {
                           continue;
                         }
-@@ 3827 0 396 sidebar
+@@ 3963 0 396 sidebar
                       if (deviceTreeNodes !== null && item.marker === "active-placeholder") {
                         items.push(
                           <SidebarDeviceTreeSection
@@ -1045,14 +1043,14 @@ function updateBooleanRecordFlag(
                         );
                         continue;
                       }
-@@ 3837 1 397 sidebar
+@@ 3973 1 397 sidebar
                               canSyncSessions={canSyncProjectFolder(folder.group)}
                               isSyncingSessions={isProjectFolderSyncing(folder.group)}
                               onToggle={handleToggleProjectFolder}
-@@ 3839 0 398 sidebar
+@@ 3975 0 398 sidebar
 // @kit devlog
                               onOpenDevlog={openProjectFolderDevlog}
 // @kit *
                               onSyncSessions={handleManualSyncProjectFolderSessions}
-@@ 3992 1 399 sidebar
+@@ 4128 1 399 sidebar
                   {deviceTreeNodes === null && settledShelfExpanded && hiddenSettledCount > 0 ? (

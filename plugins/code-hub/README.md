@@ -6,7 +6,7 @@ See which pull requests address which issues, including why they were linked.
 
 ## Upstream comparison
 
-T3 Code v0.1.14 already has [issues and pull requests](https://github.com/pingdotgg/t3code/blob/v0.1.14/apps/web/src/components/issue/IssuesPage.tsx). Compare PRs and issues side by side. Inspect evidence for a match, including closing references and branch names.
+T3 Code v0.1.16 already has [issues and pull requests](https://github.com/pingdotgg/t3code/blob/v0.1.16/apps/web/src/components/issue/IssuesPage.tsx). Compare PRs and issues side by side. Inspect evidence for a match, including closing references and branch names.
 
 ## Try it
 
@@ -18,7 +18,7 @@ Uses the existing repository integration. A suggested match does not close or me
 
 ## Ask your agent
 
-> Follow [INSTALL.md](../../INSTALL.md) from mnsgdhr/t3code-plugins at v0.1.5. Install only `code-hub` in a separate v0.1.14 source checkout. Show me the diff and the verification result. Leave accounts, real data and OS permissions untouched.
+> Follow [INSTALL.md](../../INSTALL.md) from mnsgdhr/t3code-plugins at v0.1.6. Install only `code-hub` in a separate v0.1.16 source checkout. Show me the diff and the verification result. Leave accounts, real data and OS permissions untouched.
 
 ```sh
 node kit.mjs plan ../host code-hub

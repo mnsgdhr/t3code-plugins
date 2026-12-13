@@ -1,25 +1,25 @@
-@@ 14 0 547 smart-router
+@@ 15 0 547 smart-router
   getLastUsedModelSelection,
-@@ 59 2 548 smart-router
+@@ 60 2 548 smart-router
 import { resolvePreferredDraftModelSelection } from "../providerInstances";
-@@ 177 0 549 smart-router
+@@ 183 0 549 smart-router
     const providers = environmentServerConfigs.get(projectRef.environmentId)?.providers ?? [];
-@@ 178 12 550 smart-router
+@@ 184 12 550 smart-router
     const {
       validLastUsedSelection,
       smartRouterDefaultSelection,
       resolution: fallbackResolution,
     } = resolvePreferredDraftModelSelection({
       providers,
-@@ 192 0 551 smart-router
+@@ 198 0 551 smart-router
       defaultSelection: configuredDefaultModelSelection,
       lastUsedSelection: getLastUsedModelSelection(useComposerDraftStore.getState()),
       allowProjectDefaultFallback: !carryModelSelection,
-@@ 194 1 552 smart-router
+@@ 200 1 552 smart-router
     const resolvedFallbackSelection = fallbackResolution.fallback
-@@ 196 1 553 smart-router
+@@ 202 1 553 smart-router
       : null;
-@@ 200 1 554 smart-router
+@@ 206 1 554 smart-router
         lastUsedSelection: resolvedFallbackSelection ?? validLastUsedSelection,
         smartRouterDefaultSelection,
         projectDefaultSelection: configuredDefaultModelSelection,

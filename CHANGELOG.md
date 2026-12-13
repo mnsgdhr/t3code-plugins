@@ -1,3 +1,11 @@
+# v0.1.6 · T3 Code v0.1.16
+
+All 14 source plugins now target [T3 Code v0.1.16](https://github.com/pingdotgg/t3code/releases/tag/v0.1.16). The installer checks the exact upstream commit. This release adapts to thread groups, the new speech controls, service wiring and the upstream session importer. Archived Codex history now uses the fix included in T3 Code.
+
+Use a fresh checkout or remove the old selection with its original installer before upgrading the host. Keep your local edits and installer lock. If you stay on T3 Code v0.1.14, use [v0.1.5](https://github.com/mnsgdhr/t3code-plugins/releases/tag/v0.1.5).
+
+[Install](https://github.com/mnsgdhr/t3code-plugins/blob/v0.1.6/INSTALL.md) · [中文安装说明](https://github.com/mnsgdhr/t3code-plugins/blob/v0.1.6/INSTALL.md#中文安装说明) · [Verification](https://github.com/mnsgdhr/t3code-plugins/blob/v0.1.6/docs/verification.md)
+
 # v0.1.5 · Bilingual project logs and group reports
 
 - Project Timeline exports now follow the interface language when you open or sync the timeline. This includes the index, five topic files and per-requirement histories. Original text, paths, IDs and manual notes stay intact.

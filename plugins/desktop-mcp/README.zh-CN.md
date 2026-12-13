@@ -18,7 +18,7 @@
 
 ## 让 Agent 安装
 
-> 请按 mnsgdhr/t3code-plugins v0.1.5 的 [安装说明](../../INSTALL.md#中文安装说明)，在独立的 T3 Code v0.1.14 源码副本里只安装 `desktop-mcp`。展示改动和验证结果。保留现有账号、真实数据和系统权限。
+> 请按 mnsgdhr/t3code-plugins v0.1.6 的 [安装说明](../../INSTALL.md#中文安装说明)，在独立的 T3 Code v0.1.16 源码副本里只安装 `desktop-mcp`。展示改动和验证结果。保留现有账号、真实数据和系统权限。
 
 ```sh
 node kit.mjs plan ../host desktop-mcp

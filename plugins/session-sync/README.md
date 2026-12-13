@@ -6,7 +6,7 @@ Refresh external coding sessions on connect and every two minutes while visible.
 
 ## Upstream comparison
 
-T3 Code v0.1.14 already has an [external session importer](https://github.com/pingdotgg/t3code/blob/v0.1.14/apps/server/src/project/AgentSessionImporter.ts). Refresh on connection and every two minutes while visible. Scheduled polling is opt-in, even with the tree installed.
+T3 Code v0.1.16 already has an [external session importer](https://github.com/pingdotgg/t3code/blob/v0.1.16/apps/server/src/project/AgentSessionImporter.ts). Refresh on connection and every two minutes while visible. Scheduled polling is opt-in, even with the tree installed.
 
 ## Try it
 
@@ -18,7 +18,7 @@ Opt-in background reads across eligible connected projects. Imported history per
 
 ## Ask your agent
 
-> Follow [INSTALL.md](../../INSTALL.md) from mnsgdhr/t3code-plugins at v0.1.5. Install only `session-sync` in a separate v0.1.14 source checkout. Show me the diff and the verification result. Leave accounts, real data and OS permissions untouched.
+> Follow [INSTALL.md](../../INSTALL.md) from mnsgdhr/t3code-plugins at v0.1.6. Install only `session-sync` in a separate v0.1.16 source checkout. Show me the diff and the verification result. Leave accounts, real data and OS permissions untouched.
 
 ```sh
 node kit.mjs plan ../host session-sync

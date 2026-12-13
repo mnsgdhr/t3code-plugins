@@ -1,23 +1,23 @@
 @@ 14 0 430 group-chat
 import { useNavigate } from "@tanstack/react-router";
-@@ 41 0 431 group-chat
+@@ 49 0 431 group-chat
 const PivotGroupChatPanel = lazy(() =>
   import("../pivot/PivotGroupChatPanel").then((module) => ({
     default: module.PivotGroupChatPanel,
   })),
 );
-@@ 68 0 432 group-chat
+@@ 79 0 432 group-chat
 interface RightPanelGroupChatProps {
   readonly projectId: string | null;
   readonly projectTitle: string | null;
   readonly sourceThreadId: string | null;
   readonly sourceThreadTitle: string | null;
 }
-@@ 90 0 433 group-chat
+@@ 103 0 433 group-chat
   readonly groupChat?: RightPanelGroupChatProps;
-@@ 94 0 434 group-chat
+@@ 111 0 434 group-chat
   const navigate = useNavigate();
-@@ 273 0 435 group-chat
+@@ 312 0 435 group-chat
     case "group-chat": {
       const targetEnvId =
         (surface.environmentId as EnvironmentId | undefined) ?? props.environmentId;

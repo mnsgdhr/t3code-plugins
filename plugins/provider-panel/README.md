@@ -6,7 +6,7 @@ Expand provider settings inline and find enabled instances first.
 
 ## Upstream comparison
 
-T3 Code v0.1.14 already has [provider settings](https://github.com/pingdotgg/t3code/blob/v0.1.14/apps/web/src/components/settings/ProviderSettingsPanel.tsx). Expand settings inline, put enabled instances first and improve model refresh handling.
+T3 Code v0.1.16 already has [provider settings](https://github.com/pingdotgg/t3code/blob/v0.1.16/apps/web/src/components/settings/ProviderSettingsPanel.tsx). Expand settings inline, put enabled instances first and improve model refresh handling.
 
 ## Try it
 
@@ -18,7 +18,7 @@ Uses the original provider permissions. Refresh can contact configured providers
 
 ## Ask your agent
 
-> Follow [INSTALL.md](../../INSTALL.md) from mnsgdhr/t3code-plugins at v0.1.5. Install only `provider-panel` in a separate v0.1.14 source checkout. Show me the diff and the verification result. Leave accounts, real data and OS permissions untouched.
+> Follow [INSTALL.md](../../INSTALL.md) from mnsgdhr/t3code-plugins at v0.1.6. Install only `provider-panel` in a separate v0.1.16 source checkout. Show me the diff and the verification result. Leave accounts, real data and OS permissions untouched.
 
 ```sh
 node kit.mjs plan ../host provider-panel

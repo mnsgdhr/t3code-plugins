@@ -10,7 +10,7 @@ Browse Device → Agent → Project → Thread. Hide branches and bring them bac
 
 ## Upstream comparison
 
-T3 Code v0.1.14 already has [project grouping](https://github.com/pingdotgg/t3code/blob/v0.1.14/apps/web/src/sidebarProjectGrouping.ts). Browse a Device → Agent → Project → Thread tree, hide and restore branches, and sync a selected scope manually.
+T3 Code v0.1.16 already has [project grouping](https://github.com/pingdotgg/t3code/blob/v0.1.16/apps/web/src/sidebarProjectGrouping.ts). Browse a Device → Agent → Project → Thread tree, hide and restore branches, and sync a selected scope manually.
 
 ## Try it
 
@@ -22,7 +22,7 @@ Visibility is a local preference. Manual imports can copy external agent history
 
 ## Ask your agent
 
-> Follow [INSTALL.md](../../INSTALL.md) from mnsgdhr/t3code-plugins at v0.1.5. Install only `sidebar` in a separate v0.1.14 source checkout. Show me the diff and the verification result. Leave accounts, real data and OS permissions untouched.
+> Follow [INSTALL.md](../../INSTALL.md) from mnsgdhr/t3code-plugins at v0.1.6. Install only `sidebar` in a separate v0.1.16 source checkout. Show me the diff and the verification result. Leave accounts, real data and OS permissions untouched.
 
 ```sh
 node kit.mjs plan ../host sidebar

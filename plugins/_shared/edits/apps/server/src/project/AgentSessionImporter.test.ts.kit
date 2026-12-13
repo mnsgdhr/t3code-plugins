@@ -1,10 +1,10 @@
-@@ 502 1 100 sidebar|session-sync
+@@ 503 1 100 sidebar|session-sync
     expect(yield* (yield* makeImporter([continued])).run).toEqual({
       importedCount: 0,
       updatedCount: 1,
       skippedCount: 0,
     });
-@@ 511 0 101 sidebar|session-sync
+@@ 512 0 101 sidebar|session-sync
 it.effect(
   "re-import updates thread updatedAt and settledAt when an external session continues",
   () =>

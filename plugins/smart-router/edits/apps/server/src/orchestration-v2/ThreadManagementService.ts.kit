@@ -1,4 +1,4 @@
-@@ 77 0 89 smart-router
+@@ 81 0 89 smart-router
 import * as ProviderRegistry from "../provider/ProviderRegistry.ts";
 import {
   clearRecentSmartRoutedTurn,
@@ -7,9 +7,9 @@ import {
   resolveSmartRouterSelectionWithEval,
 } from "../pivot/SmartRouterResolver.ts";
 import { RouterEvalService } from "../pivot/RouterEvalService.ts";
-@@ 644 0 90 smart-router
+@@ 661 0 90 smart-router
   const maybeProviders = yield* Effect.serviceOption(ProviderRegistry.ProviderRegistry);
-@@ 841 0 91 smart-router
+@@ 858 0 91 smart-router
   const resolveCommandSmartRouter = Effect.fn(
     "orchestrationV2.threadManagement.resolveCommandSmartRouter",
   )(function* (
@@ -103,7 +103,7 @@ import { RouterEvalService } from "../pivot/RouterEvalService.ts";
       modelSelection: resolved.selection,
     };
   });
-@@ 842 3 92 smart-router
+@@ 859 3 92 smart-router
     resolveCommandSmartRouter(command).pipe(
       Effect.flatMap((resolvedCommand) =>
         ensureCommandTranscripts(resolvedCommand).pipe(

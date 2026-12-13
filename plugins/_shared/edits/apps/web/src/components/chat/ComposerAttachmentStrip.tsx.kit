@@ -2,24 +2,24 @@
   PenToolIcon,
 @@ 17 0 417 whiteboard|bot|group-chat
   PlusIcon,
-@@ 775 0 418 whiteboard|bot|group-chat
+@@ 774 0 418 whiteboard|bot|group-chat
   onOpenWhiteboard,
-@@ 779 0 419 whiteboard|bot|group-chat
+@@ 778 0 419 whiteboard|bot|group-chat
   readonly onOpenWhiteboard?: () => void;
-@@ 781 3 420 whiteboard|bot|group-chat
+@@ 780 3 420 whiteboard|bot|group-chat
   if (onPickFolder === undefined && onOpenWhiteboard === undefined) {
-@@ 802 1 421 whiteboard|bot|group-chat
+@@ 801 1 421 whiteboard|bot|group-chat
         <PaperclipIcon className="translate-y-px" />
-@@ 816 1 422 whiteboard|bot|group-chat
+@@ 815 1 422 whiteboard|bot|group-chat
                 data-testid="composer-attach-menu-trigger"
                 aria-label={
                   onPickFolder === undefined ? gt`Attach files` : gt`Attach files or a folder`
                 }
-@@ 821 5 423 whiteboard|bot|group-chat
+@@ 820 5 423 whiteboard|bot|group-chat
         label={<>{onOpenWhiteboard ? <T>Add attachment or sketch</T> : <T>Attach files or a folder</T>}</>}
-@@ 827 1 424 whiteboard|bot|group-chat
+@@ 826 1 424 whiteboard|bot|group-chat
         <PlusIcon className="size-4" />
-@@ 829 8 425 whiteboard|bot|group-chat
+@@ 828 8 425 whiteboard|bot|group-chat
       <MenuPopup side="top" align="start" sideOffset={8} {...composerFloatingLayerProps}>
         <MenuItem data-testid="composer-attach-files-item" onClick={onOpenPicker}>
           <FileIcon className="size-4" />
@@ -31,7 +31,7 @@
               <T>Files, images, videos and more</T>
             </span>
           </div>
-@@ 838 0 426 whiteboard|bot|group-chat
+@@ 837 0 426 whiteboard|bot|group-chat
         {onPickFolder ? (
           <MenuItem data-testid="composer-attach-folder-item" onClick={onPickFolder}>
             <FolderIcon className="size-4" />

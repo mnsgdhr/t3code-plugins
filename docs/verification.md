@@ -1,3 +1,12 @@
+# v0.1.6 · T3 Code v0.1.16
+
+Used a clean checkout at `64fe9a63cd58b36bf61ef950796c1a2f7fcfcbff`.
+
+- Installed each plugin independently and ran Web and server type checks for every selection. Repeated with the five featured plugins together.
+- With all 14 installed, checked the Web, server and desktop TypeScript projects, built the Web client and ran 159 server tests and 65 Web tests.
+- On the five-plugin Web build, a browser scenario sent a message with Replay, opened and synced Project Timeline, checked the English Markdown index on disk and opened the Group Chat panel. The live model tests below and the gallery captures belong to the previous host version.
+- These checks cover source compatibility. They do not exercise every external integration, native client or model provider.
+
 # v0.1.5 · Live discussions, routing and Markdown exports
 
 Tested with group-chat, smart-router, sidebar, devlog and memory on upstream T3 Code v0.1.14 (`c0eed732`). Used an isolated server, a disposable repository and synthetic tasks. The live checks used the T3 server RPC and CLI.

@@ -71,7 +71,7 @@ import {
   ComposerPickerFooter,
   describeComposerEffort,
 } from "../chat/ComposerModelEffort";
-import { ComposerSpeechButton, ComposerSpeechRecordingPill } from "../chat/ComposerSpeechButton";
+import { ComposerSpeechControls } from "../chat/ComposerSpeechButton";
 import { composerMainSurfaceClassName, ComposerSurface } from "../chat/ComposerSurface";
 import { readPromptUltrathink } from "../chat/TraitsPicker";
 import { VoiceInputSetup } from "../chat/VoiceInputSetup";
@@ -1103,20 +1103,10 @@ export function PivotAssistantComposer(props: {
 
                     {speechInput.available ? (
                       <>
-                        <ComposerSpeechRecordingPill
-                          state={speechInput.state}
-                          progress={null}
-                          finishShortcutLabel={dictationShortcutLabel}
-                          cancelShortcutLabel="Esc"
-                          level={speechInput.level}
-                          recordingStartedAt={speechInput.recordingStartedAt}
-                          disabled={props.isBusy}
-                          onStart={() => void speechInput.start()}
+                        <ComposerSpeechControls
                           onStop={() => void speechInput.stop()}
-                          onCancel={() => speechInput.cancel()}
+                          onCancel={() => void speechInput.cancel()}
                           onSkipPostProcessing={() => speechInput.skipPostProcessing()}
-                        />
-                        <ComposerSpeechButton
                           state={speechInput.state}
                           shortcutLabel={dictationShortcutLabel}
                           disabled={props.isBusy}

@@ -1,4 +1,4 @@
-@@ 468 0 776 group-chat
+@@ 471 0 776 group-chat
 import {
   PivotGroupChatActionInput,
   PivotGroupChatCreateInput,
@@ -11,31 +11,31 @@ import {
   PivotGroupChatRenameInput,
   PivotGroupChatSnapshot,
 } from "./pivotGroupChat.ts";
-@@ 691 0 830 group-chat
+@@ 694 0 830 group-chat
   pivotGroupChatList: "pivot.groupChat.list",
-@@ 691 0 831 group-chat
+@@ 694 0 831 group-chat
   pivotGroupChatSubscribeList: "pivot.groupChat.subscribeList",
-@@ 691 0 832 group-chat
+@@ 694 0 832 group-chat
   pivotGroupChatGet: "pivot.groupChat.get",
-@@ 691 0 833 group-chat
+@@ 694 0 833 group-chat
   pivotGroupChatSubscribe: "pivot.groupChat.subscribe",
-@@ 691 0 834 group-chat
+@@ 694 0 834 group-chat
   pivotGroupChatCreate: "pivot.groupChat.create",
-@@ 691 0 835 group-chat
+@@ 694 0 835 group-chat
   pivotGroupChatStart: "pivot.groupChat.start",
-@@ 691 0 836 group-chat
+@@ 694 0 836 group-chat
   pivotGroupChatPause: "pivot.groupChat.pause",
-@@ 691 0 837 group-chat
+@@ 694 0 837 group-chat
   pivotGroupChatResume: "pivot.groupChat.resume",
-@@ 691 0 838 group-chat
+@@ 694 0 838 group-chat
   pivotGroupChatStopAndReport: "pivot.groupChat.stopAndReport",
-@@ 691 0 839 group-chat
+@@ 694 0 839 group-chat
   pivotGroupChatInterject: "pivot.groupChat.interject",
-@@ 691 0 840 group-chat
+@@ 694 0 840 group-chat
   pivotGroupChatRename: "pivot.groupChat.rename",
-@@ 691 0 841 group-chat
+@@ 694 0 841 group-chat
   pivotGroupChatDelete: "pivot.groupChat.delete",
-@@ 2574 0 846 group-chat
+@@ 2604 0 846 group-chat
 const WsPivotGroupChatListRpc = Rpc.make(WS_METHODS.pivotGroupChatList, {
   payload: PivotGroupChatListInput,
   success: PivotGroupChatListResult,
@@ -110,27 +110,27 @@ const WsPivotGroupChatDeleteRpc = Rpc.make(WS_METHODS.pivotGroupChatDelete, {
   error: Schema.Union([PivotGroupChatError, EnvironmentAuthorizationError]),
 });
 
-@@ 2942 0 901 group-chat
+@@ 2972 0 901 group-chat
   WsPivotGroupChatListRpc,
-@@ 2942 0 902 group-chat
+@@ 2972 0 902 group-chat
   WsPivotGroupChatSubscribeListRpc,
-@@ 2942 0 903 group-chat
+@@ 2972 0 903 group-chat
   WsPivotGroupChatGetRpc,
-@@ 2942 0 904 group-chat
+@@ 2972 0 904 group-chat
   WsPivotGroupChatSubscribeRpc,
-@@ 2942 0 905 group-chat
+@@ 2972 0 905 group-chat
   WsPivotGroupChatCreateRpc,
-@@ 2942 0 906 group-chat
+@@ 2972 0 906 group-chat
   WsPivotGroupChatStartRpc,
-@@ 2942 0 907 group-chat
+@@ 2972 0 907 group-chat
   WsPivotGroupChatPauseRpc,
-@@ 2942 0 908 group-chat
+@@ 2972 0 908 group-chat
   WsPivotGroupChatResumeRpc,
-@@ 2942 0 909 group-chat
+@@ 2972 0 909 group-chat
   WsPivotGroupChatStopAndReportRpc,
-@@ 2942 0 910 group-chat
+@@ 2972 0 910 group-chat
   WsPivotGroupChatInterjectRpc,
-@@ 2942 0 911 group-chat
+@@ 2972 0 911 group-chat
   WsPivotGroupChatRenameRpc,
-@@ 2942 0 912 group-chat
+@@ 2972 0 912 group-chat
   WsPivotGroupChatDeleteRpc,

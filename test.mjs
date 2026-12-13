@@ -23,7 +23,7 @@ try {
       "--depth",
       "1",
       "--branch",
-      "v0.1.14",
+      "v0.1.16",
       "https://github.com/pingdotgg/t3code.git",
       ".",
     );

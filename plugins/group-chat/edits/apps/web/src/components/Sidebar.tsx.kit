@@ -1,10 +1,10 @@
-@@ 168 1 340 group-chat
+@@ 165 1 340 group-chat
 import { primaryServerKeybindingsAtom, serverEnvironment } from "../state/server";
-@@ 171 0 341 group-chat
+@@ 168 0 341 group-chat
 import { useEnvironmentQuery } from "../state/query";
-@@ 191 0 342 group-chat
+@@ 190 0 342 group-chat
 import { SidebarGroupChatSection } from "./pivot/SidebarGroupChatSection";
-@@ 1037 0 365 group-chat
+@@ 1060 0 365 group-chat
   const groupChatListQuery = useEnvironmentQuery(
     primaryEnvironmentId
       ? serverEnvironment.pivotGroupChatSubscribeList({
@@ -15,11 +15,11 @@ import { SidebarGroupChatSection } from "./pivot/SidebarGroupChatSection";
   );
   const groupChats = groupChatListQuery.data?.chats ?? [];
   const groupChatBackingThreadIds = new Set(groupChatListQuery.data?.backingThreadIds ?? []);
-@@ 1159 1 367 group-chat
-  const rawThreads = useQuietThreadShells();
+@@ 1172 1 367 group-chat
+  const rawThreads = useQuietThreadShells(isSearchingThreads);
   const threads =
     groupChatBackingThreadIds.size === 0
       ? rawThreads
       : rawThreads.filter((thread) => !groupChatBackingThreadIds.has(String(thread.id)));
-@@ 3261 0 388 group-chat
+@@ 3511 0 388 group-chat
             <SidebarGroupChatSection environmentId={primaryEnvironmentId} chats={groupChats} />

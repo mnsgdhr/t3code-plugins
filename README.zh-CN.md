@@ -2,7 +2,7 @@
 
 [English](README.md) · [安装说明](INSTALL.md) · [截图与动图](docs/gallery.zh-CN.md) · [与原版的区别](docs/upstream.md#中文对照) · [验证结果](docs/verification.md) · [版本发布](https://github.com/mnsgdhr/t3code-plugins/releases)
 
-**t3code-plugins 是适用于 T3 Code v0.1.14 的非官方源码插件合集**，独立维护，与 T3 Tools, Inc. 无隶属或背书关系。目前为源码预览版，需要本地开发环境。可在 T3 Code 的语言设置中切换简体中文和英文。
+**t3code-plugins 是适用于 T3 Code v0.1.16 的非官方源码插件合集**，独立维护，与 T3 Tools, Inc. 无隶属或背书关系。目前为源码预览版，需要本地开发环境。可在 T3 Code 的语言设置中切换简体中文和英文。
 
 <a id="pick-a-plugin"></a>
 
@@ -13,8 +13,8 @@
 把下面这段话交给你的编程 Agent。只想装某一个功能，替换 `group-chat` 即可。
 
 ```text
-请从 https://github.com/mnsgdhr/t3code-plugins 的 v0.1.5 版本只安装 group-chat。
-先读 INSTALL.md，在独立的上游 v0.1.14 源码副本里预览、安装并验证，
+请从 https://github.com/mnsgdhr/t3code-plugins 的 v0.1.6 版本只安装 group-chat。
+先读 INSTALL.md，在独立的上游 v0.1.16 源码副本里预览、安装并验证，
 最后告诉我怎么打开和卸载。不要动现有应用、真实数据、凭据或模型账号。
 ```
 

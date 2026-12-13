@@ -6,7 +6,7 @@ For a locked Codex thread, fork from the latest completed run when available.
 
 ## Upstream comparison
 
-T3 Code v0.1.14 already has [conversation forking](https://github.com/pingdotgg/t3code/blob/v0.1.14/apps/web/src/components/chat/useTimelineRewind.ts). Offer a fork from the last completed run on an eligible Codex lock error. This action leaves the original lock alone.
+T3 Code v0.1.16 already has [conversation forking](https://github.com/pingdotgg/t3code/blob/v0.1.16/apps/web/src/components/chat/useTimelineRewind.ts). Offer a fork from the last completed run on an eligible Codex lock error. This action leaves the original lock alone.
 
 ## Try it
 
@@ -18,7 +18,7 @@ Requires a completed run and permission to fork. The original thread remains int
 
 ## Ask your agent
 
-> Follow [INSTALL.md](../../INSTALL.md) from mnsgdhr/t3code-plugins at v0.1.5. Install only `session-recovery` in a separate v0.1.14 source checkout. Show me the diff and the verification result. Leave accounts, real data and OS permissions untouched.
+> Follow [INSTALL.md](../../INSTALL.md) from mnsgdhr/t3code-plugins at v0.1.6. Install only `session-recovery` in a separate v0.1.16 source checkout. Show me the diff and the verification result. Leave accounts, real data and OS permissions untouched.
 
 ```sh
 node kit.mjs plan ../host session-recovery

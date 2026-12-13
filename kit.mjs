@@ -21,7 +21,7 @@ const guard = (ok, message) => {
 };
 const lockName = ".t3code-plugins.json";
 const legacyLockName = ".pivot-kit.json";
-const lockVersion = "0.1.5";
+const lockVersion = "0.1.6";
 
 function active(condition, ids) {
   return (
@@ -141,12 +141,12 @@ function run() {
   for (const id of args) command === "remove" ? after.delete(id) : after.add(id);
   guard(
     git("rev-parse", "--verify", spec.base + "^{commit}").trim() === spec.base,
-    "Missing upstream v0.1.14",
+    "Missing upstream v0.1.16",
   );
   if (!lock)
     guard(
       git("rev-parse", "HEAD").trim() === spec.base,
-      "Use a clean checkout at upstream v0.1.14",
+      "Use a clean checkout at upstream v0.1.16",
     );
   const files = {};
   const writes = [];

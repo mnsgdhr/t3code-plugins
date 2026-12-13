@@ -1,6 +1,6 @@
-@@ 36 0 576 group-chat
+@@ 37 0 576 group-chat
   "group-chat",
-@@ 121 0 577 group-chat
+@@ 126 0 577 group-chat
     }
   /** Multi-agent group chat embedded in the right panel. */
   | {
@@ -9,7 +9,7 @@
       chatId: string | null;
       environmentId?: string;
       title?: string;
-@@ 203 1 578 group-chat
+@@ 212 1 578 group-chat
       | "file"
       | "terminal"
       | "pull-request"
@@ -18,7 +18,7 @@
       | "linked-thread"
       | "workflow-run"
       | "group-chat"
-@@ 247 0 579 group-chat
+@@ 262 0 579 group-chat
   openGroupChat: (
     ref: ScopedThreadRef,
     target: {
@@ -32,18 +32,9 @@
     ref: ScopedThreadRef,
     target: { chatId: string | null; environmentId?: string; title?: string },
   ) => void;
-@@ 293 1 580 group-chat
-      | "file"
-      | "terminal"
-      | "pull-request"
-      | "issue"
-      | "thread"
-      | "linked-thread"
-      | "workflow-run"
-      | "group-chat"
-@@ 332 0 581 group-chat
+@@ 342 0 581 group-chat
     | "group-chat"
-@@ 721 0 582 group-chat
+@@ 768 0 582 group-chat
                     if (surface.kind === "group-chat") {
                       const chatId = typeof surface.chatId === "string" ? surface.chatId : null;
                       const environmentId =
@@ -64,7 +55,7 @@
                         },
                       ];
                     }
-@@ 1117 0 583 group-chat
+@@ 1237 0 583 group-chat
       openGroupChat: (ref, target) =>
         set((state) =>
           userAction(state, scopedThreadKey(ref), (current) => {

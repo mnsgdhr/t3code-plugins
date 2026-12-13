@@ -1,9 +1,9 @@
-@@ 197 0 155 smart-router
+@@ 207 0 155 smart-router
 import {
   SmartRouterFailoverReactor,
   SmartRouterFailoverReactorLive,
 } from "./pivot/SmartRouterFailoverReactor.ts";
-@@ 801 0 162 smart-router
+@@ 824 0 162 smart-router
   Layer.effectDiscard(
     Effect.gen(function* () {
       yield* (yield* SmartRouterFailoverReactor).start();

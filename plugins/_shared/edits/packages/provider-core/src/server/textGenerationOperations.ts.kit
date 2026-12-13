@@ -1,4 +1,4 @@
-@@ 68 2 920 bot|group-chat
+@@ 96 2 920 bot|group-chat
     Effect.catch((primaryCause) => {
       const trimmed = text.trim();
       if (request.operation === "generateTranscriptionPostProcessing" && trimmed.length > 0) {
@@ -14,10 +14,10 @@
         );
       }
       return Effect.fail(
-@@ 73 1 921 bot|group-chat
+@@ 101 1 921 bot|group-chat
           cause: primaryCause,
-@@ 75 1 922 bot|group-chat
+@@ 103 1 922 bot|group-chat
       );
     }),
-@@ 186 0 923 bot|group-chat
+@@ 229 0 923 bot|group-chat
         attachments: input.attachments,
