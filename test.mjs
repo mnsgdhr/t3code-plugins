@@ -1,10 +1,10 @@
 import { execFileSync } from "node:child_process";
 import { strict as assert } from "node:assert";
-import { existsSync, mkdtempSync, readFileSync, writeFileSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, writeFileSync, renameSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-const dir = mkdtempSync(join(tmpdir(), "pivot-kit-"));
+const dir = mkdtempSync(join(tmpdir(), "t3code-plugins-"));
 const kit = fileURLToPath(new URL("./kit.mjs", import.meta.url));
 const invoke = (...args) =>
   execFileSync(process.execPath, [kit, ...args], { encoding: "utf8", stdio: "pipe" });
@@ -49,6 +49,13 @@ try {
     console.log("OK", id);
   }
   run("install", "group-chat");
+  const lock = join(dir, ".t3code-plugins.json");
+  const legacyLock = join(dir, ".pivot-kit.json");
+  renameSync(lock, legacyLock);
+  assert.deepEqual(run("status").plugins, ["group-chat"]);
+  writeFileSync(lock, readFileSync(legacyLock));
+  assert.throws(() => run("remove", "group-chat"), /two plugin lock files/);
+  rmSync(lock);
   const target = join(dir, "apps/web/src/components/ChatView.tsx");
   const old = readFileSync(target);
   writeFileSync(target, "local edit");
@@ -57,6 +64,7 @@ try {
   assert.equal(readFileSync(target, "utf8"), "local edit");
   writeFileSync(target, old);
   run("install", "bot", "devlog");
+  assert(existsSync(legacyLock) && !existsSync(lock));
   run("remove", "bot");
   assert.deepEqual(run("status").plugins, ["devlog", "group-chat"]);
   run("set", ...ids);

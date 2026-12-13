@@ -1,4 +1,4 @@
-# Pivot Kit in use · 界面预览
+# t3code-plugins in use · 界面预览
 
 [Catalog](../README.md) · [中文目录](../README.zh-CN.md)
 

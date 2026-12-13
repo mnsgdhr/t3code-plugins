@@ -1,10 +1,16 @@
-[Pivot Kit](../../README.md) / [中文目录](../../README.zh-CN.md)
+[t3code-plugins](../../README.md) / [中文目录](../../README.zh-CN.md)
 
 # Code Hub · PR 与 Issue 面板
 
 See which pull requests address which issues, including why they were linked.
 
 把 PR 和 Issue 放到一起，查看关联及匹配依据。
+
+## Upstream comparison · 原版对照
+
+T3 Code v0.1.14 already has [issues and pull requests](https://github.com/pingdotgg/t3code/blob/v0.1.14/apps/web/src/components/issue/IssuesPage.tsx). Compare PRs and issues side by side. Inspect evidence for a match, including closing references and branch names.
+
+原版已有PR、Issue 页面及关联数据。集中对照 PR 与 Issue，展示关闭引用、分支名等匹配依据。 [全部对照](../../docs/upstream.md#中文对照)
 
 ## Try it
 
@@ -20,7 +26,7 @@ Uses the existing repository integration. A suggested match does not close or me
 
 ## Ask your agent
 
-> Follow [INSTALL.md](../../INSTALL.md) from mnsgdhr/t3code-plugins at v0.1.1. Install only `code-hub` in a separate v0.1.14 source checkout. Show me the diff and the verification result. Leave accounts, real data and OS permissions untouched.
+> Follow [INSTALL.md](../../INSTALL.md) from mnsgdhr/t3code-plugins at v0.1.2. Install only `code-hub` in a separate v0.1.14 source checkout. Show me the diff and the verification result. Leave accounts, real data and OS permissions untouched.
 
 ```sh
 node kit.mjs plan ../host code-hub

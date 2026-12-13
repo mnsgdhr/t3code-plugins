@@ -1,10 +1,16 @@
-[Pivot Kit](../../README.md) / [中文目录](../../README.zh-CN.md)
+[t3code-plugins](../../README.md) / [中文目录](../../README.zh-CN.md)
 
 # Provider Controls · 模型服务管理
 
 Expand provider settings inline and find enabled instances first.
 
 在列表里直接展开设置，优先找到已启用的服务实例。
+
+## Upstream comparison · 原版对照
+
+T3 Code v0.1.14 already has [provider settings](https://github.com/pingdotgg/t3code/blob/v0.1.14/apps/web/src/components/settings/ProviderSettingsPanel.tsx). Expand settings inline, put enabled instances first and improve model refresh handling.
+
+原版已有服务商设置。列表内展开设置，已启用实例优先，改进模型刷新失败处理。 [全部对照](../../docs/upstream.md#中文对照)
 
 ## Try it
 
@@ -20,7 +26,7 @@ Uses the original provider permissions. Refresh can contact configured providers
 
 ## Ask your agent
 
-> Follow [INSTALL.md](../../INSTALL.md) from mnsgdhr/t3code-plugins at v0.1.1. Install only `provider-panel` in a separate v0.1.14 source checkout. Show me the diff and the verification result. Leave accounts, real data and OS permissions untouched.
+> Follow [INSTALL.md](../../INSTALL.md) from mnsgdhr/t3code-plugins at v0.1.2. Install only `provider-panel` in a separate v0.1.14 source checkout. Show me the diff and the verification result. Leave accounts, real data and OS permissions untouched.
 
 ```sh
 node kit.mjs plan ../host provider-panel

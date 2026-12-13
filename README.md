@@ -1,6 +1,6 @@
 ![t3code-plugins. Pick a feature. Ask your agent to install it.](docs/images/t3code-plugins.svg)
 
-[简体中文](README.zh-CN.md) · [Install with an agent](INSTALL.md) · [Screenshots](docs/gallery.md) · [Verification](docs/verification.md) · [Release notes](https://github.com/mnsgdhr/t3code-plugins/releases)
+[简体中文](README.zh-CN.md) · [Install with an agent](INSTALL.md) · [Screenshots](docs/gallery.md) · [What’s new vs upstream?](docs/upstream.md) · [Verification](docs/verification.md) · [Release notes](https://github.com/mnsgdhr/t3code-plugins/releases)
 
 **Independent, unofficial source plugins for T3 Code v0.1.14.** No affiliation with or endorsement by T3 Tools, Inc. Early preview for a local source checkout. Many plugin controls are in Chinese.
 
@@ -15,7 +15,7 @@ Ask Codex and Claude Code to investigate a regression. Give them the same thread
 **Copy this to your coding agent**
 
 ```text
-Install only group-chat from https://github.com/mnsgdhr/t3code-plugins at v0.1.1.
+Install only group-chat from https://github.com/mnsgdhr/t3code-plugins at v0.1.2.
 Read INSTALL.md, use a separate upstream v0.1.14 source checkout, preview
 the changes, install, verify and tell me how to start it and undo it.
 Leave my installed app, data, credentials and provider accounts alone.
@@ -53,7 +53,7 @@ The [Project Timeline](plugins/devlog/) groups conversation history into require
 With Node, Git and [Vite+](https://viteplus.dev/) installed, run these commands from a new directory. The installer itself uses only Node built-ins and Git.
 
 ```sh
-git clone --branch v0.1.1 --depth 1 https://github.com/mnsgdhr/t3code-plugins.git
+git clone --branch v0.1.2 --depth 1 https://github.com/mnsgdhr/t3code-plugins.git
 git clone --branch v0.1.14 --depth 1 -c core.autocrlf=false https://github.com/pingdotgg/t3code.git host
 node t3code-plugins/kit.mjs plan host sidebar
 node t3code-plugins/kit.mjs install host sidebar

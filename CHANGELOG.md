@@ -1,6 +1,12 @@
+# v0.1.2 · What each plugin adds
+
+- [Compare all 14 plugins with the upstream source](docs/upstream.md), including the shared Codex import fix from upstream.
+- Use t3code-plugins throughout the guides, release headings and new install lock names.
+- Keep previous installations working. No changes to the plugin payloads.
+
 # v0.1.1 · New repository address
 
-Pivot Kit now lives at [mnsgdhr/t3code-plugins](https://github.com/mnsgdhr/t3code-plugins). Updated the bilingual guides and agent instructions. All 14 plugin implementations, host compatibility and installed file hashes are unchanged. Existing users do not need to reinstall.
+t3code-plugins now lives at [mnsgdhr/t3code-plugins](https://github.com/mnsgdhr/t3code-plugins). Updated the bilingual guides and agent instructions. All 14 plugin implementations, host compatibility and installed file hashes are unchanged. Existing users do not need to reinstall.
 
 # v0.1.0 · First source preview
 

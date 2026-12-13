@@ -1,4 +1,4 @@
-[Pivot Kit](../../README.md) / [中文目录](../../README.zh-CN.md)
+[t3code-plugins](../../README.md) / [中文目录](../../README.zh-CN.md)
 
 # Agent Council · 多 Agent 群聊
 
@@ -7,6 +7,12 @@ Ask 2–6 agents to review the same problem. A supervisor tracks new evidence an
 让 2–6 个 Agent 对同一问题给出意见，监督员跟踪新增证据，汇总 Markdown 报告。
 
 ![Agent Council · component test with synthetic data](../../docs/images/group-chat.png)
+
+## Upstream comparison · 原版对照
+
+T3 Code v0.1.14 already has [delegated tasks](https://github.com/pingdotgg/t3code/blob/v0.1.14/apps/server/src/orchestration-v2/DelegatedTaskQuestionReactor.ts). Run a shared discussion with 2–6 agents, a supervisor, round limits and a Markdown transcript.
+
+原版已有子任务委派。让 2–6 个 Agent 在同一讨论里按轮次发言，监督员汇总，支持导出 Markdown。 [全部对照](../../docs/upstream.md#中文对照)
 
 ## Try it
 
@@ -22,7 +28,7 @@ Each participant and supervisor can consume quota. Context and attachments may g
 
 ## Ask your agent
 
-> Follow [INSTALL.md](../../INSTALL.md) from mnsgdhr/t3code-plugins at v0.1.1. Install only `group-chat` in a separate v0.1.14 source checkout. Show me the diff and the verification result. Leave accounts, real data and OS permissions untouched.
+> Follow [INSTALL.md](../../INSTALL.md) from mnsgdhr/t3code-plugins at v0.1.2. Install only `group-chat` in a separate v0.1.14 source checkout. Show me the diff and the verification result. Leave accounts, real data and OS permissions untouched.
 
 ```sh
 node kit.mjs plan ../host group-chat

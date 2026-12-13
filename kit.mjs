@@ -19,9 +19,9 @@ const hash = (data) => createHash("sha256").update(data).digest("hex");
 const guard = (ok, message) => {
   if (!ok) throw new Error(message);
 };
-const state = ".pivot-kit.json";
-// The repository rename did not change the installed files or their lock format.
-const release = "0.1.0";
+const lockName = ".t3code-plugins.json";
+const legacyLockName = ".pivot-kit.json";
+const lockVersion = "0.1.0";
 
 function active(condition, ids) {
   return (
@@ -118,12 +118,16 @@ function run() {
     }
     return read(path);
   }
-  const lock = current(state);
+  const legacy = current(legacyLockName);
+  const primary = current(lockName);
+  guard(legacy === null || primary === null, "Found two plugin lock files. Check the host checkout.");
+  const state = legacy === null ? lockName : legacyLockName;
+  const lock = primary ?? legacy;
   const previous = lock === null ? { plugins: [], files: {} } : JSON.parse(lock);
   guard(
     lock === null ||
       (previous.base === spec.base &&
-        previous.version === release &&
+        previous.version === lockVersion &&
         previous.plugins.every((p) => spec.plugins.includes(p))),
     "Use the original kit version to remove first",
   );
@@ -182,7 +186,7 @@ function run() {
     return;
   }
   const value = after.size
-    ? JSON.stringify({ base: spec.base, version: release, plugins, files }, null, 2) + "\n"
+    ? JSON.stringify({ base: spec.base, version: lockVersion, plugins, files }, null, 2) + "\n"
     : null;
   if (value !== lock) writes.push({ file: state, old: lock, value });
   function update(file, value, old) {

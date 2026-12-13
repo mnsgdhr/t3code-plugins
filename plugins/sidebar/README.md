@@ -1,4 +1,4 @@
-[Pivot Kit](../../README.md) / [中文目录](../../README.zh-CN.md)
+[t3code-plugins](../../README.md) / [中文目录](../../README.zh-CN.md)
 
 # Device Tree · 结构化侧边栏
 
@@ -7,6 +7,12 @@ Browse Device → Agent → Project → Thread. Hide branches and bring them bac
 按设备 → Agent → 项目 → 会话浏览，支持隐藏和恢复。
 
 ![Device Tree · component test with synthetic data](../../docs/images/sidebar.png)
+
+## Upstream comparison · 原版对照
+
+T3 Code v0.1.14 already has [project grouping](https://github.com/pingdotgg/t3code/blob/v0.1.14/apps/web/src/sidebarProjectGrouping.ts). Browse a Device → Agent → Project → Thread tree, hide and restore branches, and sync a selected scope manually.
+
+原版已有项目分组。按设备 → Agent → 项目 → 会话浏览，可隐藏、恢复和按层级手动同步。 [全部对照](../../docs/upstream.md#中文对照)
 
 ## Try it
 
@@ -22,7 +28,7 @@ Visibility is a local preference. Manual imports can copy external agent history
 
 ## Ask your agent
 
-> Follow [INSTALL.md](../../INSTALL.md) from mnsgdhr/t3code-plugins at v0.1.1. Install only `sidebar` in a separate v0.1.14 source checkout. Show me the diff and the verification result. Leave accounts, real data and OS permissions untouched.
+> Follow [INSTALL.md](../../INSTALL.md) from mnsgdhr/t3code-plugins at v0.1.2. Install only `sidebar` in a separate v0.1.14 source checkout. Show me the diff and the verification result. Leave accounts, real data and OS permissions untouched.
 
 ```sh
 node kit.mjs plan ../host sidebar

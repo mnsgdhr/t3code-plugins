@@ -1,10 +1,16 @@
-[Pivot Kit](../../README.md) / [中文目录](../../README.zh-CN.md)
+[t3code-plugins](../../README.md) / [中文目录](../../README.zh-CN.md)
 
 # Desktop MCP · 桌面控制工具
 
 Expose four macOS tools for listing windows, inspecting UI, taking screenshots and acting.
 
 向 MCP 提供 macOS 窗口列表、界面检查、截图和操作四类工具。
+
+## Upstream comparison · 原版对照
+
+T3 Code v0.1.14 already has [device tools for simulators and emulators](https://github.com/pingdotgg/t3code/blob/v0.1.14/apps/server/src/mcp/toolkits/device/tools.ts). Add four macOS desktop tools for window discovery, UI inspection, screenshots and actions. Requires OS permissions.
+
+原版已有模拟器设备工具。新增四种 macOS 桌面工具，列窗口、检查界面、截图、操作。需要系统授权。 [全部对照](../../docs/upstream.md#中文对照)
 
 ## Try it
 
@@ -20,7 +26,7 @@ High access. Can expose private windows or change desktop state. Requires macOS 
 
 ## Ask your agent
 
-> Follow [INSTALL.md](../../INSTALL.md) from mnsgdhr/t3code-plugins at v0.1.1. Install only `desktop-mcp` in a separate v0.1.14 source checkout. Show me the diff and the verification result. Leave accounts, real data and OS permissions untouched.
+> Follow [INSTALL.md](../../INSTALL.md) from mnsgdhr/t3code-plugins at v0.1.2. Install only `desktop-mcp` in a separate v0.1.14 source checkout. Show me the diff and the verification result. Leave accounts, real data and OS permissions untouched.
 
 ```sh
 node kit.mjs plan ../host desktop-mcp

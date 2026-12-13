@@ -1,6 +1,6 @@
 ![t3code-plugins · 14 个可按需安装的非官方源码插件](docs/images/t3code-plugins.svg)
 
-[English](README.md) · [安装说明](INSTALL.md) · [截图](docs/gallery.md) · [验证结果](docs/verification.md) · [版本发布](https://github.com/mnsgdhr/t3code-plugins/releases)
+[English](README.md) · [安装说明](INSTALL.md) · [截图](docs/gallery.md) · [与原版的区别](docs/upstream.md#中文对照) · [验证结果](docs/verification.md) · [版本发布](https://github.com/mnsgdhr/t3code-plugins/releases)
 
 **t3code-plugins 是适用于 T3 Code v0.1.14 的非官方源码插件合集**，独立维护，与 T3 Tools, Inc. 无隶属或背书关系。首版为预览版，需要本地源码环境。
 
@@ -13,7 +13,7 @@
 **复制给你的 Agent**
 
 ```text
-请从 https://github.com/mnsgdhr/t3code-plugins 的 v0.1.1 版本只安装 group-chat。
+请从 https://github.com/mnsgdhr/t3code-plugins 的 v0.1.2 版本只安装 group-chat。
 先读 INSTALL.md，在独立的上游 v0.1.14 源码副本里预览、安装并验证，
 最后告诉我怎么打开和卸载。不要动现有应用、真实数据、凭据或模型账号。
 ```

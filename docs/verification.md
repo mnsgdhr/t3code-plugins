@@ -1,3 +1,7 @@
+# v0.1.2 · Installer compatibility
+
+The installer suite now checks new lock names, legacy selection changes, refusal when both locks exist and complete removal. Plugin sources and the upstream target are unchanged. See [what each plugin adds](upstream.md).
+
 # v0.1.1 · Repository rename
 
 The repository URL and installation paths changed. The plugin sources, host version and lock format are unchanged from v0.1.0. [Installer verification runs](https://github.com/mnsgdhr/t3code-plugins/actions/workflows/verify.yml) cover all 14 plugins. The host checks below were run for the initial release.

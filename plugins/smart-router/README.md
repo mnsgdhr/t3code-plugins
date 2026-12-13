@@ -1,4 +1,4 @@
-[Pivot Kit](../../README.md) / [中文目录](../../README.zh-CN.md)
+[t3code-plugins](../../README.md) / [中文目录](../../README.zh-CN.md)
 
 # Smart Router · 智能路由
 
@@ -7,6 +7,12 @@ Choose a model per turn with four tiers, reasoning controls and quota fallback.
 按每轮任务选择模型，支持四档规则、思考强度和额度不足时切换。
 
 ![Smart Router · component test with synthetic data](../../docs/images/smart-router.png)
+
+## Upstream comparison · 原版对照
+
+T3 Code v0.1.14 already has a [model picker](https://github.com/pingdotgg/t3code/blob/v0.1.14/apps/web/src/components/chat/ProviderModelPicker.tsx). Classify each turn into four tiers, choose a model and retry on quota limits.
+
+原版已有模型选择器。每轮按任务分四档，选择模型和思考强度，额度不足时切换。 [全部对照](../../docs/upstream.md#中文对照)
 
 ## Try it
 
@@ -22,7 +28,7 @@ Changes new-thread model preference and can route work to a different provider. 
 
 ## Ask your agent
 
-> Follow [INSTALL.md](../../INSTALL.md) from mnsgdhr/t3code-plugins at v0.1.1. Install only `smart-router` in a separate v0.1.14 source checkout. Show me the diff and the verification result. Leave accounts, real data and OS permissions untouched.
+> Follow [INSTALL.md](../../INSTALL.md) from mnsgdhr/t3code-plugins at v0.1.2. Install only `smart-router` in a separate v0.1.14 source checkout. Show me the diff and the verification result. Leave accounts, real data and OS permissions untouched.
 
 ```sh
 node kit.mjs plan ../host smart-router
