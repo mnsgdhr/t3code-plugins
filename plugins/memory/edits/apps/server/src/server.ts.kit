@@ -1,0 +1,12 @@
+@@ 197 0 154 memory
+import { PivotMemorySkillServiceLive } from "./pivot/PivotMemorySkillService.ts";
+import {
+  PivotMemoryExtractorReactor,
+  PivotMemoryExtractorReactorLive,
+} from "./pivot/PivotMemoryExtractorReactor.ts";
+@@ 801 0 161 memory
+  Layer.effectDiscard(
+    Effect.gen(function* () {
+      yield* (yield* PivotMemoryExtractorReactor).start();
+    }),
+  ).pipe(Layer.provide(PivotMemoryExtractorReactorLive)),

@@ -1,0 +1,83 @@
+@@ 19 1 537 smart-router
+    defaultModelSelection: null as { instanceId: string; model: string } | null,
+@@ 22 0 538 smart-router
+  let lastUsedModelSelection: { instanceId: string; model: string } | null = null;
+  let smartRouterDefaultSelection: { instanceId: string; model: string } | null = null;
+@@ 101 0 539 smart-router
+    get lastUsedModelSelection() {
+      return lastUsedModelSelection;
+    },
+    setLastUsedModelSelection(selection: { instanceId: string; model: string } | null) {
+      lastUsedModelSelection = selection;
+    },
+    get smartRouterDefaultSelection() {
+      return smartRouterDefaultSelection;
+    },
+    setSmartRouterDefaultSelection(selection: { instanceId: string; model: string } | null) {
+      smartRouterDefaultSelection = selection;
+    },
+@@ 113 0 540 smart-router
+      lastUsedModelSelection = null;
+      smartRouterDefaultSelection = null;
+@@ 133 0 541 smart-router
+      draftStore.setModelSelection.mockClear();
+@@ 135 1 542 smart-router
+@@ 223 0 543 smart-router
+    getLastUsedModelSelection: () => testState.lastUsedModelSelection,
+@@ 230 1 544 smart-router
+@@ 232 1 545 smart-router
+vi.mock("../providerInstances", () => ({
+  isProviderInstanceSelectableForProject: () => true,
+  resolveDefaultProviderModelSelection: () => null,
+  resolveProjectDefaultProviderModelSelection: () => null,
+  resolveSmartRouterDefaultModelSelection: () => testState.smartRouterDefaultSelection,
+  resolvePreferredDraftModelSelection: (input: {
+    readonly defaultSelection: unknown;
+    readonly lastUsedSelection: unknown;
+  }) => {
+    const baseSelection =
+      input.lastUsedSelection ?? input.defaultSelection ?? testState.smartRouterDefaultSelection;
+    return {
+      validLastUsedSelection: input.lastUsedSelection,
+      smartRouterDefaultSelection: testState.smartRouterDefaultSelection,
+      baseSelection,
+      resolution: { selection: baseSelection, fallback: false },
+      effectiveSelection: baseSelection,
+    };
+  },
+}));
+@@ 342 0 546 smart-router
+
+  it("prioritizes the user's last-used model selection when opening a new thread", async () => {
+    testState.reset(null);
+    const lastUsed = { instanceId: "codex", model: "gpt-5.4" };
+    const smartRouter = { instanceId: "smartRouter", model: "smart-auto" };
+    testState.setLastUsedModelSelection(lastUsed);
+    testState.setSmartRouterDefaultSelection(smartRouter);
+
+    const opened = await useNewThreadHandler()({
+      environmentId: "environment-ssh",
+      projectId: "project-remote",
+    } as never);
+
+    expect(testState.draftStore.setModelSelection).toHaveBeenCalledWith(opened?.draftId, lastUsed, {
+      replaceOptions: true,
+    });
+  });
+
+  it("defaults to smartRouter when no last-used selection exists", async () => {
+    testState.reset(null);
+    const smartRouter = { instanceId: "smartRouter", model: "smart-auto" };
+    testState.setSmartRouterDefaultSelection(smartRouter);
+
+    const opened = await useNewThreadHandler()({
+      environmentId: "environment-ssh",
+      projectId: "project-remote",
+    } as never);
+
+    expect(testState.draftStore.setModelSelection).toHaveBeenCalledWith(
+      opened?.draftId,
+      smartRouter,
+      { replaceOptions: true },
+    );
+  });

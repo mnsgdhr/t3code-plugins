@@ -1,0 +1,22 @@
+@@ 372 0 916 provider-panel
+          const transientTimeoutOverReady =
+            probedSnapshot.status === "error" &&
+            probedSnapshot.auth.status !== "unauthenticated" &&
+            /timed out/i.test(probedSnapshot.message ?? "") &&
+            state.snapshot.enabled &&
+            (state.snapshot.status === "ready" || state.snapshot.status === "warning") &&
+            state.snapshot.models.length > 0 &&
+            probedSnapshot.models.length === 0;
+          const effectiveProbeSnapshot: ServerProvider = transientTimeoutOverReady
+            ? {
+                ...state.snapshot,
+                status: "warning",
+                checkedAt: probedSnapshot.checkedAt,
+                message: probedSnapshot.message,
+              }
+            : probedSnapshot;
+@@ 374 1 917 provider-panel
+              ? effectiveProbeSnapshot
+@@ 376 2 918 provider-panel
+                  ...effectiveProbeSnapshot,
+                  auth: { ...effectiveProbeSnapshot.auth, label: usageAuthLabel ?? undefined },

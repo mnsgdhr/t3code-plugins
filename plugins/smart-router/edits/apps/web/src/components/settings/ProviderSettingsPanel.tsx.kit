@@ -1,0 +1,34 @@
+@@ 108 0 472 smart-router
+import { SmartRouterSettingsSection } from "./SmartRouterSettingsSection";
+@@ 1390 1 492 smart-router
+        mode === "editor" && driver === "smartRouter" ? (
+          <SmartRouterSettingsSection
+            environmentId={environmentId}
+            instance={instance}
+            readOnly={readOnly}
+            onSavePolicy={(routingPolicy) =>
+              actions.updateInstance(instanceId, instance, {
+                ...instance,
+                config: {
+                  ...(instance.config !== null && typeof instance.config === "object"
+                    ? instance.config
+                    : {}),
+                  enabled: resolveProviderInstanceEnabled(instance),
+                  routingPolicy,
+                },
+              })
+            }
+            onSaveClassifier={(classifier) =>
+              actions.updateInstance(instanceId, instance, {
+                ...instance,
+                config: {
+                  ...(instance.config !== null && typeof instance.config === "object"
+                    ? instance.config
+                    : {}),
+                  enabled: resolveProviderInstanceEnabled(instance),
+                  classifier,
+                },
+              })
+            }
+          />
+        ) : mode === "editor" && codexSetupMode === "managed" ? (

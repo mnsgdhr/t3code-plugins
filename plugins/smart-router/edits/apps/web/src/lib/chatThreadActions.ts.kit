@@ -1,0 +1,14 @@
+@@ 47 0 557 smart-router
+  readonly lastUsedSelection?: ModelSelection | null;
+  readonly smartRouterDefaultSelection?: ModelSelection | null;
+@@ 52 4 558 smart-router
+  if (input.lastUsedSelection) {
+    return input.lastUsedSelection;
+  }
+  if (input.projectDefaultSelection) {
+    return input.projectDefaultSelection;
+  }
+  if (input.smartRouterDefaultSelection) {
+    return input.smartRouterDefaultSelection;
+  }
+  return input.carrySourceDraftId === input.destinationDraftId ? null : input.carrySelection;

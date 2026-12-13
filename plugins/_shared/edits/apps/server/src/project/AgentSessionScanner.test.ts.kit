@@ -1,0 +1,425 @@
+@@ 1324 0 116 sidebar|session-sync
+    it.effect("excludes app-data and session scratch directories from project candidates", () =>
+      Effect.gen(function* () {
+        const fileSystem = yield* FileSystem.FileSystem;
+        const path = yield* Path.Path;
+        const nowMs = Date.parse("2026-11-08T12:00:00.000Z");
+        yield* TestClock.setTime(nowMs);
+        const claudeHomePath = yield* makeTempDir("t3code-claude-home-");
+        const codexHomePath = yield* makeTempDir("t3code-codex-home-");
+        const homeDir = yield* makeTempDir("t3code-home-");
+        const projectDir = path.join(homeDir, "code", "real-project");
+        const butlerSessionDir = path.join(
+          homeDir,
+          "Library",
+          "Application Support",
+          "Butler Local Manager",
+          "sessions",
+          "6bd0646a-54d2-4be3-ac87-114d02f9d960",
+        );
+        yield* fileSystem.makeDirectory(projectDir, { recursive: true });
+        yield* fileSystem.makeDirectory(butlerSessionDir, { recursive: true });
+
+        const sessionsDir = path.join(codexHomePath, "sessions", "2026", "11", "08");
+        for (const [index, entry] of [
+          {
+            id: "019a5f00-0000-7000-8000-000000000201",
+            cwd: projectDir,
+            message: "Real project chat",
+          },
+          {
+            id: "019a5f00-0000-7000-8000-000000000202",
+            cwd: butlerSessionDir,
+            message: "Butler temp chat",
+          },
+        ].entries()) {
+          yield* writeTranscript({
+            filePath: path.join(
+              sessionsDir,
+              `rollout-2026-11-08T09-0${index}-00-${entry.id}.jsonl`,
+            ),
+            contents: [
+              encodeTranscriptRecord({
+                type: "session_meta",
+                payload: { id: entry.id, cwd: entry.cwd },
+              }),
+              encodeTranscriptRecord({
+                type: "event_msg",
+                payload: { type: "user_message", message: entry.message },
+              }),
+            ].join("\n"),
+            mtimeMs: nowMs - 60_000 + index,
+          });
+        }
+
+        const result = yield* runScan({ claudeHomePath, codexHomePath }).pipe(
+          Effect.provideService(HostProcess.HomeDirectory, homeDir),
+        );
+        expect(
+          result.candidates.map(({ path: candidatePath, threadCount }) => ({
+            candidatePath,
+            threadCount,
+          })),
+        ).toEqual([{ candidatePath: projectDir, threadCount: 1 }]);
+      }),
+    );
+
+    it.effect("imports Codex history whose base rollout was archived", () =>
+      Effect.gen(function* () {
+        const path = yield* Path.Path;
+        const nowMs = Date.parse("2026-08-24T12:00:00.000Z");
+        yield* TestClock.setTime(nowMs);
+        const claudeHomePath = yield* makeTempDir("t3code-claude-home-");
+        const codexHomePath = yield* makeTempDir("t3code-codex-home-");
+        const workspace = yield* makeTempDir("t3code-workspace-");
+        const threadId = "019a0000-0000-7000-8000-000000000001";
+        const rolloutId = "019a0000-0000-7000-8000-000000000002";
+        const prompt = (message: string) =>
+          encodeTranscriptRecord({ type: "event_msg", payload: { type: "user_message", message } });
+        const baseHistory = [
+          encodeTranscriptRecord({
+            type: "session_meta",
+            payload: { id: threadId, cwd: workspace, history_mode: "paginated" },
+          }),
+          prompt("Earlier request"),
+          encodeTranscriptRecord({
+            type: "response_item",
+            payload: {
+              type: "message",
+              role: "assistant",
+              content: [{ type: "output_text", text: "Earlier reply" }],
+            },
+          }),
+        ]
+          .map((record) => `${record}\n`)
+          .join("");
+
+        yield* writeTranscript({
+          filePath: path.join(
+            codexHomePath,
+            "archived_sessions",
+            `rollout-2026-08-24T10-00-00-${threadId}.jsonl`,
+          ),
+          contents: baseHistory,
+          mtimeMs: nowMs - 60_000,
+        });
+        yield* writeTranscript({
+          filePath: path.join(
+            codexHomePath,
+            "sessions",
+            "2026",
+            "08",
+            "24",
+            `rollout-2026-08-24T11-00-00-${threadId}_${rolloutId}.jsonl`,
+          ),
+          contents: [
+            encodeTranscriptRecord({
+              type: "session_meta",
+              payload: {
+                id: threadId,
+                cwd: workspace,
+                history_mode: "paginated",
+                history_base: {
+                  thread_id: threadId,
+                  end_ordinal_exclusive: 3,
+                  end_byte_offset: Buffer.byteLength(baseHistory),
+                },
+              },
+            }),
+            prompt("Latest request"),
+          ].join("\n"),
+          mtimeMs: nowMs,
+        });
+
+        const threads = yield* runRecentThreads({
+          claudeHomePath,
+          codexHomePath,
+          workspaceRoot: workspace,
+        });
+
+        expect(threads.map((thread) => thread.messages.map((message) => message.text))).toEqual([
+          ["Earlier request", "Earlier reply", "Latest request"],
+        ]);
+      }),
+    );
+@@ 1631 0 117 sidebar|session-sync
+    it.effect("imports long active Codex history beyond the 32 MiB and 100,000-record limits", () =>
+      Effect.gen(function* () {
+        const path = yield* Path.Path;
+        const nowMs = Date.parse("2026-08-24T12:00:00.000Z");
+        yield* TestClock.setTime(nowMs);
+        const claudeHomePath = yield* makeTempDir("t3code-long-codex-claude-");
+        const codexHomePath = yield* makeTempDir("t3code-long-codex-home-");
+        const workspace = yield* makeTempDir("t3code-long-codex-workspace-");
+        const longText = "x".repeat(64 * 1024);
+        const middleTurns = 300;
+        const transcriptPath = path.join(
+          codexHomePath,
+          "sessions",
+          "2026",
+          "08",
+          "24",
+          "rollout-long-codex.jsonl",
+        );
+        yield* writeTranscript({
+          filePath: transcriptPath,
+          contents: [
+            encodeTranscriptRecord({
+              type: "session_meta",
+              payload: { id: "codex-long-active", cwd: workspace },
+            }),
+            encodeTranscriptRecord({
+              type: "turn_context",
+              payload: { model: "gpt-5-codex" },
+            }),
+            encodeTranscriptRecord({
+              type: "event_msg",
+              timestamp: "2026-08-24T10:00:00.000Z",
+              payload: { type: "user_message", message: "First Codex prompt" },
+            }),
+            ...Array.from({ length: middleTurns }, (_, index) => [
+              encodeTranscriptRecord({
+                type: "response_item",
+                timestamp: `2026-08-24T10:01:${String(index % 60).padStart(2, "0")}.000Z`,
+                payload: {
+                  type: "message",
+                  role: "assistant",
+                  content: [{ type: "output_text", text: longText }],
+                },
+              }),
+              encodeTranscriptRecord({
+                type: "event_msg",
+                timestamp: `2026-08-24T10:02:${String(index % 60).padStart(2, "0")}.000Z`,
+                payload: { type: "user_message", message: longText },
+              }),
+            ]).flat(),
+            ...Array.from({ length: 100_000 }, () => "{}"),
+            encodeTranscriptRecord({
+              type: "event_msg",
+              timestamp: "2026-08-24T11:59:59.000Z",
+              payload: { type: "user_message", message: "Latest Codex prompt" },
+            }),
+          ].join("\n"),
+          mtimeMs: nowMs,
+        });
+
+        const outcomes = yield* runRecentThreadOutcomes({
+          claudeHomePath,
+          codexHomePath,
+          workspaceRoot: workspace,
+        });
+
+        expect(outcomes.map((outcome) => outcome._tag)).toEqual(["Importable"]);
+        const thread = outcomes[0]?._tag === "Importable" ? outcomes[0].thread : undefined;
+        expect(thread?.model).toBe("gpt-5-codex");
+        expect(thread?.messages[0]).toMatchObject({ role: "user", text: "First Codex prompt" });
+        expect(thread?.messages.at(-1)).toMatchObject({
+          role: "user",
+          text: "Latest Codex prompt",
+        });
+        expect(thread?.messages.length).toBeGreaterThanOrEqual(100);
+        expect(thread?.messages.length).toBeLessThanOrEqual(1000);
+      }),
+    );
+
+    it.effect(
+      "refreshes cached candidates after TTL to discover newly created active sessions",
+      () =>
+        Effect.gen(function* () {
+          const path = yield* Path.Path;
+          const nowMs = Date.parse("2026-08-24T12:00:00.000Z");
+          yield* TestClock.setTime(nowMs);
+          const claudeHomePath = yield* makeTempDir("t3code-ttl-claude-");
+          const codexHomePath = yield* makeTempDir("t3code-ttl-codex-");
+          const workspace = yield* makeTempDir("t3code-ttl-workspace-");
+
+          yield* writeTranscript({
+            filePath: path.join(
+              codexHomePath,
+              "sessions",
+              "2026",
+              "08",
+              "24",
+              "rollout-first.jsonl",
+            ),
+            contents: [
+              encodeTranscriptRecord({
+                type: "session_meta",
+                payload: { id: "codex-first", cwd: workspace },
+              }),
+              encodeTranscriptRecord({
+                type: "event_msg",
+                payload: { type: "user_message", message: "Initial session" },
+              }),
+            ].join("\n"),
+            mtimeMs: nowMs,
+          });
+
+          yield* Effect.gen(function* () {
+            const scanner = yield* AgentSessionScanner.AgentSessionScanner;
+            const firstScan = yield* scanner.recentThreads(workspace).pipe(Stream.runCollect);
+            expect(firstScan).toHaveLength(1);
+
+            yield* TestClock.adjust("6 seconds");
+            const laterMs = nowMs + 6_000;
+            yield* writeTranscript({
+              filePath: path.join(
+                codexHomePath,
+                "sessions",
+                "2026",
+                "08",
+                "24",
+                "rollout-second.jsonl",
+              ),
+              contents: [
+                encodeTranscriptRecord({
+                  type: "session_meta",
+                  payload: { id: "codex-second", cwd: workspace },
+                }),
+                encodeTranscriptRecord({
+                  type: "event_msg",
+                  payload: { type: "user_message", message: "Newly started active session" },
+                }),
+              ].join("\n"),
+              mtimeMs: laterMs,
+            });
+
+            const secondScan = yield* scanner.recentThreads(workspace).pipe(Stream.runCollect);
+            expect(
+              secondScan.flatMap((item) =>
+                item._tag === "Importable" ? [item.thread.providerSessionId] : [],
+              ),
+            ).toEqual(["codex-second", "codex-first"]);
+          }).pipe(Effect.provide(layerScannerTest({ claudeHomePath, codexHomePath })));
+        }),
+    );
+
+    it.effect(
+      "discovers new active sessions immediately within cache TTL when forceRefresh is true",
+      () =>
+        Effect.gen(function* () {
+          const path = yield* Path.Path;
+          const nowMs = Date.parse("2026-08-24T12:00:00.000Z");
+          yield* TestClock.setTime(nowMs);
+          const claudeHomePath = yield* makeTempDir("t3code-force-refresh-claude-");
+          const codexHomePath = yield* makeTempDir("t3code-force-refresh-codex-");
+          const workspace = yield* makeTempDir("t3code-force-refresh-workspace-");
+
+          yield* writeTranscript({
+            filePath: path.join(
+              codexHomePath,
+              "sessions",
+              "2026",
+              "08",
+              "24",
+              "rollout-initial.jsonl",
+            ),
+            contents: [
+              encodeTranscriptRecord({
+                type: "session_meta",
+                payload: { id: "codex-initial", cwd: workspace },
+              }),
+              encodeTranscriptRecord({
+                type: "event_msg",
+                payload: { type: "user_message", message: "Initial session" },
+              }),
+            ].join("\n"),
+            mtimeMs: nowMs,
+          });
+
+          yield* Effect.gen(function* () {
+            const scanner = yield* AgentSessionScanner.AgentSessionScanner;
+            const firstScan = yield* scanner.recentThreads(workspace).pipe(Stream.runCollect);
+            expect(firstScan).toHaveLength(1);
+
+            yield* TestClock.adjust("1 second");
+            yield* writeTranscript({
+              filePath: path.join(
+                codexHomePath,
+                "sessions",
+                "2026",
+                "08",
+                "24",
+                "rollout-fresh.jsonl",
+              ),
+              contents: [
+                encodeTranscriptRecord({
+                  type: "session_meta",
+                  payload: { id: "codex-fresh", cwd: workspace },
+                }),
+                encodeTranscriptRecord({
+                  type: "event_msg",
+                  payload: { type: "user_message", message: "Fresh active session" },
+                }),
+              ].join("\n"),
+              mtimeMs: nowMs + 1_000,
+            });
+
+            const forcedScan = yield* scanner
+              .recentThreads(workspace, [], { forceRefresh: true })
+              .pipe(Stream.runCollect);
+            expect(
+              forcedScan.flatMap((item) =>
+                item._tag === "Importable" ? [item.thread.providerSessionId] : [],
+              ),
+            ).toEqual(["codex-fresh", "codex-initial"]);
+          }).pipe(Effect.provide(layerScannerTest({ claudeHomePath, codexHomePath })));
+        }),
+    );
+
+    it.effect("filters recentThreads to a requested providerInstanceId", () =>
+      Effect.gen(function* () {
+        const path = yield* Path.Path;
+        const nowMs = Date.parse("2026-08-24T12:00:00.000Z");
+        yield* TestClock.setTime(nowMs);
+        const claudeHomePath = yield* makeTempDir("t3code-filter-claude-");
+        const codexHomePath = yield* makeTempDir("t3code-filter-codex-");
+        const workspace = yield* makeTempDir("t3code-filter-workspace-");
+        const claudeSessionId = "11111111-1111-4111-8111-111111111111";
+
+        yield* writeTranscript({
+          filePath: path.join(claudeHomePath, "projects", "-slug", `${claudeSessionId}.jsonl`),
+          contents: encodeTranscriptRecord({
+            type: "user",
+            sessionId: claudeSessionId,
+            cwd: workspace,
+            timestamp: "2026-08-24T11:00:00.000Z",
+            message: { role: "user", content: "Claude prompt" },
+          }),
+          mtimeMs: nowMs,
+        });
+        yield* writeTranscript({
+          filePath: path.join(codexHomePath, "sessions", "2026", "08", "24", "rollout-codex.jsonl"),
+          contents: [
+            encodeTranscriptRecord({
+              type: "session_meta",
+              payload: { id: "codex-only", cwd: workspace },
+            }),
+            encodeTranscriptRecord({
+              type: "event_msg",
+              payload: { type: "user_message", message: "Codex prompt" },
+            }),
+          ].join("\n"),
+          mtimeMs: nowMs,
+        });
+
+        yield* Effect.gen(function* () {
+          const scanner = yield* AgentSessionScanner.AgentSessionScanner;
+          const codexOnly = yield* scanner
+            .recentThreads(workspace, [], {
+              providerInstanceId: ProviderInstanceId.make("codex"),
+            })
+            .pipe(Stream.runCollect);
+          expect(
+            codexOnly.flatMap((item) =>
+              item._tag === "Importable" ? [item.thread.providerSessionId] : [],
+            ),
+          ).toEqual(["codex-only"]);
+        }).pipe(Effect.provide(layerScannerTest({ claudeHomePath, codexHomePath })));
+      }),
+    );
+@@ 1677 1 118 sidebar|session-sync
+  it.each([1000, 1001])(
+@@ 1712 2 119 sidebar|session-sync
+      expect(thread?.omittedMessageCount).toBe(Math.max(0, count - 1000));
+      expect(thread?.messages).toHaveLength(Math.min(1000, count));

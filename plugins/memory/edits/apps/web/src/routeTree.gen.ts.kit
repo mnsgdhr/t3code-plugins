@@ -1,0 +1,42 @@
+@@ 25 0 585 memory
+import { Route as ChatMemorySkillsRouteImport } from './routes/_chat.memory-skills'
+@@ 128 0 594 memory
+const ChatMemorySkillsRoute = ChatMemorySkillsRouteImport.update({
+@@ 128 0 595 memory
+  id: '/memory-skills',
+@@ 128 0 596 memory
+  path: '/memory-skills',
+@@ 128 0 597 memory
+  getParentRoute: () => ChatRoute,
+@@ 128 0 598 memory
+} as any)
+@@ 312 0 617 memory
+  '/memory-skills': typeof ChatMemorySkillsRoute
+@@ 359 0 622 memory
+  '/memory-skills': typeof ChatMemorySkillsRoute
+@@ 409 0 627 memory
+  '/_chat/memory-skills': typeof ChatMemorySkillsRoute
+@@ 460 0 632 memory
+    | '/memory-skills'
+@@ 507 0 637 memory
+    | '/memory-skills'
+@@ 556 0 642 memory
+    | '/_chat/memory-skills'
+@@ 709 0 651 memory
+    '/_chat/memory-skills': {
+@@ 709 0 652 memory
+      id: '/_chat/memory-skills'
+@@ 709 0 653 memory
+      path: '/memory-skills'
+@@ 709 0 654 memory
+      fullPath: '/memory-skills'
+@@ 709 0 655 memory
+      preLoaderRoute: typeof ChatMemorySkillsRouteImport
+@@ 709 0 656 memory
+      parentRoute: typeof ChatRoute
+@@ 709 0 657 memory
+    }
+@@ 1011 0 682 memory
+  ChatMemorySkillsRoute: typeof ChatMemorySkillsRoute
+@@ 1024 0 687 memory
+  ChatMemorySkillsRoute: ChatMemorySkillsRoute,

@@ -1,0 +1,11 @@
+@@ 32 0 694 session-recovery
+  formatProviderErrorMessage,
+  formatProviderErrorTitle,
+  formatSystemNoticeMessage,
+@@ 344 2 695 session-recovery
+          : (formatProviderErrorTitle(item.title, resolve) ?? resolve(msg("Provider error"))),
+      detail: formatProviderErrorMessage(item.failure.message, resolve),
+@@ 397 1 696 session-recovery
+    detail: `${formatProviderErrorMessage(item.failure.message, resolve)}${retryDelay}`,
+@@ 496 1 697 session-recovery
+        label: formatSystemNoticeMessage(item.message, resolve),

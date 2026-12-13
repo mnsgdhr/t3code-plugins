@@ -1,0 +1,33 @@
+# v0.1.0 verification
+
+**Target** — upstream v0.1.14 at `c0eed7328db2609e5a535be704e90638aef1c111`. Source preview tested locally on Apple silicon, Node 26.13.1, Vite+ 1.8.0 and the host lockfile.
+
+| Check | Result |
+|---|---|
+| Installer | 14 individual add, inspect and remove cycles. Combined install, repeat install, partial removal, refusal on a modified file and clean final removal passed. |
+| Web and server | Isolated plugin type checks during extraction and a full-selection type check. Web production build passed. |
+| Host changed tests | 891 passed in 75 files with all 14 selected. |
+| Host tooling | Format, lint, unused-code analysis, GraphQL, locale catalog consistency, affected type checks and 81 React Compiler checks passed. |
+| Host dependency resolution | One failing check, also reproduced with upstream manifests alone. See below. |
+| UI gallery | Eight real component captures with synthetic fixtures. No full application walkthrough. |
+
+The host's `vp run check:changed HEAD` includes a fresh dependency resolution without the lockfile. It reports a peer dependency conflict in `apps/docs`. The resolver selects `@astrojs/markdown-satteri` 0.4.10 while `@astrojs/mdx` 8.2.0 requests ^0.5.0. An unmodified copy of the upstream manifests produced the same error. `vp i --frozen-lockfile` succeeded. The kit does not change those dependencies or relax peer checks.
+
+## Reproduction
+
+Run `node test.mjs` in the kit checkout. It fetches a temporary upstream clone. For the full host checks use a disposable host checkout after installing all 14 IDs. Keep the app stopped. Run the following from the host root in a POSIX shell.
+
+```sh
+vp i --frozen-lockfile
+(cd apps/web && vp run i18n:generate)
+(cd apps/mobile && vp run i18n:generate)
+vp fmt apps/web/src/i18n/translations/*.json apps/mobile/src/i18n/translations/*.json
+vp run check:changed HEAD
+(cd apps/web && vp run build)
+```
+
+Catalog generation is for the selected source and changes generated files outside the installer's managed set. These files are unnecessary for a normal preview with fallback strings. Regenerate after changing the selection if you maintain catalogs. The consistency check does not imply complete translations.
+
+## Boundaries
+
+The kit covers local source Web and matching server code. Existing provider and RPC integrations are reused. No standalone Electron installer, native mobile integration, hosted deployment or upstream-main compatibility is claimed. Remote pairing, relay, tunnel, multi-device permissions, paid providers, real connectors, local model downloads and macOS desktop actions were not validated end to end. No changes were made to the upstream release or private working copy.

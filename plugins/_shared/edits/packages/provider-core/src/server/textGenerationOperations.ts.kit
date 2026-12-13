@@ -1,0 +1,23 @@
+@@ 68 2 920 bot|group-chat
+    Effect.catch((primaryCause) => {
+      const trimmed = text.trim();
+      if (request.operation === "generateTranscriptionPostProcessing" && trimmed.length > 0) {
+        return decodeOutput(JSON.stringify({ transcription: trimmed })).pipe(
+          Effect.mapError(
+            (fallbackCause) =>
+              new TextGenerationError({
+                operation: request.operation,
+                detail: `${provider} returned invalid structured output.`,
+                cause: fallbackCause,
+              }),
+          ),
+        );
+      }
+      return Effect.fail(
+@@ 73 1 921 bot|group-chat
+          cause: primaryCause,
+@@ 75 1 922 bot|group-chat
+      );
+    }),
+@@ 186 0 923 bot|group-chat
+        attachments: input.attachments,

@@ -1,0 +1,32 @@
+@@ 148 0 195 smart-router
+import * as PivotRouterEval from "./pivot/RouterEvalService.ts";
+@@ 1606 0 203 smart-router
+      const pivotRouterEval = yield* PivotRouterEval.RouterEvalService;
+@@ 2575 0 208 smart-router
+        [WS_METHODS.pivotRouterStatus]: (_input) => pivotRouterEval.getStatus(),
+@@ 2575 0 209 smart-router
+        [WS_METHODS.pivotRouterDownloadModel]: (input) =>
+@@ 2575 0 210 smart-router
+          pivotRouterEval.downloadModel(input.preset),
+@@ 2575 0 211 smart-router
+        [WS_METHODS.pivotRouterStartRuntime]: (input) => pivotRouterEval.startRuntime(input.preset),
+@@ 2575 0 212 smart-router
+        [WS_METHODS.pivotRouterStopRuntime]: (_input) => pivotRouterEval.stopRuntime(),
+@@ 2575 0 213 smart-router
+        [WS_METHODS.pivotRouterTestClassify]: (input) => pivotRouterEval.testClassify(input),
+@@ 2575 0 214 smart-router
+        [WS_METHODS.pivotRouterEvalSummary]: (input) => pivotRouterEval.getEvalSummary(input),
+@@ 2575 0 215 smart-router
+        [WS_METHODS.pivotRouterLatestForThread]: (input) =>
+@@ 2575 0 216 smart-router
+          pivotRouterEval.getLatestDecisionForThread(input.threadId),
+@@ 2575 0 217 smart-router
+        [WS_METHODS.pivotRouterSubmitFeedback]: (input) => pivotRouterEval.submitFeedback(input),
+@@ 2575 0 218 smart-router
+        [WS_METHODS.pivotRouterRunShadowEval]: (input) => pivotRouterEval.runShadowEval(input),
+@@ 2575 0 219 smart-router
+        [WS_METHODS.pivotRouterExportDataset]: (input) => pivotRouterEval.exportDataset(input),
+@@ 2575 0 220 smart-router
+        [WS_METHODS.pivotRouterTrainLora]: (input) => pivotRouterEval.trainLora(input),
+@@ 2575 0 221 smart-router
+        [WS_METHODS.pivotRouterRollbackLora]: (input) => pivotRouterEval.rollbackLora(input),

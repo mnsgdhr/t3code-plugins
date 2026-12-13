@@ -1,0 +1,16 @@
+@@ 8 0 689 sidebar
+import { NoActiveThreadState } from "../components/NoActiveThreadState";
+@@ 24 0 690 sidebar
+export interface ChatIndexSearch {
+  readonly empty?: 1 | undefined;
+}
+@@ 26 0 691 sidebar
+  const search = Route.useSearch();
+@@ 33 0 692 sidebar
+  if (search.empty === 1) {
+    return <NoActiveThreadState />;
+  }
+@@ 124 0 693 sidebar
+  validateSearch: (search: Record<string, unknown>): ChatIndexSearch => ({
+    empty: search.empty === 1 || search.empty === "1" ? 1 : undefined,
+  }),

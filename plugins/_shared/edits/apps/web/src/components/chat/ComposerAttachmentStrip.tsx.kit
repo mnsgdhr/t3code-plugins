@@ -1,0 +1,60 @@
+@@ 16 0 416 whiteboard|bot|group-chat
+  PenToolIcon,
+@@ 17 0 417 whiteboard|bot|group-chat
+  PlusIcon,
+@@ 775 0 418 whiteboard|bot|group-chat
+  onOpenWhiteboard,
+@@ 779 0 419 whiteboard|bot|group-chat
+  readonly onOpenWhiteboard?: () => void;
+@@ 781 3 420 whiteboard|bot|group-chat
+  if (onPickFolder === undefined && onOpenWhiteboard === undefined) {
+@@ 802 1 421 whiteboard|bot|group-chat
+        <PaperclipIcon className="translate-y-px" />
+@@ 816 1 422 whiteboard|bot|group-chat
+                data-testid="composer-attach-menu-trigger"
+                aria-label={
+                  onPickFolder === undefined ? gt`Attach files` : gt`Attach files or a folder`
+                }
+@@ 821 5 423 whiteboard|bot|group-chat
+        label={<>{onOpenWhiteboard ? <T>添加附件或白板</T> : <T>Attach files or a folder</T>}</>}
+@@ 827 1 424 whiteboard|bot|group-chat
+        <PlusIcon className="size-4" />
+@@ 829 8 425 whiteboard|bot|group-chat
+      <MenuPopup side="top" align="start" sideOffset={8} {...composerFloatingLayerProps}>
+        <MenuItem data-testid="composer-attach-files-item" onClick={onOpenPicker}>
+          <FileIcon className="size-4" />
+          <div className="flex min-w-0 flex-col">
+            <span className="text-sm font-medium leading-tight">
+              <T>添加附件</T>
+            </span>
+            <span className="text-2xs text-muted-foreground">
+              <T>文件、图片、视频等</T>
+            </span>
+          </div>
+@@ 838 0 426 whiteboard|bot|group-chat
+        {onPickFolder ? (
+          <MenuItem data-testid="composer-attach-folder-item" onClick={onPickFolder}>
+            <FolderIcon className="size-4" />
+            <div className="flex min-w-0 flex-col">
+              <span className="text-sm font-medium leading-tight">
+                <T context="attach menu item, opens a folder picker">Folder…</T>
+              </span>
+              <span className="text-2xs text-muted-foreground">
+                <T>附加本地文件夹</T>
+              </span>
+            </div>
+          </MenuItem>
+        ) : null}
+        {onOpenWhiteboard ? (
+          <MenuItem data-testid="composer-open-whiteboard-item" onClick={onOpenWhiteboard}>
+            <PenToolIcon className="size-4" />
+            <div className="flex min-w-0 flex-col">
+              <span className="text-sm font-medium leading-tight">
+                <T>白板</T>
+              </span>
+              <span className="text-2xs text-muted-foreground">
+                <T>绘制示意图并插入对话框</T>
+              </span>
+            </div>
+          </MenuItem>
+        ) : null}

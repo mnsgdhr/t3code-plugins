@@ -1,0 +1,19 @@
+@@ 3225 0 315 group-chat
+  const openGroupChatStable = useStableCallback(() => {
+    if (!activeThreadRef) return;
+    useRightPanelStore.getState().openGroupChat(activeThreadRef, {
+      environmentId: String(activeThreadRef.environmentId),
+      preserveExistingChat: true,
+    });
+  });
+@@ 3725 0 316 group-chat
+      groupChat={{
+        projectId: activeProject && !activeProject.isScratch ? String(activeProject.id) : null,
+        projectTitle: activeProject?.title ?? null,
+        sourceThreadId: isServerThread && activeThreadRef ? String(activeThreadRef.threadId) : null,
+        sourceThreadTitle: activeThread?.title ?? null,
+      }}
+@@ 4549 0 321 group-chat
+          onAddGroupChat={openGroupChatStable}
+@@ 4557 0 322 group-chat
+          groupChatAvailable={activeThreadRef !== null}

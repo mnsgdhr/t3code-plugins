@@ -1,0 +1,21 @@
+@@ 33 0 194 provider-panel
+import * as Result from "effect/Result";
+@@ 2775 0 282 provider-panel
+              let firstRefreshError: ProviderSetupError | undefined;
+@@ 2787 1 283 provider-panel
+                const refreshEffect = instance.refreshModels().pipe(
+@@ 2797 1 284 provider-panel
+                if (input.instanceId !== undefined) {
+                  yield* refreshEffect;
+                  providers = yield* providerRegistry.refreshInstance(instance.instanceId);
+                  continue;
+                }
+                const refreshResult = yield* Effect.result(refreshEffect);
+                if (Result.isSuccess(refreshResult)) {
+                  providers = yield* providerRegistry.refreshInstance(instance.instanceId);
+                } else {
+                  firstRefreshError ??= refreshResult.failure;
+                }
+              }
+              if (firstRefreshError !== undefined) {
+                return yield* firstRefreshError;

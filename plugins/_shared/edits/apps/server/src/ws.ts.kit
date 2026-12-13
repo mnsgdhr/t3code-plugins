@@ -1,0 +1,28 @@
+@@ 838 0 200 smart-router|devlog|memory|bot|group-chat
+type PivotWsRpc = Extract<ServerWsRpc, { readonly _tag: `pivot.${string}` }>;
+type OtherWsRpc = Exclude<ServerWsRpc, SplitWsRpc | PivotWsRpc>;
+@@ 840 2 201 smart-router|devlog|memory|bot|group-chat
+const isPivotWsRpc = (rpc: ServerWsRpc): rpc is PivotWsRpc => rpc._tag.startsWith("pivot.");
+const isOtherWsRpc = (rpc: ServerWsRpc): rpc is OtherWsRpc =>
+  !isSplitWsRpc(rpc) && !isPivotWsRpc(rpc);
+@@ 844 0 202 smart-router|devlog|memory|bot|group-chat
+const PivotWsRpcGroup = RpcGroup.make(...serverWsRpcs.filter(isPivotWsRpc));
+@@ 4056 2 285 smart-router|devlog|memory|bot|group-chat
+      const pivotHandlers: Pick<typeof handlers, PivotWsRpc["_tag"]> = handlers;
+      const otherHandlers: Pick<typeof handlers, OtherWsRpc["_tag"]> = handlers;
+@@ 4059 1 286 smart-router|devlog|memory|bot|group-chat
+        Context.merge(
+          yield* SplitWsRpcGroup.toHandlers(splitHandlers),
+          yield* PivotWsRpcGroup.toHandlers(pivotHandlers),
+        ),
+@@ 4196 0 289 bot&group-chat
+              Layer.provide(
+                Layer.mergeAll(
+                  Layer.succeed(PivotAssistant.PivotAssistantService, pivotAssistant),
+                  Layer.succeed(PivotGroupChat.PivotGroupChatService, pivotGroupChat),
+                ),
+              ),
+@@ 4196 0 290 bot&!group-chat
+              Layer.provide(Layer.succeed(PivotAssistant.PivotAssistantService, pivotAssistant)),
+@@ 4196 0 291 group-chat&!bot
+              Layer.provide(Layer.succeed(PivotGroupChat.PivotGroupChatService, pivotGroupChat)),

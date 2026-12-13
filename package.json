@@ -1,0 +1,13 @@
+{
+  "name": "pivot-kit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check:changed": "node --check kit.mjs && node test.mjs",
+    "test": "node test.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

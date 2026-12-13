@@ -1,0 +1,52 @@
+@@ 59 0 323 group-chat
+  Users,
+@@ 180 0 324 group-chat
+  /** Absent where group chats are not offered. */
+  onAddGroupChat?: (() => void) | undefined;
+@@ 188 0 325 group-chat
+  groupChatAvailable?: boolean;
+@@ 217 0 326 group-chat
+  groupChat: msg("Group chats are available from a thread."),
+@@ 243 0 327 group-chat
+  groupChat: msg("Available from a thread."),
+@@ 364 0 328 group-chat
+  onAddGroupChat?: (() => void) | undefined;
+@@ 372 0 329 group-chat
+  groupChatAvailable: boolean;
+@@ 450 0 330 group-chat
+    ...(props.onAddGroupChat
+      ? [
+          {
+            label: msg("Group chat"),
+            description: msg("Discuss with multiple agents and synthesize a decision."),
+            icon: Users,
+            shortcut: "G",
+            available: props.groupChatAvailable,
+            disabledReason: messages(SURFACE_UNAVAILABLE_HINTS.groupChat),
+            onClick: props.onAddGroupChat,
+          },
+        ]
+      : []),
+@@ 649 0 331 group-chat
+    case "group-chat":
+      return surface.title ?? resolve(msg("Group chat"));
+@@ 747 0 332 group-chat
+    case "group-chat":
+      return <Users className="size-3 shrink-0 text-pivot-accent" />;
+@@ 1351 0 333 group-chat
+    ...(props.onAddGroupChat
+      ? [
+          {
+            label: msg("Group chat"),
+            icon: Users,
+            shortcut: "G",
+            available: props.groupChatAvailable === true,
+            disabledReason: messages(SURFACE_DISABLED_REASONS.groupChat),
+            onClick: props.onAddGroupChat,
+          },
+        ]
+      : []),
+@@ 1854 0 334 group-chat
+            onAddGroupChat={props.onAddGroupChat}
+@@ 1862 0 335 group-chat
+            groupChatAvailable={props.groupChatAvailable === true}

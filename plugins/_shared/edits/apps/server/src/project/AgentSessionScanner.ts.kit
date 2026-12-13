@@ -1,0 +1,194 @@
+@@ 88 1 120 sidebar|session-sync
+const MAX_IMPORTED_MESSAGES = 1000;
+@@ 93 0 121 sidebar|session-sync
+const CANDIDATES_CACHE_TTL_MS = 5_000;
+const FUTURE_MTIME_TOLERANCE_MS = 5 * 60 * 1000;
+@@ 245 0 122 sidebar|session-sync
+export interface AgentSessionRecentThreadsOptions {
+  readonly providerInstanceId?: ProviderInstanceId | undefined;
+  readonly forceRefresh?: boolean | undefined;
+}
+@@ 252 0 123 sidebar|session-sync
+      options?: AgentSessionRecentThreadsOptions,
+@@ 880 0 124 sidebar|session-sync
+// Keep long active Codex transcripts bounded like Claude: retain session metadata,
+// latest model context, the opening user turn, and a sliding window of recent messages.
+function createCodexHistoryWindow() {
+  const MAX_CODEX_WINDOW_RECORDS = MAX_IMPORTED_MESSAGES * 3;
+  const MAX_CODEX_WINDOW_BYTES = Math.floor(MAX_IMPORT_HISTORY_BYTES * 0.75);
+  const sessionMetas: Array<DecodedTranscriptRecord> = [];
+  const firstUserTurn: Array<DecodedTranscriptRecord> = [];
+  const recent: Array<{ readonly record: DecodedTranscriptRecord; readonly bytes: number }> = [];
+  let recentBytes = 0;
+  let latestTurnContext: {
+    readonly record: DecodedTranscriptRecord;
+    readonly bytes: number;
+  } | null = null;
+  let seenFirstAssistant = false;
+  let droppedMessageCount = 0;
+
+  return {
+    push: (record: DecodedTranscriptRecord, bytes: number): number => {
+      if (record.type === "session_meta") {
+        if (sessionMetas.length === 0 || record.payload?.history_base !== undefined) {
+          sessionMetas.push(record);
+          return 0;
+        }
+        return bytes;
+      }
+      if (record.type === "turn_context") {
+        if (record.payload?.model?.trim()) {
+          const released = latestTurnContext?.bytes ?? 0;
+          latestTurnContext = { record, bytes };
+          return released;
+        }
+        return bytes;
+      }
+      const isAssistant =
+        record.type === "response_item" &&
+        record.payload?.type === "message" &&
+        record.payload.role === "assistant";
+      const isUserMessage =
+        (record.type === "event_msg" && record.payload?.type === "user_message") ||
+        (record.type === "response_item" &&
+          record.payload?.type === "message" &&
+          record.payload.role === "user");
+      if (isAssistant) {
+        seenFirstAssistant = true;
+      } else if (!seenFirstAssistant && isUserMessage && firstUserTurn.length < 4) {
+        firstUserTurn.push(record);
+        return 0;
+      }
+
+      recent.push({ record, bytes });
+      recentBytes += bytes;
+      let released = 0;
+      while (
+        recent.length > MAX_CODEX_WINDOW_RECORDS ||
+        (recent.length > 0 && recentBytes > MAX_CODEX_WINDOW_BYTES)
+      ) {
+        const evicted = recent.shift();
+        if (evicted === undefined) break;
+        recentBytes -= evicted.bytes;
+        released += evicted.bytes;
+        const evictedIsUserEvent =
+          evicted.record.type === "event_msg" && evicted.record.payload?.type === "user_message";
+        const evictedIsAssistant =
+          evicted.record.type === "response_item" &&
+          evicted.record.payload?.type === "message" &&
+          evicted.record.payload.role === "assistant";
+        if (evictedIsUserEvent || evictedIsAssistant) {
+          droppedMessageCount += 1;
+        }
+      }
+      return released;
+    },
+    records: () => [
+      ...sessionMetas,
+      ...(latestTurnContext ? [latestTurnContext.record] : []),
+      ...firstUserTurn,
+      ...recent.map((entry) => entry.record),
+    ],
+    droppedMessageCount: () => droppedMessageCount,
+  };
+}
+@@ 1006 0 125 sidebar|session-sync
+    path.join(homeDir, "Library", "Application Support"),
+    path.join(homeDir, "Library", "Caches"),
+    path.join(homeDir, "Library", "Containers"),
+    path.join(homeDir, "AppData"),
+    path.join(homeDir, ".cache"),
+@@ 1431 0 126 sidebar|session-sync
+            const codexHistory = createCodexHistoryWindow();
+@@ 1468 0 127 sidebar|session-sync
+                  } else if (source === "codex") {
+                    historyBytes += recordBytes - codexHistory.push(decoded.value, recordBytes);
+@@ 1535 2 128 sidebar|session-sync
+                  records:
+                    source === "claudeAgent"
+                      ? claudeHistory.records()
+                      : source === "codex"
+                        ? codexHistory.records()
+                        : records,
+                  droppedMessageCount:
+                    source === "claudeAgent"
+                      ? claudeHistory.droppedMessageCount()
+                      : source === "codex"
+                        ? codexHistory.droppedMessageCount()
+                        : 0,
+@@ 2087 0 129 sidebar|session-sync
+  let cachedCandidatesAtMs: number | null = null;
+@@ 2090 0 130 sidebar|session-sync
+    cachedCandidatesAtMs = DateTime.toEpochMillis(yield* DateTime.now);
+@@ 2189 0 131 sidebar|session-sync
+    options?: AgentSessionRecentThreadsOptions,
+@@ 2196 2 132 sidebar|session-sync
+    const preScanNowMs = DateTime.toEpochMillis(yield* DateTime.now);
+@@ 2199 2 133 sidebar|session-sync
+    // Imports recorded since a budget-truncated collection can free budget for transcripts it cut off,
+    // and active sessions created after startup must become visible once the short cache TTL expires.
+    if (
+      options?.forceRefresh === true ||
+      cachedCandidates === null ||
+      cachedCandidates.metadataTruncated ||
+      cachedCandidatesAtMs === null ||
+      preScanNowMs - cachedCandidatesAtMs >= CANDIDATES_CACHE_TTL_MS
+    ) {
+@@ 2202 0 134 sidebar|session-sync
+      cachedCandidatesAtMs = DateTime.toEpochMillis(yield* DateTime.now);
+@@ 2204 0 135 sidebar|session-sync
+    const nowMs = DateTime.toEpochMillis(yield* DateTime.now);
+    const cutoffMs = nowMs - RECENT_THREAD_WINDOW_MS;
+@@ 2264 0 136 sidebar|session-sync
+      if (
+        options?.providerInstanceId !== undefined &&
+        candidate.providerInstanceId !== options.providerInstanceId
+      ) {
+        continue;
+      }
+@@ 2273 1 137 sidebar|session-sync
+          transcript.mtimeMs > nowMs + FUTURE_MTIME_TOLERANCE_MS
+@@ 2301 1 138 sidebar|session-sync
+    const codexArchivedRolloutPaths = new Map<string, ReadonlyMap<string, string>>();
+    const indexCodexRollouts = (filePaths: ReadonlyArray<string>) =>
+      new Map(
+        filePaths.flatMap((filePath) => {
+          const match = CODEX_ROLLOUT_ID_PATTERN.exec(filePath);
+          const id = match?.[2] ?? match?.[1];
+          return id === undefined ? [] : [[id, filePath] as const];
+        }),
+      );
+    // A history base may have been archived; archived rollouts are only read as bases, never imported.
+    const codexRolloutPath = Effect.fnUntraced(function* (
+      providerInstanceId: ProviderInstanceId,
+      homePath: string,
+      rolloutId: string,
+    ) {
+@@ 2304 1 139 sidebar|session-sync
+        paths = indexCodexRollouts(
+@@ 2307 5 140 sidebar|session-sync
+              ? candidate.transcripts.map((transcript) => transcript.filePath)
+@@ 2317 2 141 sidebar|session-sync
+      const found = paths.get(rolloutId);
+      if (found !== undefined) return found;
+      let archived = codexArchivedRolloutPaths.get(homePath);
+      if (archived === undefined) {
+        const archiveDir = path.join(homePath, "archived_sessions");
+        archived = indexCodexRollouts(
+          (yield* listDirectory(archiveDir))
+            .filter((entry) => entry.startsWith("rollout-"))
+            .map((entry) => path.join(archiveDir, entry)),
+        );
+        codexArchivedRolloutPaths.set(homePath, archived);
+      }
+      return archived.get(rolloutId);
+    });
+@@ 2323 0 142 sidebar|session-sync
+      homePath: string,
+@@ 2331 1 143 sidebar|session-sync
+          : yield* codexRolloutPath(providerInstanceId, homePath, base.thread_id);
+@@ 2421 0 144 sidebar|session-sync
+                  candidate.homePath,
+@@ 2493 1 145 sidebar|session-sync
+    options,
+  ) => Stream.unwrap(prepareRecentThreads(workspaceRoot, completedSources, options));

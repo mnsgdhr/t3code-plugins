@@ -1,0 +1,9 @@
+@@ 162 1 452 smart-router
+import { NO_PROVIDER_MODEL_SELECTION, type ProviderInstanceEntry } from "../../providerInstances";
+@@ 1635 0 453 smart-router
+      if (
+        threadCreateModelSelection.instanceId !== NO_PROVIDER_MODEL_SELECTION.instanceId &&
+        threadCreateModelSelection.model.trim().length > 0
+      ) {
+        useComposerDraftStore.getState().setStickyModelSelection(threadCreateModelSelection);
+      }

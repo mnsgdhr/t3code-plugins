@@ -1,0 +1,73 @@
+@@ 1070 0 707 session-recovery
+
+const HISTORY_TRUNCATED_NOTICE_RE =
+  /^(\d+) earlier messages? (?:was|were) not imported\. This thread keeps the first user message and the most recent history\. The original session transcript is unchanged\.$/;
+const MCP_SIGN_IN_NOTICE_RE = /^The (.+) MCP server needs a sign-in before Claude can use it\.$/;
+const FORK_FALLBACK_NOTICE_RE =
+  /^Could not fork the source conversation natively \((.+)\)\. Started a fresh session with its history\.$/;
+const STEER_UNCONFIRMED_NOTICE_RE =
+  /^The agent did not confirm reading your steer before Stop\. It may not have been delivered\. Resend it if needed: "([\s\S]*)"$/;
+
+export function formatSystemNoticeMessage(message: string, resolve: M = mFallback): string {
+  const truncatedMatch = HISTORY_TRUNCATED_NOTICE_RE.exec(message);
+  if (truncatedMatch) {
+    const count = Number(truncatedMatch[1]);
+    return resolve(
+      msg`${plural(
+        { count },
+        {
+          one: part`${{ count }} earlier message was not imported. This thread keeps the first user message and the most recent history. The original session transcript is unchanged.`,
+          other: part`${{ count }} earlier messages were not imported. This thread keeps the first user message and the most recent history. The original session transcript is unchanged.`,
+        },
+      )}`,
+    );
+  }
+  const mcpMatch = MCP_SIGN_IN_NOTICE_RE.exec(message);
+  if (mcpMatch) {
+    return resolve(
+      msg`The ${{ server: mcpMatch[1]! }} MCP server needs a sign-in before Claude can use it.`,
+    );
+  }
+  const forkMatch = FORK_FALLBACK_NOTICE_RE.exec(message);
+  if (forkMatch) {
+    return resolve(
+      msg`Could not fork the source conversation natively (${{ reason: forkMatch[1]! }}). Started a fresh session with its history.`,
+    );
+  }
+  const steerMatch = STEER_UNCONFIRMED_NOTICE_RE.exec(message);
+  if (steerMatch) {
+    return resolve(
+      msg`The agent did not confirm reading your steer before Stop. It may not have been delivered. Resend it if needed: "${{ text: steerMatch[1]! }}"`,
+    );
+  }
+  return message;
+}
+
+const CODEX_THREAD_IN_USE_MESSAGE_PREFIX = "This conversation is open in another Codex client,";
+
+export function isCodexThreadInUseErrorMessage(message: string): boolean {
+  return message.trim().startsWith(CODEX_THREAD_IN_USE_MESSAGE_PREFIX);
+}
+
+export function formatProviderErrorTitle(
+  title: string | null | undefined,
+  resolve: M = mFallback,
+): string | undefined {
+  const trimmed = title?.trim();
+  if (!trimmed) return undefined;
+  if (trimmed === "Provider turn failed to start") {
+    return resolve(msg("Provider turn failed to start"));
+  }
+  return trimmed;
+}
+
+export function formatProviderErrorMessage(message: string, resolve: M = mFallback): string {
+  if (isCodexThreadInUseErrorMessage(message)) {
+    return resolve(
+      msg(
+        "This conversation is open in another Codex client, such as the Codex app, the Codex CLI, or an IDE extension. Codex lets one client write to a conversation at a time. Quit that client, then send your message again.",
+      ),
+    );
+  }
+  return message;
+}

@@ -1,0 +1,52 @@
+@@ 502 1 100 sidebar|session-sync
+    expect(yield* (yield* makeImporter([continued])).run).toEqual({
+      importedCount: 0,
+      updatedCount: 1,
+      skippedCount: 0,
+    });
+@@ 511 0 101 sidebar|session-sync
+it.effect(
+  "re-import updates thread updatedAt and settledAt when an external session continues",
+  () =>
+    Effect.gen(function* () {
+      const projections = yield* ProjectionStore.ProjectionStoreV2;
+      const first = candidate(
+        CLAUDE_MODEL_SELECTION,
+        "9c4d5e6f-7a8b-4c9d-9e1f-2a3b4c5d6e7f",
+        "claudeAgent",
+      );
+      const threadId = importId(first);
+      yield* (yield* makeImporter([first])).run;
+
+      const continued = candidate(
+        CLAUDE_MODEL_SELECTION,
+        first.source.providerSessionId,
+        "claudeAgent",
+      );
+      const laterTimestamp = "2026-09-02T10:30:00.000Z";
+      continued.source.size = 220;
+      continued.source.mtimeMs = 4;
+      continued.thread.updatedAt = laterTimestamp;
+      continued.thread.messages.push({
+        role: "user",
+        text: "New turn from active session",
+        createdAt: laterTimestamp,
+      });
+
+      expect(yield* (yield* makeImporter([continued])).run).toEqual({
+        importedCount: 0,
+        updatedCount: 1,
+        skippedCount: 0,
+      });
+      const records = yield* projections.getThreadRecords(threadId, ["messages"]);
+      expect(records.messages.at(-1)?.text).toBe("New turn from active session");
+      expect(records.thread.updatedAt.toString()).toBe(
+        DateTime.makeUnsafe(laterTimestamp).toString(),
+      );
+      expect(records.thread.settledAt?.toString()).toBe(
+        DateTime.makeUnsafe(laterTimestamp).toString(),
+      );
+    }).pipe(Effect.scoped, Effect.provide(persistence)),
+);
+
+// @kit *

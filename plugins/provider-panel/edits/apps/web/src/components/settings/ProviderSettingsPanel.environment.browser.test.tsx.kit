@@ -1,0 +1,68 @@
+@@ 396 0 468 provider-panel
+
+describe("EnvironmentProviderSettings accordion and sorting", () => {
+  it("expands provider options inline beneath the clicked row, toggles closed on second click, and switches on another click", async () => {
+    await setup();
+    state.settings = {
+      ...DEFAULT_UNIFIED_SETTINGS,
+      providerInstances: {
+        [codexId]: { driver: ProviderDriverKind.make("codex"), enabled: true },
+        [customId]: {
+          driver: ProviderDriverKind.make("codex"),
+          enabled: true,
+          displayName: "Work",
+        },
+      },
+    };
+    await using _screen = await render(panel());
+
+    // Initially collapsed when no targetInstanceId is specified.
+    expect(document.querySelector("[data-provider-detail]")).toBeNull();
+
+    const codexButton = page.getByRole("button", { name: "Select Codex" });
+    const workButton = page.getByRole("button", { name: "Select Work" });
+
+    // Click Codex -> expands inline inside Codex's accordion item.
+    await userEvent.click(codexButton);
+    await expect.element(codexButton).toHaveAttribute("aria-expanded", "true");
+    const codexItem = document.querySelector(`[data-provider-accordion-item="${codexId}"]`);
+    expect(codexItem?.querySelector("[data-provider-detail]")).not.toBeNull();
+
+    // Click Work -> collapses Codex and expands Work inline beneath Work.
+    await userEvent.click(workButton);
+    await expect.element(codexButton).toHaveAttribute("aria-expanded", "false");
+    await expect.element(workButton).toHaveAttribute("aria-expanded", "true");
+    expect(codexItem?.querySelector("[data-provider-detail]")).toBeNull();
+    const workItem = document.querySelector(`[data-provider-accordion-item="${customId}"]`);
+    expect(workItem?.querySelector("[data-provider-detail]")).not.toBeNull();
+
+    // Click Work again -> collapses Work.
+    await userEvent.click(workButton);
+    await expect.element(workButton).toHaveAttribute("aria-expanded", "false");
+    expect(document.querySelector("[data-provider-detail]")).toBeNull();
+  });
+
+  it("sorts disabled providers to the bottom of the list", async () => {
+    await setup();
+    const claudeId = ProviderInstanceId.make("claudeAgent");
+    state.settings = {
+      ...DEFAULT_UNIFIED_SETTINGS,
+      providerInstances: {
+        [codexId]: { driver: ProviderDriverKind.make("codex"), enabled: false },
+        [claudeId]: { driver: ProviderDriverKind.make("claudeAgent"), enabled: true },
+        [customId]: {
+          driver: ProviderDriverKind.make("codex"),
+          enabled: true,
+          displayName: "Work",
+        },
+      },
+    };
+    await using _screen = await render(panel());
+
+    const ids = Array.from(document.querySelectorAll("[data-provider-accordion-item]")).map((el) =>
+      el.getAttribute("data-provider-accordion-item"),
+    );
+    expect(ids.indexOf(String(codexId))).toBeGreaterThan(ids.indexOf(String(claudeId)));
+    expect(ids.indexOf(String(codexId))).toBeGreaterThan(ids.indexOf(String(customId)));
+  });
+});

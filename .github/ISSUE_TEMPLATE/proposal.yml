@@ -1,0 +1,16 @@
+name: Feature proposal / 功能提议
+description: Explain a use case before investing in a large change.
+labels: [enhancement, needs-owner]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: What would you like to do? / 你想完成什么？
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Which plugin, defaults or permissions would change? / 涉及哪些插件、默认行为或权限？
+    validations:
+      required: true

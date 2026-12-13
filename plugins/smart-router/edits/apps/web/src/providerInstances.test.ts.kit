@@ -1,0 +1,96 @@
+@@ 0 1 565 smart-router
+import {
+  DEFAULT_SERVER_SETTINGS,
+  ProviderDriverKind,
+  ProviderInstanceId,
+  type ServerProvider,
+} from "@t3tools/contracts";
+@@ 7 0 566 smart-router
+  isProviderInstanceSelectableForProject,
+@@ 8 0 567 smart-router
+  resolveProjectDefaultProviderModelSelection,
+@@ 9 0 568 smart-router
+  resolveSmartRouterDefaultModelSelection,
+@@ 344 0 569 smart-router
+describe("resolveSmartRouterDefaultModelSelection & resolveProjectDefaultProviderModelSelection", () => {
+  it("prefers smartRouter (smart-auto) when enabled and available", () => {
+    const providers = [
+      provider({
+        provider: ProviderDriverKind.make("codex"),
+        instanceId: "codex",
+        models: [model("gpt-5.6", false, true)],
+      }),
+      provider({
+        provider: ProviderDriverKind.make("smartRouter"),
+        instanceId: "smartRouter",
+        models: [model("smart-auto", false, true)],
+      }),
+    ];
+
+    expect(
+      resolveSmartRouterDefaultModelSelection(providers, DEFAULT_SERVER_SETTINGS, null),
+    ).toEqual({
+      instanceId: "smartRouter",
+      model: "smart-auto",
+    });
+    expect(
+      resolveProjectDefaultProviderModelSelection(providers, DEFAULT_SERVER_SETTINGS, null),
+    ).toEqual({
+      instanceId: "smartRouter",
+      model: "smart-auto",
+    });
+  });
+
+  it("falls back to the first ready provider when smartRouter is disabled or absent", () => {
+    const disabledSmartRouterSettings = {
+      ...DEFAULT_SERVER_SETTINGS,
+      providerInstances: {
+        ...DEFAULT_SERVER_SETTINGS.providerInstances,
+        [ProviderInstanceId.make("smartRouter")]: {
+          driver: ProviderDriverKind.make("smartRouter"),
+          enabled: false,
+          config: {},
+        },
+      },
+    };
+    const providers = [
+      provider({
+        provider: ProviderDriverKind.make("smartRouter"),
+        instanceId: "smartRouter",
+        enabled: false,
+        models: [model("smart-auto", false, true)],
+      }),
+      provider({
+        provider: ProviderDriverKind.make("codex"),
+        instanceId: "codex",
+        models: [model("gpt-5.6", false, true)],
+      }),
+    ];
+
+    expect(
+      resolveSmartRouterDefaultModelSelection(providers, disabledSmartRouterSettings, null),
+    ).toBeNull();
+    expect(
+      resolveProjectDefaultProviderModelSelection(providers, disabledSmartRouterSettings, null),
+    ).toEqual({
+      instanceId: "codex",
+      model: "gpt-5.6",
+    });
+    expect(
+      isProviderInstanceSelectableForProject(
+        providers,
+        disabledSmartRouterSettings,
+        null,
+        ProviderInstanceId.make("codex"),
+      ),
+    ).toBe(true);
+    expect(
+      isProviderInstanceSelectableForProject(
+        providers,
+        disabledSmartRouterSettings,
+        null,
+        ProviderInstanceId.make("smartRouter"),
+      ),
+    ).toBe(false);
+  });
+});

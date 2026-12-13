@@ -1,0 +1,84 @@
+@@ 4 1 506 sidebar
+import { ChevronDownIcon, PlusIcon, RefreshCwIcon } from "lucide-react";
+@@ 45 0 507 sidebar
+  canSyncSessions?: boolean;
+  isSyncingSessions?: boolean;
+@@ 47 0 508 sidebar
+// @kit devlog
+  onOpenDevlog: (group: SidebarProjectSnapshot) => void;
+// @kit *
+  onSyncSessions?: ((group: SidebarProjectSnapshot) => void) | undefined;
+@@ 55 1 509 sidebar
+  const {
+    group,
+    collapsed,
+    hiddenThreads,
+    canSyncSessions = false,
+    isSyncingSessions = false,
+  } = props;
+@@ 57 0 510 sidebar
+  const showSyncAction = canSyncSessions && props.onSyncSessions !== undefined;
+@@ 115 1 511 sidebar
+            <span
+              className={cn(
+                "text-xs tabular-nums text-sidebar-muted-foreground group-hover/project-folder:invisible group-has-[[data-sidebar-action-for]:focus]/project-folder:invisible pointer-coarse:invisible",
+                isSyncingSessions && "invisible",
+              )}
+            >
+@@ 129 1 512 sidebar
+      <span
+        className={cn(
+          "absolute inset-y-0 right-6 flex items-center gap-0.5 transition-opacity focus-within:opacity-100 group-hover/project-folder:opacity-100 pointer-coarse:opacity-100",
+          isSyncingSessions ? "opacity-100" : "opacity-0",
+        )}
+      >
+        {showSyncAction ? (
+          <SharedTooltipTrigger
+            render={
+              <Button
+                data-sidebar-action-for={rowId}
+                data-testid="sidebar-folder-sync-btn"
+                size="icon-xs"
+                variant="ghost-muted"
+                disabled={isSyncingSessions}
+                aria-label={gt`同步「${{ project: group.displayName }}」的外部会话`}
+                onClick={() => props.onSyncSessions?.(group)}
+              />
+            }
+            label={
+              <>
+                <T>
+                  同步 <Var>{group.displayName}</Var> 的外部会话
+                </T>
+              </>
+            }
+          >
+            <RefreshCwIcon
+              aria-hidden
+              className={cn(isSyncingSessions && "animate-spin text-info")}
+            />
+          </SharedTooltipTrigger>
+        ) : null}
+// @kit devlog
+        <SharedTooltipTrigger
+          render={
+            <Button
+              data-sidebar-action-for={rowId}
+              data-testid="sidebar-project-devlog-btn"
+              size="icon-xs"
+              variant="ghost-muted"
+              aria-label={gt`打开「${{ project: group.displayName }}」开发日志`}
+              onClick={() => props.onOpenDevlog(group)}
+            />
+          }
+          label={
+            <>
+              <T>
+                <Var>{group.displayName}</Var> 开发日志
+              </T>
+            </>
+          }
+        >
+          <GitCommitHorizontalIcon aria-hidden />
+        </SharedTooltipTrigger>
+// @kit *

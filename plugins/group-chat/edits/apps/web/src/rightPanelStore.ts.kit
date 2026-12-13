@@ -1,0 +1,128 @@
+@@ 36 0 576 group-chat
+  "group-chat",
+@@ 121 0 577 group-chat
+    }
+  /** Multi-agent group chat embedded in the right panel. */
+  | {
+      id: "group-chat";
+      kind: "group-chat";
+      chatId: string | null;
+      environmentId?: string;
+      title?: string;
+@@ 203 1 578 group-chat
+      | "file"
+      | "terminal"
+      | "pull-request"
+      | "issue"
+      | "thread"
+      | "linked-thread"
+      | "workflow-run"
+      | "group-chat"
+@@ 247 0 579 group-chat
+  openGroupChat: (
+    ref: ScopedThreadRef,
+    target: {
+      chatId?: string | null;
+      environmentId?: string;
+      title?: string;
+      preserveExistingChat?: boolean;
+    },
+  ) => void;
+  setGroupChatTarget: (
+    ref: ScopedThreadRef,
+    target: { chatId: string | null; environmentId?: string; title?: string },
+  ) => void;
+@@ 293 1 580 group-chat
+      | "file"
+      | "terminal"
+      | "pull-request"
+      | "issue"
+      | "thread"
+      | "linked-thread"
+      | "workflow-run"
+      | "group-chat"
+@@ 332 0 581 group-chat
+    | "group-chat"
+@@ 721 0 582 group-chat
+                    if (surface.kind === "group-chat") {
+                      const chatId = typeof surface.chatId === "string" ? surface.chatId : null;
+                      const environmentId =
+                        typeof surface.environmentId === "string"
+                          ? surface.environmentId
+                          : undefined;
+                      const title =
+                        typeof surface.title === "string" && surface.title.trim().length > 0
+                          ? surface.title
+                          : undefined;
+                      return [
+                        {
+                          id: "group-chat",
+                          kind: "group-chat",
+                          chatId,
+                          ...(environmentId ? { environmentId } : {}),
+                          ...(title ? { title } : {}),
+                        },
+                      ];
+                    }
+@@ 1117 0 583 group-chat
+      openGroupChat: (ref, target) =>
+        set((state) =>
+          userAction(state, scopedThreadKey(ref), (current) => {
+            const existing = current.surfaces.find((entry) => entry.kind === "group-chat");
+            const nextChatId =
+              target.preserveExistingChat && existing?.kind === "group-chat"
+                ? existing.chatId
+                : (target.chatId ?? null);
+            const nextEnvironmentId =
+              target.environmentId ??
+              (existing?.kind === "group-chat" ? existing.environmentId : undefined);
+            const nextTitle =
+              target.title ??
+              (nextChatId && existing?.kind === "group-chat" && existing.chatId === nextChatId
+                ? existing.title
+                : undefined);
+            const surface: RightPanelSurface = {
+              id: "group-chat",
+              kind: "group-chat",
+              chatId: nextChatId,
+              ...(nextEnvironmentId ? { environmentId: nextEnvironmentId } : {}),
+              ...(nextTitle ? { title: nextTitle } : {}),
+            };
+            const next = upsertSurface(current, surface);
+            return {
+              ...next,
+              surfaces: next.surfaces.map((entry) => (entry.id === surface.id ? surface : entry)),
+            };
+          }),
+        ),
+      setGroupChatTarget: (ref, target) =>
+        set((state) => {
+          const threadKey = scopedThreadKey(rightPanelHostRef(ref));
+          const existing = state.byThreadKey[threadKey]?.surfaces.find(
+            (surface) => surface.id === "group-chat" && surface.kind === "group-chat",
+          );
+          if (!existing || existing.kind !== "group-chat") return state;
+          const nextEnvironmentId = target.environmentId ?? existing.environmentId;
+          const nextTitle = target.title ?? existing.title;
+          if (
+            existing.chatId === target.chatId &&
+            existing.environmentId === nextEnvironmentId &&
+            existing.title === nextTitle
+          ) {
+            return state;
+          }
+          return updateThread(state, threadKey, (current) => ({
+            ...current,
+            surfaces: current.surfaces.map((entry) =>
+              entry.id === "group-chat" && entry.kind === "group-chat"
+                ? {
+                    id: "group-chat",
+                    kind: "group-chat",
+                    chatId: target.chatId,
+                    ...(nextEnvironmentId ? { environmentId: nextEnvironmentId } : {}),
+                    ...(nextTitle ? { title: nextTitle } : {}),
+                  }
+                : entry,
+            ),
+          }));
+        }),

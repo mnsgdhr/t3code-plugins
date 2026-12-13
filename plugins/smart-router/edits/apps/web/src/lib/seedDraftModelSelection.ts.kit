@@ -1,0 +1,18 @@
+@@ 2 1 559 smart-router
+@@ 4 2 560 smart-router
+import {
+  type DraftId,
+  getLastUsedModelSelection,
+  useComposerDraftStore,
+} from "../composerDraftStore";
+import { resolvePreferredDraftModelSelection } from "../providerInstances";
+@@ 22 7 561 smart-router
+  const { effectiveSelection } = resolvePreferredDraftModelSelection({
+@@ 30 1 562 smart-router
+    settings,
+@@ 32 0 563 smart-router
+    defaultSelection,
+    lastUsedSelection: getLastUsedModelSelection(useComposerDraftStore.getState()),
+@@ 34 2 564 smart-router
+  if (effectiveSelection)
+    store.setModelSelection(draftId, effectiveSelection, { replaceOptions: true });

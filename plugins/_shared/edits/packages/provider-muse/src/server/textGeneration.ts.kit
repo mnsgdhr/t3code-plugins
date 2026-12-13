@@ -1,0 +1,21 @@
+@@ 328 2 924 bot|group-chat
+      Effect.catch((primaryCause) => {
+        const trimmed = response.trim();
+        if (operation === "generateTranscriptionPostProcessing" && trimmed.length > 0) {
+          return decodeOutput({ transcription: trimmed }).pipe(
+            Effect.mapError(
+              (fallbackCause) =>
+                new TextGenerationError({
+                  operation,
+                  detail: "Muse returned invalid structured output.",
+                  cause: fallbackCause,
+                }),
+            ),
+          );
+        }
+        return Effect.fail(
+@@ 333 1 925 bot|group-chat
+            cause: primaryCause,
+@@ 335 1 926 bot|group-chat
+        );
+      }),

@@ -1,0 +1,19 @@
+@@ 35 3 494 code-hub
+@@ 208 0 495 code-hub
+  testId,
+@@ 212 0 496 code-hub
+  testId?: string;
+@@ 218 1 497 code-hub
+          <SidebarMenuButton aria-label={label} data-testid={testId} onClick={onClick} size="icon">
+@@ 244 8 498 code-hub
+  const handleCodeHubClick = () => {
+@@ 253 1 499 code-hub
+    void navigate({ to: "/code-hub" });
+@@ 255 0 500 code-hub
+@@ 290 1 502 code-hub
+          {(pullRequestsSupported && !hiddenEntries.includes("pullRequests")) ||
+          (issuesSupported && !hiddenEntries.includes("issues")) ? (
+@@ 293 9 503 code-hub
+              label={gt`PR 与 Issues`}
+              testId="sidebar-utility-github"
+              onClick={handleCodeHubClick}

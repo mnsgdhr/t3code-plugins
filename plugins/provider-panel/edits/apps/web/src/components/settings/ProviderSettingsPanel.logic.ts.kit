@@ -1,0 +1,23 @@
+@@ 147 0 471 provider-panel
+
+export function sortProviderInstanceRows<T extends { readonly instanceId: ProviderInstanceId }>(
+  rows: ReadonlyArray<T>,
+  isEnabled: (row: T) => boolean,
+  disabledOrderById?: ReadonlyMap<ProviderInstanceId, number>,
+): ReadonlyArray<T> {
+  return rows.toSorted((left, right) => {
+    const leftEnabled = isEnabled(left);
+    const rightEnabled = isEnabled(right);
+    if (leftEnabled !== rightEnabled) {
+      return leftEnabled ? -1 : 1;
+    }
+    if (!leftEnabled && disabledOrderById) {
+      const leftOrder = disabledOrderById.get(left.instanceId) ?? -1;
+      const rightOrder = disabledOrderById.get(right.instanceId) ?? -1;
+      if (leftOrder !== rightOrder) {
+        return leftOrder - rightOrder;
+      }
+    }
+    return 0;
+  });
+}

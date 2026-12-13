@@ -1,0 +1,15 @@
+@@ 2 0 445 session-recovery
+import { formatSystemNoticeMessage } from "@t3tools/client-runtime/work-log/presentation";
+@@ 4 0 446 session-recovery
+import { m, type MessageResolver } from "../../i18n/messages";
+@@ 75 1 447 session-recovery
+export function inspectorRepeatsLabel(
+  item: OrchestrationV2TurnItem,
+  label: string,
+  resolve: MessageResolver = m,
+): boolean {
+@@ 80 1 448 session-recovery
+      return (
+        item.message.trim() === text ||
+        formatSystemNoticeMessage(item.message, resolve).trim() === text
+      );

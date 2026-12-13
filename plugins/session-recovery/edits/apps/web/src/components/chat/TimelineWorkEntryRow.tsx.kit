@@ -1,0 +1,50 @@
+@@ 19 0 438 session-recovery
+  formatProviderErrorMessage,
+  isCodexThreadInUseErrorMessage,
+@@ 49 0 439 session-recovery
+  GitForkIcon,
+@@ 382 0 440 session-recovery
+  const [forkingThreadInUse, setForkingThreadInUse] = useState(false);
+@@ 403 1 441 session-recovery
+  const labelOnly = item !== undefined && inspectorRepeatsLabel(item, previewText, m);
+@@ 456 0 442 session-recovery
+    let threadInUseForkRunId: (typeof ctx.runs)[number]["id"] | null = null;
+    if (
+      !warning &&
+      isCodexThreadInUseErrorMessage(item.failure.message) &&
+      ctx.onForkFromRun !== undefined
+    ) {
+      let bestOrdinal = -1;
+      for (const run of ctx.runs) {
+        if (run.id !== item.runId && run.status === "completed" && run.ordinal > bestOrdinal) {
+          bestOrdinal = run.ordinal;
+          threadInUseForkRunId = run.id;
+        }
+      }
+    }
+@@ 483 1 443 session-recovery
+            {formatProviderErrorMessage(item.failure.message, m)}
+@@ 498 0 444 session-recovery
+        {threadInUseForkRunId !== null && ctx.onForkFromRun ? (
+          <div className="ms-7 pb-1">
+            <Button
+              type="button"
+              size="xs"
+              variant="outline"
+              disabled={forkingThreadInUse}
+              onClick={() => {
+                const forkRun = ctx.onForkFromRun;
+                const forkRunId = threadInUseForkRunId;
+                const sourceThreadId = workEntry.projectedItem?.sourceThreadId ?? item.threadId;
+                if (!forkRun || forkRunId === null || forkingThreadInUse) return;
+                setForkingThreadInUse(true);
+                void forkRun({ sourceThreadId, runId: forkRunId }).finally(() => {
+                  setForkingThreadInUse(false);
+                });
+              }}
+            >
+              <GitForkIcon aria-hidden />
+              <T>Fork conversation</T>
+            </Button>
+          </div>
+        ) : null}

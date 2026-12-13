@@ -1,0 +1,1058 @@
+@@ 80 0 337 sidebar
+  EyeIcon,
+  EyeOffIcon,
+@@ 82 0 338 sidebar
+  FolderTreeIcon,
+@@ 297 0 345 sidebar
+import { SidebarDeviceTreeSection } from "./sidebar/SidebarDeviceTreeSection";
+import {
+  deviceAgentSyncKey,
+  deviceProjectSyncKey,
+  useDeviceSessionSync,
+  type SessionSyncSummary,
+} from "./sidebar/useDeviceSessionSync";
+import {
+  buildSidebarDeviceTree,
+  isSidebarThreadHidden,
+  resolveThreadAgentKey,
+  sidebarDeviceAgentRowId,
+  sidebarDeviceProjectHiddenKey,
+  sidebarDeviceProjectRowId,
+  type SidebarDeviceAgentNode,
+  type SidebarDeviceProjectNode,
+  type SidebarDeviceTreeHiddenState,
+  type SidebarDeviceTreeNode,
+} from "./sidebar/sidebarDeviceTree";
+@@ 463 0 347 sidebar
+  readonly deviceTreeMode?: boolean;
+@@ 477 0 348 sidebar
+    deviceTreeMode = false,
+@@ 480 1 349 sidebar
+  // Folders already separate the work, so boring/tree modes have no Working shelf.
+@@ 482 1 350 sidebar
+    useClientSettings((s) => s.sidebarWorkingShelfEnabled) &&
+    folderGroups === null &&
+    !deviceTreeMode;
+@@ 529 1 351 sidebar
+    sortActiveBySend: folderGroups !== null || deviceTreeMode,
+@@ 535 1 352 sidebar
+  // Older settled threads load in pages; in device tree mode we eagerly load them so imported
+  // and settled conversations appear directly beneath their owning project.
+@@ 541 2 353 sidebar
+    expanded: settledShelfExpanded || deviceTreeMode,
+    visibleCount: deviceTreeMode ? Math.max(settledVisibleCount, 200) : settledVisibleCount,
+@@ 574 1 354 sidebar
+@@ 577 2 355 sidebar
+          const hidden = collapsed
+            ? folder.threads
+            : tail.filter((thread) => threadShellKey(thread) !== routeRowThreadKey);
+          const listsAll = !collapsed && (showAll || hidden.length === 0);
+@@ 582 6 356 sidebar
+            threads: collapsed
+              ? EMPTY_THREADS
+              : listsAll
+                ? folder.threads
+                : [
+                    ...folder.threads.slice(0, previewCount),
+                    ...routeThreadOnly(tail, routeRowThreadKey),
+                  ],
+@@ 638 0 357 sidebar
+    projectExpandedById,
+    setProjectExpanded,
+@@ 850 0 358 sidebar
+  const projectGroupByRefKey = new Map(
+    projectGroups.flatMap((group) =>
+      group.memberProjects.map(
+        (member) => [`${member.environmentId}:${member.id}`, group] as const,
+      ),
+    ),
+  );
+@@ 877 0 359 sidebar
+    environments,
+@@ 885 0 360 sidebar
+    projectGroupByRefKey,
+@@ 947 0 361 sidebar
+const SIDEBAR_DEVICE_TREE_ENABLED_KEY = "pivot.sidebar.deviceTreeMode";
+const SIDEBAR_COLLAPSED_DEVICES_KEY = "pivot.sidebar.collapsedDevices";
+const SIDEBAR_COLLAPSED_DEVICE_AGENTS_KEY = "pivot.sidebar.collapsedDeviceAgents";
+const SIDEBAR_HIDDEN_DEVICES_KEY = "pivot.sidebar.hiddenDevices";
+const SIDEBAR_HIDDEN_DEVICE_AGENTS_KEY = "pivot.sidebar.hiddenDeviceAgents";
+const SIDEBAR_HIDDEN_PROJECTS_KEY = "pivot.sidebar.hiddenProjects";
+const SIDEBAR_COLLAPSED_DEVICES_SCHEMA = Schema.Record(Schema.String, Schema.Boolean);
+const EMPTY_COLLAPSED_DEVICES: Readonly<Record<string, boolean>> = {};
+
+function updateBooleanRecordFlag(
+  prev: Readonly<Record<string, boolean>>,
+  key: string,
+  enabled: boolean,
+): Record<string, boolean> {
+  if (enabled) {
+    if (prev[key] === true) return { ...prev };
+    return { ...prev, [key]: true };
+  }
+  if (!(key in prev)) return { ...prev };
+  const next = { ...prev };
+  delete next[key];
+  return next;
+}
+@@ 951 0 362 sidebar
+    environments,
+@@ 959 0 363 sidebar
+    projectGroupByRefKey,
+@@ 1032 0 364 sidebar
+  const [deviceTreeEnabled, setDeviceTreeEnabled] = useLocalStorage(
+    SIDEBAR_DEVICE_TREE_ENABLED_KEY,
+    false,
+    Schema.Boolean,
+  );
+  const [collapsedDevicesById, setCollapsedDevicesById] = useLocalStorage(
+    SIDEBAR_COLLAPSED_DEVICES_KEY,
+    EMPTY_COLLAPSED_DEVICES,
+    SIDEBAR_COLLAPSED_DEVICES_SCHEMA,
+  );
+  const [collapsedDeviceAgentsByKey, setCollapsedDeviceAgentsByKey] = useLocalStorage(
+    SIDEBAR_COLLAPSED_DEVICE_AGENTS_KEY,
+    EMPTY_COLLAPSED_DEVICES,
+    SIDEBAR_COLLAPSED_DEVICES_SCHEMA,
+  );
+  const [hiddenDevicesById, setHiddenDevicesById] = useLocalStorage(
+    SIDEBAR_HIDDEN_DEVICES_KEY,
+    EMPTY_COLLAPSED_DEVICES,
+    SIDEBAR_COLLAPSED_DEVICES_SCHEMA,
+  );
+  const [hiddenDeviceAgentsByKey, setHiddenDeviceAgentsByKey] = useLocalStorage(
+    SIDEBAR_HIDDEN_DEVICE_AGENTS_KEY,
+    EMPTY_COLLAPSED_DEVICES,
+    SIDEBAR_COLLAPSED_DEVICES_SCHEMA,
+  );
+  const [hiddenProjectsByKey, setHiddenProjectsByKey] = useLocalStorage(
+    SIDEBAR_HIDDEN_PROJECTS_KEY,
+    EMPTY_COLLAPSED_DEVICES,
+    SIDEBAR_COLLAPSED_DEVICES_SCHEMA,
+  );
+  const [showHiddenView, setShowHiddenView] = useState(false);
+  const sidebarHiddenState: SidebarDeviceTreeHiddenState = {
+    devicesById: hiddenDevicesById,
+    agentsByKey: hiddenDeviceAgentsByKey,
+    projectsByKey: hiddenProjectsByKey,
+  };
+  const [showAllSettledProjectKeys, setShowAllSettledProjectKeys] = useState<ReadonlySet<string>>(
+    () => new Set(),
+  );
+@@ 1160 0 368 sidebar
+  const visibilityThreads = threads.filter((thread) => {
+    const hidden = isSidebarThreadHidden(thread, sidebarHiddenState);
+    return showHiddenView ? hidden : !hidden;
+  });
+@@ 1163 2 369 sidebar
+      ? visibilityThreads
+      : visibilityThreads.map((thread) =>
+@@ 1342 0 370 sidebar
+// @kit devlog
+  const openProjectFolderDevlog = useStableCallback((group: SidebarProjectSnapshot) => {
+    if (isMobile) setOpenMobile(false);
+    const targetEnvironmentId = String(
+      group.memberProjects[0]?.environmentId ?? group.environmentId,
+    );
+    const targetProjectId = String(group.memberProjects[0]?.id ?? group.id);
+    void router.navigate({
+      to: "/war-room",
+      search: {
+        devlogEnvironmentId: targetEnvironmentId,
+        devlogProjectId: targetProjectId,
+      },
+    });
+  });
+// @kit *
+  const connectedEnvironmentSet = new Set(connectedEnvironmentIds);
+  const {
+    syncingDeviceIds,
+    syncingAgentKeys,
+    syncingProjectKeys,
+    syncDeviceSessions,
+    syncAgentSessions,
+    syncProjectSessions,
+  } = useDeviceSessionSync({
+    connectedEnvironmentIds,
+    projects,
+    allProjectSnapshotsReady,
+  });
+
+  const reportManualSessionSync = useStableCallback(
+    (targetLabel: string, summary: SessionSyncSummary) => {
+      if (summary.status === "busy") return;
+      if (summary.status === "unavailable") {
+        toastManager.add({
+          type: "warning",
+          title: gt`无法同步「${{ target: targetLabel }}」`,
+          description: gt`设备离线或当前连接没有操作权限。`,
+        });
+        return;
+      }
+      if (summary.status === "failed") {
+        toastManager.add({
+          type: "error",
+          title: gt`同步「${{ target: targetLabel }}」会话失败`,
+        });
+        return;
+      }
+      if (summary.importedCount > 0 && summary.updatedCount > 0) {
+        toastManager.add({
+          type: "info",
+          title: gt`已同步「${{ target: targetLabel }}」：新增 ${{ imported: summary.importedCount }} 条，更新 ${{ updated: summary.updatedCount }} 条会话`,
+        });
+        return;
+      }
+      if (summary.importedCount > 0) {
+        toastManager.add({
+          type: "info",
+          title: gt`已同步「${{ target: targetLabel }}」：新增 ${{ imported: summary.importedCount }} 条会话`,
+        });
+        return;
+      }
+      if (summary.updatedCount > 0) {
+        toastManager.add({
+          type: "info",
+          title: gt`已同步「${{ target: targetLabel }}」：更新 ${{ updated: summary.updatedCount }} 条会话`,
+        });
+        return;
+      }
+      toastManager.add({
+        type: "info",
+        title: gt`「${{ target: targetLabel }}」会话已是最新`,
+      });
+    },
+  );
+
+  const canSyncProjectFolder = (group: SidebarProjectSnapshot) =>
+    group.memberProjects.some(
+      (member) =>
+        connectedEnvironmentSet.has(member.environmentId) &&
+        member.archivedAt === null &&
+        !member.isScratch,
+    );
+
+  const isProjectFolderSyncing = (group: SidebarProjectSnapshot) =>
+    group.memberProjects.some(
+      (member) =>
+        syncingDeviceIds.has(String(member.environmentId)) ||
+        syncingProjectKeys.has(deviceProjectSyncKey(member.environmentId, member.id)),
+    );
+
+  const handleManualSyncProjectFolderSessions = useStableCallback(
+    (group: SidebarProjectSnapshot) => {
+      void (async () => {
+        const targets = group.memberProjects.filter(
+          (member) =>
+            connectedEnvironmentSet.has(member.environmentId) &&
+            member.archivedAt === null &&
+            !member.isScratch,
+        );
+        if (targets.length === 0) {
+          reportManualSessionSync(group.displayName, {
+            status: "unavailable",
+            importedCount: 0,
+            updatedCount: 0,
+            skippedCount: 0,
+            projectCount: 0,
+          });
+          return;
+        }
+        let importedCount = 0;
+        let updatedCount = 0;
+        let skippedCount = 0;
+        let completed = 0;
+        let failed = 0;
+        let unavailable = 0;
+        for (const member of targets) {
+          const summary = await syncProjectSessions(member.environmentId, member.id);
+          if (summary.status === "completed") {
+            completed += 1;
+            importedCount += summary.importedCount;
+            updatedCount += summary.updatedCount;
+            skippedCount += summary.skippedCount;
+          } else if (summary.status === "failed") {
+            failed += 1;
+          } else if (summary.status === "unavailable") {
+            unavailable += 1;
+          }
+        }
+        if (completed === 0 && failed === 0 && unavailable === 0) return;
+        reportManualSessionSync(group.displayName, {
+          status: completed > 0 ? "completed" : failed > 0 ? "failed" : "unavailable",
+          importedCount,
+          updatedCount,
+          skippedCount,
+          projectCount: targets.length,
+        });
+      })();
+    },
+  );
+
+  const findActiveRouteThread = () =>
+    routeRowThreadKey === null
+      ? null
+      : (threads.find((candidate) => threadShellKey(candidate) === routeRowThreadKey) ?? null);
+
+  const deselectActiveThread = () => {
+    clearSelection();
+    void router.navigate({ to: "/", search: { empty: 1 } });
+  };
+
+  const setDeviceHidden = (environmentId: EnvironmentId, hidden: boolean) => {
+    const key = String(environmentId);
+    setHiddenDevicesById((prev) => updateBooleanRecordFlag(prev, key, hidden));
+    if (hidden && !showHiddenView) {
+      const activeThread = findActiveRouteThread();
+      if (activeThread && activeThread.environmentId === environmentId) {
+        deselectActiveThread();
+      }
+    }
+  };
+
+  const setDeviceAgentHidden = (
+    environmentId: EnvironmentId,
+    agentKey: string,
+    hidden: boolean,
+  ) => {
+    const key = sidebarDeviceAgentRowId(environmentId, agentKey);
+    setHiddenDeviceAgentsByKey((prev) => updateBooleanRecordFlag(prev, key, hidden));
+    if (hidden && !showHiddenView) {
+      const activeThread = findActiveRouteThread();
+      if (
+        activeThread &&
+        activeThread.environmentId === environmentId &&
+        resolveThreadAgentKey(activeThread) === agentKey
+      ) {
+        deselectActiveThread();
+      }
+    }
+  };
+
+  const setProjectHidden = (environmentId: EnvironmentId, projectId: string, hidden: boolean) => {
+    const key = sidebarDeviceProjectHiddenKey(environmentId, projectId);
+    setHiddenProjectsByKey((prev) => updateBooleanRecordFlag(prev, key, hidden));
+    if (hidden && !showHiddenView) {
+      const activeThread = findActiveRouteThread();
+      if (
+        activeThread &&
+        activeThread.environmentId === environmentId &&
+        String(activeThread.projectId) === projectId
+      ) {
+        deselectActiveThread();
+      }
+    }
+  };
+
+  const isProjectGroupHidden = (group: SidebarProjectSnapshot) =>
+    group.memberProjects.length > 0 &&
+    group.memberProjects.every(
+      (member) =>
+        hiddenDevicesById[String(member.environmentId)] === true ||
+        hiddenProjectsByKey[
+          sidebarDeviceProjectHiddenKey(member.environmentId, String(member.id))
+        ] === true,
+    );
+
+  const hasAnyHiddenProjectInGroup = (group: SidebarProjectSnapshot) =>
+    group.memberProjects.some(
+      (member) =>
+        hiddenDevicesById[String(member.environmentId)] === true ||
+        hiddenProjectsByKey[
+          sidebarDeviceProjectHiddenKey(member.environmentId, String(member.id))
+        ] === true,
+    );
+@@ 1350 0 371 sidebar
+      const allMembersHiddenByProject =
+        group.memberProjects.length > 0 &&
+        group.memberProjects.every(
+          (member) =>
+            hiddenProjectsByKey[
+              sidebarDeviceProjectHiddenKey(member.environmentId, String(member.id))
+            ] === true,
+        );
+      const anyMemberHiddenByDevice = group.memberProjects.some(
+        (member) => hiddenDevicesById[String(member.environmentId)] === true,
+      );
+@@ 1355 0 372 sidebar
+              {
+                id: "sync-sessions",
+                label: gt`同步外部会话`,
+                disabled: !canSyncProjectFolder(group) || isProjectFolderSyncing(group),
+              },
+// @kit devlog
+              { id: "devlog", label: gt`项目开发日志` },
+// @kit *
+@@ 1364 0 373 sidebar
+              allMembersHiddenByProject
+                ? {
+                    id: "unhide",
+                    label: gt({ context: "sidebar context menu action to unhide an item" })`Unhide`,
+                    icon: "eye",
+                    separatorBefore: true,
+                  }
+                : anyMemberHiddenByDevice && showHiddenView
+                  ? {
+                      id: "unhide-device",
+                      label: gt`Unhide device`,
+                      icon: "eye",
+                      separatorBefore: true,
+                    }
+                  : {
+                      id: "hide",
+                      label: gt({ context: "sidebar context menu action to hide an item" })`Hide`,
+                      icon: "eye-off",
+                      separatorBefore: true,
+                    },
+@@ 1374 0 374 sidebar
+          case "sync-sessions":
+            handleManualSyncProjectFolderSessions(group);
+            return;
+// @kit devlog
+          case "devlog":
+            openProjectFolderDevlog(group);
+            return;
+// @kit *
+@@ 1384 0 375 sidebar
+          case "hide":
+          case "unhide": {
+            const nextHidden = clicked.value === "hide";
+            for (const member of group.memberProjects) {
+              setProjectHidden(member.environmentId, String(member.id), nextHidden);
+            }
+            return;
+          }
+          case "unhide-device":
+            for (const member of group.memberProjects) {
+              setDeviceHidden(member.environmentId, false);
+            }
+            return;
+@@ 1412 0 376 sidebar
+    projectExpandedById,
+    setProjectExpanded,
+@@ 1417 2 377 sidebar
+    orderedThreadKeys: rawOrderedThreadKeys,
+    threadByKey: rawThreadByKey,
+@@ 1436 6 378 sidebar
+    deviceTreeMode: deviceTreeEnabled,
+    folderGroups:
+      !deviceTreeEnabled && boringSidebarEnabled
+        ? (scopedProjectGroups.length === 0
+            ? // An archived project keeps a folder for its active threads, below the rest.
+              [...scopeGroups, ...projectGroups.filter((project) => project.archived)]
+            : scopedProjectGroups
+          ).filter((group) =>
+            showHiddenView ? hasAnyHiddenProjectInGroup(group) : !isProjectGroupHidden(group),
+          )
+        : null,
+@@ 1443 1 379 sidebar
+      showHiddenView || scopedProjectGroups.length > 0 || (group.pinned && !group.archived),
+@@ 1446 0 380 sidebar
+  const handleToggleProjectFolder = useStableCallback((group: SidebarProjectSnapshot) => {
+    const keys = sidebarFolderExpansionKeys(group);
+    const wasExpanded = resolveProjectExpanded(projectExpandedById, keys);
+    toggleProjectFolder(group);
+    if (wasExpanded) {
+      const activeThread = findActiveRouteThread();
+      if (
+        activeThread &&
+        group.memberProjectRefs.some(
+          (ref) =>
+            ref.environmentId === activeThread.environmentId &&
+            ref.projectId === activeThread.projectId,
+        )
+      ) {
+        deselectActiveThread();
+      }
+    }
+  });
+
+  const deviceTreeNodes = deviceTreeEnabled
+    ? buildSidebarDeviceTree({
+        environments: environments.map((env) => ({
+          environmentId: env.environmentId,
+          label: env.label,
+          machineKind: environmentMachineById.get(env.environmentId) ?? "server",
+          connected: connectedEnvironmentSet.has(env.environmentId),
+          isPrimary: env.environmentId === primaryEnvironmentId,
+        })),
+        projects,
+        activeThreads,
+        settledThreads,
+        providerEntriesByEnvironment,
+        routeRowThreadKey,
+        collapsedDevicesById,
+        collapsedAgentsByKey: collapsedDeviceAgentsByKey,
+        showAllSettledProjectKeys,
+        isProjectCollapsed: (project, agentKey, _group, hasActiveThreads) => {
+          const explicit =
+            projectExpandedById[
+              sidebarDeviceProjectRowId(project.environmentId, agentKey, String(project.id))
+            ];
+          return explicit !== undefined ? !explicit : !hasActiveThreads;
+        },
+        projectGroupByRefKey,
+        scopedProjectRefKeys: scopedProjectGroups.length > 0 ? scopedProjectKeys : null,
+        hiddenState: sidebarHiddenState,
+        visibilityMode: showHiddenView ? "hidden" : "normal",
+      })
+    : null;
+
+  const deviceTreeThreads =
+    deviceTreeNodes === null
+      ? EMPTY_THREADS
+      : deviceTreeNodes.flatMap((device) =>
+          device.agents.flatMap((agent) => agent.projects.flatMap((project) => project.threads)),
+        );
+  const orderedThreadKeys =
+    deviceTreeNodes === null
+      ? rawOrderedThreadKeys
+      : [
+          ...pinnedThreads.map(threadShellKey),
+          ...deviceTreeThreads.map(threadShellKey),
+          ...visibleWorkingThreads.map(threadShellKey),
+          ...visibleSnoozedThreads.map(threadShellKey),
+        ];
+  const threadByKey =
+    deviceTreeNodes === null
+      ? rawThreadByKey
+      : new Map<string, EnvironmentThreadShell>([
+          ...rawThreadByKey,
+          ...deviceTreeThreads.map((thread) => [threadShellKey(thread), thread] as const),
+        ]);
+
+  const toggleDeviceTreeNode = useStableCallback((node: SidebarDeviceTreeNode) => {
+    const key = String(node.environmentId);
+    const collapsing = !node.collapsed;
+    setCollapsedDevicesById((prev) => ({
+      ...prev,
+      [key]: collapsing,
+    }));
+    if (collapsing) {
+      const activeThread = findActiveRouteThread();
+      if (activeThread && activeThread.environmentId === node.environmentId) {
+        deselectActiveThread();
+      }
+    }
+  });
+  const toggleDeviceAgentNode = useStableCallback((node: SidebarDeviceAgentNode) => {
+    const collapsing = !node.collapsed;
+    setCollapsedDeviceAgentsByKey((prev) => ({
+      ...prev,
+      [node.key]: collapsing,
+    }));
+    if (collapsing) {
+      const activeThread = findActiveRouteThread();
+      if (
+        activeThread &&
+        activeThread.environmentId === node.environmentId &&
+        resolveThreadAgentKey(activeThread) === node.agentKey
+      ) {
+        deselectActiveThread();
+      }
+    }
+  });
+  const handleManualSyncDeviceSessions = useStableCallback((node: SidebarDeviceTreeNode) => {
+    void syncDeviceSessions(node.environmentId, { manual: true }).then((summary) => {
+      reportManualSessionSync(node.label, summary);
+    });
+  });
+
+  const handleManualSyncAgentSessions = useStableCallback((node: SidebarDeviceAgentNode) => {
+    const deviceLabel = environmentLabelById.get(node.environmentId) ?? String(node.environmentId);
+    void syncAgentSessions(node.environmentId, node.agentKey).then((summary) => {
+      reportManualSessionSync(`${deviceLabel} · ${node.label}`, summary);
+    });
+  });
+
+  const handleManualSyncDeviceProjectSessions = useStableCallback(
+    (node: SidebarDeviceProjectNode) => {
+      void syncProjectSessions(node.environmentId, node.project.id).then((summary) => {
+        reportManualSessionSync(node.displayName, summary);
+      });
+    },
+  );
+
+  const startThreadOnDeviceNode = useStableCallback((node: SidebarDeviceTreeNode) => {
+    const targetProject =
+      node.agents.flatMap((agent) => agent.projects)[0]?.project ??
+      projects.find(
+        (project) =>
+          project.environmentId === node.environmentId &&
+          project.archivedAt === null &&
+          (showHiddenView
+            ? hiddenDevicesById[String(node.environmentId)] === true ||
+              hiddenProjectsByKey[
+                sidebarDeviceProjectHiddenKey(project.environmentId, String(project.id))
+              ] === true
+            : hiddenProjectsByKey[
+                sidebarDeviceProjectHiddenKey(project.environmentId, String(project.id))
+              ] !== true),
+      );
+    if (!targetProject) return;
+    if (isMobile) setOpenMobile(false);
+    void handleNewThread(scopeProjectRef(node.environmentId, targetProject.id));
+  });
+
+  const handleDeviceContextMenu = useStableCallback(
+    (
+      node: SidebarDeviceTreeNode,
+      position: { x: number; y: number },
+      source: ContextMenuSource,
+    ) => {
+      const api = readLocalApi();
+      if (!api) return;
+      const hasProjects = node.hasProjects;
+      const isSyncing = syncingDeviceIds.has(String(node.environmentId));
+      const isHidden = hiddenDevicesById[String(node.environmentId)] === true;
+      void (async () => {
+        const clicked = await settlePromise(() =>
+          api.contextMenu.show(
+            [
+              {
+                id: "sync-sessions",
+                label: gt`同步「${{ device: node.label }}」的外部会话`,
+                disabled: !node.connected || !hasProjects || isSyncing,
+              },
+              {
+                id: "new-thread",
+                label: gt`在「${{ device: node.label }}」新建会话`,
+                disabled: !hasProjects,
+              },
+              isHidden
+                ? {
+                    id: "unhide",
+                    label: gt({ context: "sidebar context menu action to unhide an item" })`Unhide`,
+                    icon: "eye",
+                    separatorBefore: true,
+                  }
+                : {
+                    id: "hide",
+                    label: gt({ context: "sidebar context menu action to hide an item" })`Hide`,
+                    icon: "eye-off",
+                    separatorBefore: true,
+                  },
+            ],
+            position,
+            source,
+          ),
+        );
+        if (clicked._tag === "Failure") return;
+        switch (clicked.value) {
+          case "sync-sessions":
+            handleManualSyncDeviceSessions(node);
+            return;
+          case "new-thread":
+            startThreadOnDeviceNode(node);
+            return;
+          case "hide":
+            setDeviceHidden(node.environmentId, true);
+            return;
+          case "unhide":
+            setDeviceHidden(node.environmentId, false);
+            return;
+        }
+      })();
+    },
+  );
+
+  const handleDeviceAgentContextMenu = useStableCallback(
+    (
+      node: SidebarDeviceAgentNode,
+      position: { x: number; y: number },
+      source: ContextMenuSource,
+    ) => {
+      const api = readLocalApi();
+      if (!api) return;
+      const isConnected = connectedEnvironmentSet.has(node.environmentId);
+      const deviceNode = deviceTreeNodes?.find(
+        (candidate) => candidate.environmentId === node.environmentId,
+      );
+      const deviceHasProjects = deviceNode?.hasProjects ?? false;
+      const isSyncing =
+        syncingDeviceIds.has(String(node.environmentId)) ||
+        syncingAgentKeys.has(deviceAgentSyncKey(node.environmentId, node.agentKey));
+      const isAgentHidden = hiddenDeviceAgentsByKey[node.key] === true;
+      const isDeviceHidden = hiddenDevicesById[String(node.environmentId)] === true;
+      void (async () => {
+        const clicked = await settlePromise(() =>
+          api.contextMenu.show(
+            [
+              ...(!node.isUnassigned
+                ? [
+                    {
+                      id: "sync-sessions",
+                      label: gt`同步「${{ agent: node.label }}」的外部会话`,
+                      disabled: !isConnected || !deviceHasProjects || isSyncing,
+                    },
+                  ]
+                : []),
+              isAgentHidden
+                ? {
+                    id: "unhide",
+                    label: gt({ context: "sidebar context menu action to unhide an item" })`Unhide`,
+                    icon: "eye",
+                    separatorBefore: !node.isUnassigned,
+                  }
+                : isDeviceHidden
+                  ? {
+                      id: "unhide-device",
+                      label: gt`Unhide device`,
+                      icon: "eye",
+                      separatorBefore: !node.isUnassigned,
+                    }
+                  : {
+                      id: "hide",
+                      label: gt({ context: "sidebar context menu action to hide an item" })`Hide`,
+                      icon: "eye-off",
+                      separatorBefore: !node.isUnassigned,
+                    },
+            ],
+            position,
+            source,
+          ),
+        );
+        if (clicked._tag === "Failure") return;
+        switch (clicked.value) {
+          case "sync-sessions":
+            handleManualSyncAgentSessions(node);
+            return;
+          case "hide":
+            setDeviceAgentHidden(node.environmentId, node.agentKey, true);
+            return;
+          case "unhide":
+            setDeviceAgentHidden(node.environmentId, node.agentKey, false);
+            return;
+          case "unhide-device":
+            setDeviceHidden(node.environmentId, false);
+            return;
+        }
+      })();
+    },
+  );
+  const toggleDeviceProjectNode = useStableCallback((node: SidebarDeviceProjectNode) => {
+    const collapsing = !node.collapsed;
+    setProjectExpanded([node.key], node.collapsed);
+    if (collapsing) {
+      const activeThread = findActiveRouteThread();
+      if (
+        activeThread &&
+        activeThread.environmentId === node.environmentId &&
+        resolveThreadAgentKey(activeThread) === node.agentKey &&
+        activeThread.projectId === node.project.id
+      ) {
+        deselectActiveThread();
+      }
+    }
+  });
+  const toggleDeviceProjectShowAllSettled = useStableCallback((projectRowKey: string) => {
+    setShowAllSettledProjectKeys((current) => {
+      const next = new Set(current);
+      if (!next.delete(projectRowKey)) next.add(projectRowKey);
+      return next;
+    });
+  });
+  const startThreadInDeviceProject = useStableCallback((node: SidebarDeviceProjectNode) => {
+    if (isMobile) setOpenMobile(false);
+    void handleNewThread(scopeProjectRef(node.environmentId, node.project.id));
+  });
+// @kit devlog
+  const openDeviceProjectDevlog = useStableCallback((node: SidebarDeviceProjectNode) => {
+    if (isMobile) setOpenMobile(false);
+    void router.navigate({
+      to: "/war-room",
+      search: {
+        devlogEnvironmentId: String(node.environmentId),
+        devlogProjectId: String(node.project.id),
+      },
+    });
+  });
+// @kit *
+  const handleDeviceProjectContextMenu = useStableCallback(
+    (
+      node: SidebarDeviceProjectNode,
+      position: { x: number; y: number },
+      source: ContextMenuSource,
+    ) => {
+      const api = readLocalApi();
+      if (!api) return;
+      const isConnected = connectedEnvironmentSet.has(node.environmentId);
+      const isSyncing =
+        syncingDeviceIds.has(String(node.environmentId)) ||
+        syncingAgentKeys.has(deviceAgentSyncKey(node.environmentId, node.agentKey)) ||
+        syncingProjectKeys.has(deviceProjectSyncKey(node.environmentId, node.project.id));
+      const projectHiddenKey = sidebarDeviceProjectHiddenKey(
+        node.environmentId,
+        String(node.project.id),
+      );
+      const isProjectHidden = hiddenProjectsByKey[projectHiddenKey] === true;
+      const isDeviceHidden = hiddenDevicesById[String(node.environmentId)] === true;
+      const isAgentHidden =
+        hiddenDeviceAgentsByKey[sidebarDeviceAgentRowId(node.environmentId, node.agentKey)] ===
+        true;
+      void (async () => {
+        const clicked = await settlePromise(() =>
+          api.contextMenu.show(
+            [
+              { id: "new-thread", label: gt`New thread` },
+              {
+                id: "sync-sessions",
+                label: gt`同步外部会话`,
+                disabled: !isConnected || node.project.isScratch || isSyncing,
+              },
+// @kit devlog
+              { id: "devlog", label: gt`项目开发日志` },
+// @kit *
+              { id: "copy-path", label: gt`Copy path` },
+              ...(node.group && canPinProject(node.group)
+                ? [
+                    node.group.pinned
+                      ? { id: "unpin", label: gt`Unpin project`, icon: "pin-off" }
+                      : { id: "pin", label: gt`Pin project`, icon: "pin" },
+                  ]
+                : []),
+              ...(node.group
+                ? [{ id: "project-settings", label: gt`Project settings`, icon: "settings" }]
+                : []),
+              isProjectHidden
+                ? {
+                    id: "unhide",
+                    label: gt({ context: "sidebar context menu action to unhide an item" })`Unhide`,
+                    icon: "eye",
+                    separatorBefore: true,
+                  }
+                : isDeviceHidden
+                  ? {
+                      id: "unhide-device",
+                      label: gt`Unhide device`,
+                      icon: "eye",
+                      separatorBefore: true,
+                    }
+                  : isAgentHidden
+                    ? {
+                        id: "unhide-agent",
+                        label: gt`Unhide agent`,
+                        icon: "eye",
+                        separatorBefore: true,
+                      }
+                    : {
+                        id: "hide",
+                        label: gt({ context: "sidebar context menu action to hide an item" })`Hide`,
+                        icon: "eye-off",
+                        separatorBefore: true,
+                      },
+            ],
+            position,
+            source,
+          ),
+        );
+        if (clicked._tag === "Failure") return;
+        switch (clicked.value) {
+          case "new-thread":
+            startThreadInDeviceProject(node);
+            return;
+          case "sync-sessions":
+            handleManualSyncDeviceProjectSessions(node);
+            return;
+// @kit devlog
+          case "devlog":
+            openDeviceProjectDevlog(node);
+            return;
+// @kit *
+          case "copy-path":
+            copyPathToClipboard(node.project.workspaceRoot, { path: node.project.workspaceRoot });
+            return;
+          case "pin":
+          case "unpin":
+            if (node.group) {
+              setProjectGroupPinned(node.group, clicked.value === "pin");
+            }
+            return;
+          case "project-settings":
+            if (node.group) {
+              openProjectSettings(node.group);
+            }
+            return;
+          case "hide":
+            setProjectHidden(node.environmentId, String(node.project.id), true);
+            return;
+          case "unhide":
+            setProjectHidden(node.environmentId, String(node.project.id), false);
+            return;
+          case "unhide-device":
+            setDeviceHidden(node.environmentId, false);
+            return;
+          case "unhide-agent":
+            setDeviceAgentHidden(node.environmentId, node.agentKey, false);
+            return;
+        }
+      })();
+    },
+  );
+@@ 1559 2 381 sidebar
+  // Search and the hidden tab hide them, so they drop out while open.
+  const listedDraftIds = isSearchingThreads || showHiddenView ? EMPTY_DRAFT_IDS : draftIds;
+@@ 1642 0 382 sidebar
+    if (deviceTreeEnabled) {
+      const envKey = String(thread.environmentId);
+      const agentKey = resolveThreadAgentKey(thread);
+      const agentRowKey = sidebarDeviceAgentRowId(thread.environmentId, agentKey);
+      const projectRowKey = sidebarDeviceProjectRowId(
+        thread.environmentId,
+        agentKey,
+        String(thread.projectId),
+      );
+      if (collapsedDevicesById[envKey] === true) {
+        setCollapsedDevicesById((prev) => ({ ...prev, [envKey]: false }));
+      }
+      if (collapsedDeviceAgentsByKey[agentRowKey] === true) {
+        setCollapsedDeviceAgentsByKey((prev) => ({ ...prev, [agentRowKey]: false }));
+      }
+      if (projectExpandedById[projectRowKey] !== true) {
+        setProjectExpanded([projectRowKey], true);
+      }
+    }
+@@ 1905 0 383 sidebar
+    deviceTreeNodes !== null ||
+@@ 2114 1 384 sidebar
+  const hasProjectFolders =
+    (projectFolders !== null && projectFolders.length > 0) ||
+    (deviceTreeNodes !== null && deviceTreeNodes.length > 0);
+@@ 2151 4 385 sidebar
+    if (deviceTreeNodes === null) {
+      items.push({ kind: "marker", marker: "settled-header" });
+      const settledRows = rowsOf(renderedSettledThreads, "settled");
+      items.push({ kind: "marker", marker: "settled-placeholder" });
+      items.push(...settledRows);
+    }
+@@ 2188 0 386 sidebar
+    deviceTreeNodes
+      ?.map(
+        (device) =>
+          `${device.environmentId}:${device.collapsed}:${device.agents
+            .map(
+              (agent) =>
+                `${agent.key}:${agent.collapsed}:${agent.projects
+                  .map((p) => `${p.key}:${p.collapsed}:${p.threads.length}:${p.canShowLessSettled}`)
+                  .join(",")}`,
+            )
+            .join(";")}`,
+      )
+      .join("\n") ?? "",
+@@ 3502 0 389 sidebar
+              hiddenViewToggle={
+                <SidebarHeaderIconButton
+                  data-testid="sidebar-hidden-view-toggle"
+                  variant={showHiddenView ? "outline" : "default"}
+                  aria-pressed={showHiddenView}
+                  label={showHiddenView ? gt`Back to visible items` : gt`Show hidden items`}
+                  tooltip={
+                    showHiddenView ? (
+                      <T>Showing hidden items only. Click to return.</T>
+                    ) : (
+                      <T>Show hidden items</T>
+                    )
+                  }
+                  onClick={() => {
+                    clearSelection();
+                    setShowHiddenView((prev) => !prev);
+                    scrollSidebarToTop(sidebarContentRef.current);
+                  }}
+                >
+                  {showHiddenView ? <EyeIcon /> : <EyeOffIcon />}
+                </SidebarHeaderIconButton>
+              }
+              viewModeToggle={
+                <SidebarHeaderIconButton
+                  data-testid="sidebar-device-tree-toggle"
+                  variant={deviceTreeEnabled ? "outline" : "default"}
+                  aria-pressed={deviceTreeEnabled}
+                  label={
+                    deviceTreeEnabled
+                      ? gt`切换为标准会话列表`
+                      : gt`切换为「设备 → Agent → 项目 → 会话」树状视图`
+                  }
+                  tooltip={
+                    deviceTreeEnabled ? (
+                      <T>设备 → Agent → 项目 → 会话 树状视图（已开启，点击切换）</T>
+                    ) : (
+                      <T>切换为「设备 → Agent → 项目 → 会话」树状视图</T>
+                    )
+                  }
+                  onClick={() => setDeviceTreeEnabled((prev) => !prev)}
+                >
+                  <FolderTreeIcon />
+                </SidebarHeaderIconButton>
+              }
+@@ 3617 1 390 sidebar
+          (showHiddenView || visibleDraftSessionCount === 0) &&
+@@ 3625 1 391 sidebar
+              {showHiddenView ? (
+                <>
+                  <span>
+                    <T>No hidden items</T>
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setShowHiddenView(false)}
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-sidebar-border px-2.5 py-1 text-2xs font-medium text-sidebar-muted-foreground transition-colors hover:bg-sidebar-row-hover hover:text-sidebar-foreground"
+                  >
+                    <T>Back to visible items</T>
+                  </button>
+                </>
+              ) : projects.length === 0 ? (
+@@ 3695 0 392 sidebar
+                      deviceTreeRow = false,
+@@ 3720 0 393 sidebar
+                          deviceTreeRow={deviceTreeRow}
+@@ 3807 2 394 sidebar
+                        draftIds={listedDraftIds}
+                        routeDraftComposer={showHiddenView ? null : routeDraftComposer}
+@@ 3822 2 395 sidebar
+                        // Tree/Folder modes draw active rows in their own hierarchy below.
+                        if (
+                          (deviceTreeNodes !== null || projectFolders !== null) &&
+                          item.section === "active"
+                        ) {
+                          continue;
+                        }
+@@ 3827 0 396 sidebar
+                      if (deviceTreeNodes !== null && item.marker === "active-placeholder") {
+                        items.push(
+                          <SidebarDeviceTreeSection
+                            key="device-tree"
+                            deviceTreeNodes={deviceTreeNodes}
+                            syncingDeviceIds={syncingDeviceIds}
+                            syncingAgentKeys={syncingAgentKeys}
+                            syncingProjectKeys={syncingProjectKeys}
+                            onToggleDevice={toggleDeviceTreeNode}
+                            onNewThreadOnDevice={startThreadOnDeviceNode}
+                            onSyncDeviceSessions={handleManualSyncDeviceSessions}
+                            onDeviceContextMenu={handleDeviceContextMenu}
+                            onToggleAgent={toggleDeviceAgentNode}
+                            onSyncAgentSessions={handleManualSyncAgentSessions}
+                            onAgentContextMenu={handleDeviceAgentContextMenu}
+                            onToggleProject={toggleDeviceProjectNode}
+                            onNewThreadInProject={startThreadInDeviceProject}
+// @kit devlog
+                            onOpenDevlog={openDeviceProjectDevlog}
+// @kit *
+                            onSyncProjectSessions={handleManualSyncDeviceProjectSessions}
+                            onProjectContextMenu={handleDeviceProjectContextMenu}
+                            onToggleShowAllSettled={toggleDeviceProjectShowAllSettled}
+                            renderThreadRow={renderThreadRow}
+                          />,
+                        );
+                        continue;
+                      }
+@@ 3837 1 397 sidebar
+                              canSyncSessions={canSyncProjectFolder(folder.group)}
+                              isSyncingSessions={isProjectFolderSyncing(folder.group)}
+                              onToggle={handleToggleProjectFolder}
+@@ 3839 0 398 sidebar
+// @kit devlog
+                              onOpenDevlog={openProjectFolderDevlog}
+// @kit *
+                              onSyncSessions={handleManualSyncProjectFolderSessions}
+@@ 3992 1 399 sidebar
+                  {deviceTreeNodes === null && settledShelfExpanded && hiddenSettledCount > 0 ? (

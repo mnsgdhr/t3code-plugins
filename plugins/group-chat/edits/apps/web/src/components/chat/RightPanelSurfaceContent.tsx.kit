@@ -1,0 +1,52 @@
+@@ 14 0 430 group-chat
+import { useNavigate } from "@tanstack/react-router";
+@@ 41 0 431 group-chat
+const PivotGroupChatPanel = lazy(() =>
+  import("../pivot/PivotGroupChatPanel").then((module) => ({
+    default: module.PivotGroupChatPanel,
+  })),
+);
+@@ 68 0 432 group-chat
+interface RightPanelGroupChatProps {
+  readonly projectId: string | null;
+  readonly projectTitle: string | null;
+  readonly sourceThreadId: string | null;
+  readonly sourceThreadTitle: string | null;
+}
+@@ 90 0 433 group-chat
+  readonly groupChat?: RightPanelGroupChatProps;
+@@ 94 0 434 group-chat
+  const navigate = useNavigate();
+@@ 273 0 435 group-chat
+    case "group-chat": {
+      const targetEnvId =
+        (surface.environmentId as EnvironmentId | undefined) ?? props.environmentId;
+      return (
+        <Suspense fallback={null}>
+          <PivotGroupChatPanel
+            variant="panel"
+            environmentId={targetEnvId}
+            chatId={surface.chatId}
+            projectId={props.groupChat?.projectId ?? null}
+            projectTitle={props.groupChat?.projectTitle ?? null}
+            sourceThreadId={props.groupChat?.sourceThreadId ?? null}
+            sourceThreadTitle={props.groupChat?.sourceThreadTitle ?? null}
+            onSelectChatId={(chatId, title) =>
+              useRightPanelStore.getState().setGroupChatTarget(threadRef, {
+                chatId,
+                ...(title ? { title } : {}),
+              })
+            }
+            onOpenInFullPage={() => {
+              void navigate({
+                to: "/group-chat",
+                search: {
+                  ...(surface.chatId ? { chatId: surface.chatId } : { create: "1" }),
+                  environmentId: targetEnvId,
+                },
+              });
+            }}
+          />
+        </Suspense>
+      );
+    }

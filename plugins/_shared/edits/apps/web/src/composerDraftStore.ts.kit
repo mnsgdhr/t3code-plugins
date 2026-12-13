@@ -1,0 +1,13 @@
+@@ 4680 0 535 bot|smart-router
+export function getLastUsedModelSelection(
+  state:
+    | Pick<ComposerDraftStoreState, "stickyActiveProvider" | "stickyModelSelectionByProvider">
+    | null
+    | undefined,
+): ModelSelection | null {
+  const activeProvider = state?.stickyActiveProvider ?? null;
+  if (!activeProvider) return null;
+  return state?.stickyModelSelectionByProvider?.[activeProvider] ?? null;
+}
+
+// @kit *

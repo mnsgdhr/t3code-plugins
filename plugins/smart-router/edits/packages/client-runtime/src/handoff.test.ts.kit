@@ -1,0 +1,11 @@
+@@ 51 0 698 smart-router
+  it("never shows a pending handoff when targeting the virtual smartRouter provider", () => {
+    const router = ProviderInstanceId.make("smartRouter");
+    const providers = [
+      { instanceId: from, driver: "codex" },
+      { instanceId: router, driver: "smartRouter" },
+    ] as unknown as ServerProvider[];
+    expect(
+      resolvePendingHandoff(projection, { instanceId: router, model: "auto" }, providers),
+    ).toBeNull();
+  });

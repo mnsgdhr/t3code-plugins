@@ -1,0 +1,22 @@
+@@ 238 0 400 whiteboard
+import { ComposerWhiteboardDialog } from "./ComposerWhiteboardDialog";
+@@ 826 0 404 whiteboard
+  const [isWhiteboardOpen, setIsWhiteboardOpen] = useState(false);
+@@ 3915 0 407 whiteboard
+      onOpenWhiteboard={() => setIsWhiteboardOpen(true)}
+@@ 4032 4 408 whiteboard
+        <>
+          <ComposerAttachInput
+            ref={composerAttachInputRef}
+            onPickFiles={addComposerAttachmentsAndFocus}
+          />
+          <ComposerWhiteboardDialog
+            open={isWhiteboardOpen}
+            onOpenChange={setIsWhiteboardOpen}
+            onInsertSketch={(file) => {
+              void addComposerAttachments([file]).then((inserted) => {
+                if (!inserted) focusComposer();
+              });
+            }}
+          />
+        </>

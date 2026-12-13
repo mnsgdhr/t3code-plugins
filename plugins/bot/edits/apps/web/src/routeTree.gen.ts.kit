@@ -1,0 +1,42 @@
+@@ 26 0 588 bot
+import { Route as ChatAssistantRouteImport } from './routes/_chat.assistant'
+@@ 133 0 609 bot
+const ChatAssistantRoute = ChatAssistantRouteImport.update({
+@@ 133 0 610 bot
+  id: '/assistant',
+@@ 133 0 611 bot
+  path: '/assistant',
+@@ 133 0 612 bot
+  getParentRoute: () => ChatRoute,
+@@ 133 0 613 bot
+} as any)
+@@ 311 0 614 bot
+  '/assistant': typeof ChatAssistantRoute
+@@ 358 0 619 bot
+  '/assistant': typeof ChatAssistantRoute
+@@ 408 0 624 bot
+  '/_chat/assistant': typeof ChatAssistantRoute
+@@ 459 0 629 bot
+    | '/assistant'
+@@ 506 0 634 bot
+    | '/assistant'
+@@ 555 0 639 bot
+    | '/_chat/assistant'
+@@ 716 0 672 bot
+    '/_chat/assistant': {
+@@ 716 0 673 bot
+      id: '/_chat/assistant'
+@@ 716 0 674 bot
+      path: '/assistant'
+@@ 716 0 675 bot
+      fullPath: '/assistant'
+@@ 716 0 676 bot
+      preLoaderRoute: typeof ChatAssistantRouteImport
+@@ 716 0 677 bot
+      parentRoute: typeof ChatRoute
+@@ 716 0 678 bot
+    }
+@@ 1010 0 679 bot
+  ChatAssistantRoute: typeof ChatAssistantRoute
+@@ 1023 0 684 bot
+  ChatAssistantRoute: ChatAssistantRoute,

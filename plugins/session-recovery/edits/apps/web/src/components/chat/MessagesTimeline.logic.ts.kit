@@ -1,0 +1,12 @@
+@@ 31 0 427 session-recovery
+  formatSystemNoticeMessage,
+@@ 159 1 428 session-recovery
+  if (entry.itemType === "system_notice") {
+    const rawMessage =
+      entry.structuredPayload?.type === "system_notice"
+        ? entry.structuredPayload.message
+        : entry.label;
+    return formatSystemNoticeMessage(rawMessage, resolve);
+  }
+@@ 3117 1 429 session-recovery
+        `${run.id}\0${run.providerInstanceId}\0${run.ordinal}\0${run.modelSelection.instanceId}\0${run.modelSelection.model}\0${run.status ?? ""}`,

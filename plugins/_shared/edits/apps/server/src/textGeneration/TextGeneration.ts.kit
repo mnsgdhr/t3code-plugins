@@ -1,0 +1,46 @@
+@@ 13 1 177 bot|group-chat
+import type {
+  ProviderTextGeneration,
+  TranscriptionPostProcessingInput,
+} from "@t3tools/provider-core/server/textGeneration";
+@@ 39 1 178 bot|group-chat
+type TranscriptionInput = TranscriptionPostProcessingInput & {
+  readonly exactSelection?: { readonly projectId: ProjectId | null } | undefined;
+};
+
+type TextGenerationService = Omit<ProviderTextGeneration, "generateTranscriptionPostProcessing"> & {
+  readonly generateTranscriptionPostProcessing: (
+    input: TranscriptionInput,
+  ) => ReturnType<ProviderTextGeneration["generateTranscriptionPostProcessing"]>;
+};
+
+export class TextGeneration extends Context.Service<TextGeneration, TextGenerationService>()(
+@@ 87 0 179 bot|group-chat
+    exactSelection = false,
+@@ 117 1 180 bot|group-chat
+    if (exactSelection) {
+      if (projectId) {
+        const settings = yield* serverSettings.getSettings.pipe(
+          Effect.mapError(
+            (cause) =>
+              new TextGenerationError({
+                operation,
+                detail: "Could not read project provider settings.",
+                cause,
+              }),
+          ),
+        );
+        if (!resolveProjectProviderInstanceEnabled(settings, projectId, selection.instanceId)) {
+          return yield* new TextGenerationError({
+            operation,
+            detail: "This provider instance is disabled for the project.",
+          });
+        }
+      }
+    } else if (unusable || exhaustedUsageWindow(selected, now, selection.model)) {
+@@ 210 1 181 bot|group-chat
+    )(function ({ exactSelection, ...input }: TranscriptionInput) {
+@@ 214 1 182 bot|group-chat
+        exactSelection?.projectId,
+@@ 217 0 183 bot|group-chat
+        exactSelection !== undefined,

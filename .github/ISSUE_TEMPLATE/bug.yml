@@ -1,0 +1,30 @@
+name: Bug report / 缺陷反馈
+description: Share a small reproducible case. 请先移除隐私信息。
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Keep auth links, keys, private prompts, database files and user paths out of reports. Report security concerns privately. 请勿粘贴密钥、配对链接或真实聊天记录。"
+  - type: input
+    id: environment
+    attributes:
+      label: Plugin IDs, kit tag, upstream commit, OS, Node and Git versions
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce / 复现步骤
+      placeholder: Include the smallest example that fails and any other plugins installed.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and observed behavior / 预期和实际结果
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: Proposed fix or workaround / 修复建议

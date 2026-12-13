@@ -1,0 +1,8 @@
+@@ 120 0 292 group-chat
+    case "group-chat":
+      return (
+        (surface.chatId === null ||
+          surface.chatId === undefined ||
+          typeof surface.chatId === "string") &&
+        (surface.environmentId === undefined || typeof surface.environmentId === "string")
+      );

@@ -1,0 +1,79 @@
+@@ 5 0 436 checklist
+  RunId,
+@@ 94 0 437 checklist
+const GOAL_COMMAND_PATTERN = /^\/goal(?:\s+|$)/i;
+const GOAL_CLEAR_COMMAND_PATTERN = /^\/goal\s+clear(?:\s|$)/i;
+
+/**
+ * Decides whether the thread's goal banner should be displayed above the composer.
+ * Active/paused/blocked goals remain visible so the user can monitor or control them.
+ * A *completed* goal is shown right after it finishes, then immediately hidden once
+ * the user sends a new message (optimistically, while working, or after subsequent turns).
+ */
+export function shouldShowGoalBanner(input: {
+  readonly goal: OrchestrationV2ProviderGoal | null;
+  readonly isWorking: boolean;
+  readonly hasPendingOptimisticTurn: boolean;
+  readonly messages: ReadonlyArray<
+    Pick<ThreadStructure["messages"][number], "role" | "text" | "runId" | "createdBy">
+  >;
+  readonly latestRunId: RunId | null;
+}): boolean {
+  const { goal, isWorking, hasPendingOptimisticTurn, messages, latestRunId } = input;
+  if (goal === null) return false;
+  if (goal.status !== "complete") return true;
+
+  // Immediately clear the completed banner the instant the user dispatches a new message.
+  if (isWorking || hasPendingOptimisticTurn) return false;
+
+  const userMessages = messages.filter(
+    (message) => message.role === "user" && message.createdBy === "user",
+  );
+  if (userMessages.length === 0) return true;
+
+  const latestUserMessage = userMessages[userMessages.length - 1]!;
+  const latestTrimmed = latestUserMessage.text.trim();
+  if (GOAL_CLEAR_COMMAND_PATTERN.test(latestTrimmed)) {
+    return false;
+  }
+
+  const objectiveNeedle = goal.objective.trim().slice(0, 40);
+  let lastGoalMessageIndex = -1;
+  let lastGoalClearIndex = -1;
+  for (let i = 0; i < userMessages.length; i += 1) {
+    const text = userMessages[i]!.text.trim();
+    if (GOAL_CLEAR_COMMAND_PATTERN.test(text)) {
+      lastGoalClearIndex = i;
+      continue;
+    }
+    if (
+      GOAL_COMMAND_PATTERN.test(text) ||
+      (objectiveNeedle.length >= 8 && text.includes(objectiveNeedle))
+    ) {
+      lastGoalMessageIndex = i;
+    }
+  }
+
+  // If the user explicitly sent /goal clear after the goal started, never resurrect it.
+  if (lastGoalClearIndex > lastGoalMessageIndex) {
+    return false;
+  }
+
+  // If the user sent any newer non-goal message after the goal message, the completed goal
+  // belongs to a previous task and should not linger above the composer.
+  if (lastGoalMessageIndex >= 0 && lastGoalMessageIndex < userMessages.length - 1) {
+    return false;
+  }
+
+  // If the goal message belonged to an earlier run than the thread's latest run, hide it.
+  if (lastGoalMessageIndex >= 0 && latestRunId !== null) {
+    const goalRunId = userMessages[lastGoalMessageIndex]!.runId;
+    if (goalRunId !== null && goalRunId !== latestRunId) {
+      return false;
+    }
+  }
+
+  return true;
+}
+
+// @kit *

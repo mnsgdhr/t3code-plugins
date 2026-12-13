@@ -1,0 +1,265 @@
+@@ 468 0 774 memory
+import {
+  PivotCuratorGetStatusInput,
+  PivotCuratorRunInput,
+  PivotCuratorRunResult,
+  PivotCuratorStatus,
+  PivotCuratorUpdateConfigInput,
+  PivotCuratorConfig,
+  PivotManagedSkill,
+  PivotMemoryDeleteInput,
+  PivotMemoryDeleteResult,
+  PivotMemoryDistillInput,
+  PivotMemoryDistillResult,
+  PivotMemoryExtractProjectInput,
+  PivotMemoryExtractProjectResult,
+  PivotMemoryImportExternalInput,
+  PivotMemoryImportExternalResult,
+  PivotMemoryItem,
+  PivotMemoryListInput,
+  PivotMemoryProjectRulesInput,
+  PivotMemoryProjectRulesResult,
+  PivotMemoryPromoteToSkillInput,
+  PivotMemoryPromoteToSkillResult,
+  PivotMemoryRecallPreviewInput,
+  PivotMemoryRecallPreviewResult,
+  PivotMemorySaveInput,
+  PivotMemoryScanExternalInput,
+  PivotMemoryScanExternalResult,
+  PivotMemorySkillError,
+  PivotMemorySyncProjectRulesInput,
+  PivotMemorySyncProjectRulesResult,
+  PivotMemoryUpdateStatusInput,
+  PivotSkillDeleteInput,
+  PivotSkillDeleteResult,
+  PivotSkillEnrichInput,
+  PivotSkillEnrichResult,
+  PivotSkillImportInput,
+  PivotSkillImportResult,
+  PivotSkillListInput,
+  PivotSkillSaveInput,
+  PivotSkillSyncSymlinksInput,
+  PivotSkillToggleInput,
+  PivotSkillToggleResult,
+} from "./pivotMemorySkills.ts";
+@@ 691 0 794 memory
+  pivotSkillList: "pivot.skill.list",
+@@ 691 0 795 memory
+  pivotSkillSave: "pivot.skill.save",
+@@ 691 0 796 memory
+  pivotSkillDelete: "pivot.skill.delete",
+@@ 691 0 797 memory
+  pivotSkillToggle: "pivot.skill.toggle",
+@@ 691 0 798 memory
+  pivotSkillImport: "pivot.skill.import",
+@@ 691 0 799 memory
+  pivotSkillEnrichAll: "pivot.skill.enrichAll",
+@@ 691 0 800 memory
+  pivotSkillSyncSymlinks: "pivot.skill.syncSymlinks",
+@@ 691 0 801 memory
+  pivotMemoryList: "pivot.memory.list",
+@@ 691 0 802 memory
+  pivotMemorySave: "pivot.memory.save",
+@@ 691 0 803 memory
+  pivotMemoryUpdateStatus: "pivot.memory.updateStatus",
+@@ 691 0 804 memory
+  pivotMemoryDelete: "pivot.memory.delete",
+@@ 691 0 805 memory
+  pivotMemoryExtractProject: "pivot.memory.extractProject",
+@@ 691 0 806 memory
+  pivotMemoryProjectRules: "pivot.memory.projectRules",
+@@ 691 0 807 memory
+  pivotMemorySyncProjectRules: "pivot.memory.syncProjectRules",
+@@ 691 0 808 memory
+  pivotMemoryScanExternal: "pivot.memory.scanExternal",
+@@ 691 0 809 memory
+  pivotMemoryImportExternal: "pivot.memory.importExternal",
+@@ 691 0 810 memory
+  pivotMemoryDistill: "pivot.memory.distill",
+@@ 691 0 811 memory
+  pivotMemoryPromoteToSkill: "pivot.memory.promoteToSkill",
+@@ 691 0 812 memory
+  pivotMemoryRecallPreview: "pivot.memory.recallPreview",
+@@ 691 0 813 memory
+  pivotMemoryCuratorStatus: "pivot.memory.curatorStatus",
+@@ 691 0 814 memory
+  pivotMemoryCuratorUpdateConfig: "pivot.memory.curatorUpdateConfig",
+@@ 691 0 815 memory
+  pivotMemoryCuratorRun: "pivot.memory.curatorRun",
+@@ 2574 0 844 memory
+const WsPivotSkillListRpc = Rpc.make(WS_METHODS.pivotSkillList, {
+  payload: PivotSkillListInput,
+  success: Schema.Array(PivotManagedSkill),
+  error: Schema.Union([PivotMemorySkillError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotSkillSaveRpc = Rpc.make(WS_METHODS.pivotSkillSave, {
+  payload: PivotSkillSaveInput,
+  success: PivotManagedSkill,
+  error: Schema.Union([PivotMemorySkillError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotSkillDeleteRpc = Rpc.make(WS_METHODS.pivotSkillDelete, {
+  payload: PivotSkillDeleteInput,
+  success: PivotSkillDeleteResult,
+  error: Schema.Union([PivotMemorySkillError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotSkillToggleRpc = Rpc.make(WS_METHODS.pivotSkillToggle, {
+  payload: PivotSkillToggleInput,
+  success: PivotSkillToggleResult,
+  error: Schema.Union([PivotMemorySkillError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotSkillImportRpc = Rpc.make(WS_METHODS.pivotSkillImport, {
+  payload: PivotSkillImportInput,
+  success: PivotSkillImportResult,
+  error: Schema.Union([PivotMemorySkillError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotSkillEnrichAllRpc = Rpc.make(WS_METHODS.pivotSkillEnrichAll, {
+  payload: PivotSkillEnrichInput,
+  success: PivotSkillEnrichResult,
+  error: Schema.Union([PivotMemorySkillError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotSkillSyncSymlinksRpc = Rpc.make(WS_METHODS.pivotSkillSyncSymlinks, {
+  payload: PivotSkillSyncSymlinksInput,
+  success: PivotManagedSkill,
+  error: Schema.Union([PivotMemorySkillError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotMemoryListRpc = Rpc.make(WS_METHODS.pivotMemoryList, {
+  payload: PivotMemoryListInput,
+  success: Schema.Array(PivotMemoryItem),
+  error: Schema.Union([PivotMemorySkillError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotMemorySaveRpc = Rpc.make(WS_METHODS.pivotMemorySave, {
+  payload: PivotMemorySaveInput,
+  success: PivotMemoryItem,
+  error: Schema.Union([PivotMemorySkillError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotMemoryUpdateStatusRpc = Rpc.make(WS_METHODS.pivotMemoryUpdateStatus, {
+  payload: PivotMemoryUpdateStatusInput,
+  success: PivotMemoryItem,
+  error: Schema.Union([PivotMemorySkillError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotMemoryDeleteRpc = Rpc.make(WS_METHODS.pivotMemoryDelete, {
+  payload: PivotMemoryDeleteInput,
+  success: PivotMemoryDeleteResult,
+  error: Schema.Union([PivotMemorySkillError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotMemoryExtractProjectRpc = Rpc.make(WS_METHODS.pivotMemoryExtractProject, {
+  payload: PivotMemoryExtractProjectInput,
+  success: PivotMemoryExtractProjectResult,
+  error: Schema.Union([PivotMemorySkillError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotMemoryProjectRulesRpc = Rpc.make(WS_METHODS.pivotMemoryProjectRules, {
+  payload: PivotMemoryProjectRulesInput,
+  success: PivotMemoryProjectRulesResult,
+  error: Schema.Union([PivotMemorySkillError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotMemorySyncProjectRulesRpc = Rpc.make(WS_METHODS.pivotMemorySyncProjectRules, {
+  payload: PivotMemorySyncProjectRulesInput,
+  success: PivotMemorySyncProjectRulesResult,
+  error: Schema.Union([PivotMemorySkillError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotMemoryScanExternalRpc = Rpc.make(WS_METHODS.pivotMemoryScanExternal, {
+  payload: PivotMemoryScanExternalInput,
+  success: PivotMemoryScanExternalResult,
+  error: Schema.Union([PivotMemorySkillError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotMemoryImportExternalRpc = Rpc.make(WS_METHODS.pivotMemoryImportExternal, {
+  payload: PivotMemoryImportExternalInput,
+  success: PivotMemoryImportExternalResult,
+  error: Schema.Union([PivotMemorySkillError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotMemoryDistillRpc = Rpc.make(WS_METHODS.pivotMemoryDistill, {
+  payload: PivotMemoryDistillInput,
+  success: PivotMemoryDistillResult,
+  error: Schema.Union([PivotMemorySkillError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotMemoryPromoteToSkillRpc = Rpc.make(WS_METHODS.pivotMemoryPromoteToSkill, {
+  payload: PivotMemoryPromoteToSkillInput,
+  success: PivotMemoryPromoteToSkillResult,
+  error: Schema.Union([PivotMemorySkillError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotMemoryRecallPreviewRpc = Rpc.make(WS_METHODS.pivotMemoryRecallPreview, {
+  payload: PivotMemoryRecallPreviewInput,
+  success: PivotMemoryRecallPreviewResult,
+  error: Schema.Union([PivotMemorySkillError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotMemoryCuratorStatusRpc = Rpc.make(WS_METHODS.pivotMemoryCuratorStatus, {
+  payload: PivotCuratorGetStatusInput,
+  success: PivotCuratorStatus,
+  error: Schema.Union([PivotMemorySkillError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotMemoryCuratorUpdateConfigRpc = Rpc.make(WS_METHODS.pivotMemoryCuratorUpdateConfig, {
+  payload: PivotCuratorUpdateConfigInput,
+  success: PivotCuratorConfig,
+  error: Schema.Union([PivotMemorySkillError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotMemoryCuratorRunRpc = Rpc.make(WS_METHODS.pivotMemoryCuratorRun, {
+  payload: PivotCuratorRunInput,
+  success: PivotCuratorRunResult,
+  error: Schema.Union([PivotMemorySkillError, EnvironmentAuthorizationError]),
+});
+
+@@ 2942 0 865 memory
+  WsPivotSkillListRpc,
+@@ 2942 0 866 memory
+  WsPivotSkillSaveRpc,
+@@ 2942 0 867 memory
+  WsPivotSkillDeleteRpc,
+@@ 2942 0 868 memory
+  WsPivotSkillToggleRpc,
+@@ 2942 0 869 memory
+  WsPivotSkillImportRpc,
+@@ 2942 0 870 memory
+  WsPivotSkillEnrichAllRpc,
+@@ 2942 0 871 memory
+  WsPivotSkillSyncSymlinksRpc,
+@@ 2942 0 872 memory
+  WsPivotMemoryListRpc,
+@@ 2942 0 873 memory
+  WsPivotMemorySaveRpc,
+@@ 2942 0 874 memory
+  WsPivotMemoryUpdateStatusRpc,
+@@ 2942 0 875 memory
+  WsPivotMemoryDeleteRpc,
+@@ 2942 0 876 memory
+  WsPivotMemoryExtractProjectRpc,
+@@ 2942 0 877 memory
+  WsPivotMemoryProjectRulesRpc,
+@@ 2942 0 878 memory
+  WsPivotMemorySyncProjectRulesRpc,
+@@ 2942 0 879 memory
+  WsPivotMemoryScanExternalRpc,
+@@ 2942 0 880 memory
+  WsPivotMemoryImportExternalRpc,
+@@ 2942 0 881 memory
+  WsPivotMemoryDistillRpc,
+@@ 2942 0 882 memory
+  WsPivotMemoryPromoteToSkillRpc,
+@@ 2942 0 883 memory
+  WsPivotMemoryRecallPreviewRpc,
+@@ 2942 0 884 memory
+  WsPivotMemoryCuratorStatusRpc,
+@@ 2942 0 885 memory
+  WsPivotMemoryCuratorUpdateConfigRpc,
+@@ 2942 0 886 memory
+  WsPivotMemoryCuratorRunRpc,

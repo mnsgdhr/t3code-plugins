@@ -1,0 +1,166 @@
+@@ 468 0 775 bot
+import {
+  PivotAssistantClearInput,
+  PivotAssistantError,
+  PivotAssistantResolveActionInput,
+  PivotAssistantSendInput,
+  PivotAssistantSnapshot,
+  PivotAssistantSnapshotInput,
+  PivotConnectorsListInput,
+  PivotConnectorsListResult,
+  PivotComposioConnectorState,
+  PivotComposioDisconnectInput,
+  PivotComposioSaveKeyInput,
+  PivotComposioStartConnectInput,
+  PivotComposioStartConnectResult,
+  PivotComposioSyncInput,
+  PivotGoogleConnectorState,
+  PivotGoogleConnectTokenInput,
+  PivotGoogleDisconnectInput,
+  PivotGoogleSaveConfigInput,
+  PivotGoogleStartOAuthInput,
+  PivotGoogleStartOAuthResult,
+  PivotGoogleTestInput,
+  PivotGoogleTestResult,
+} from "./pivotAssistant.ts";
+@@ 691 0 816 bot
+  pivotAssistantSnapshot: "pivot.assistant.snapshot",
+@@ 691 0 817 bot
+  pivotAssistantSend: "pivot.assistant.send",
+@@ 691 0 818 bot
+  pivotAssistantResolveAction: "pivot.assistant.resolveAction",
+@@ 691 0 819 bot
+  pivotAssistantClear: "pivot.assistant.clear",
+@@ 691 0 820 bot
+  pivotConnectorsList: "pivot.connectors.list",
+@@ 691 0 821 bot
+  pivotGoogleSaveConfig: "pivot.connectors.google.saveConfig",
+@@ 691 0 822 bot
+  pivotGoogleStartOAuth: "pivot.connectors.google.startOAuth",
+@@ 691 0 823 bot
+  pivotGoogleConnectToken: "pivot.connectors.google.connectToken",
+@@ 691 0 824 bot
+  pivotGoogleTest: "pivot.connectors.google.test",
+@@ 691 0 825 bot
+  pivotGoogleDisconnect: "pivot.connectors.google.disconnect",
+@@ 691 0 826 bot
+  pivotComposioSaveKey: "pivot.connectors.composio.saveKey",
+@@ 691 0 827 bot
+  pivotComposioStartConnect: "pivot.connectors.composio.startConnect",
+@@ 691 0 828 bot
+  pivotComposioSync: "pivot.connectors.composio.sync",
+@@ 691 0 829 bot
+  pivotComposioDisconnect: "pivot.connectors.composio.disconnect",
+@@ 2574 0 845 bot
+const WsPivotAssistantSnapshotRpc = Rpc.make(WS_METHODS.pivotAssistantSnapshot, {
+  payload: PivotAssistantSnapshotInput,
+  success: PivotAssistantSnapshot,
+  error: Schema.Union([PivotAssistantError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotAssistantSendRpc = Rpc.make(WS_METHODS.pivotAssistantSend, {
+  payload: PivotAssistantSendInput,
+  success: PivotAssistantSnapshot,
+  error: Schema.Union([PivotAssistantError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotAssistantResolveActionRpc = Rpc.make(WS_METHODS.pivotAssistantResolveAction, {
+  payload: PivotAssistantResolveActionInput,
+  success: PivotAssistantSnapshot,
+  error: Schema.Union([PivotAssistantError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotAssistantClearRpc = Rpc.make(WS_METHODS.pivotAssistantClear, {
+  payload: PivotAssistantClearInput,
+  success: PivotAssistantSnapshot,
+  error: Schema.Union([PivotAssistantError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotConnectorsListRpc = Rpc.make(WS_METHODS.pivotConnectorsList, {
+  payload: PivotConnectorsListInput,
+  success: PivotConnectorsListResult,
+  error: Schema.Union([PivotAssistantError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotGoogleSaveConfigRpc = Rpc.make(WS_METHODS.pivotGoogleSaveConfig, {
+  payload: PivotGoogleSaveConfigInput,
+  success: PivotGoogleConnectorState,
+  error: Schema.Union([PivotAssistantError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotGoogleStartOAuthRpc = Rpc.make(WS_METHODS.pivotGoogleStartOAuth, {
+  payload: PivotGoogleStartOAuthInput,
+  success: PivotGoogleStartOAuthResult,
+  error: Schema.Union([PivotAssistantError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotGoogleConnectTokenRpc = Rpc.make(WS_METHODS.pivotGoogleConnectToken, {
+  payload: PivotGoogleConnectTokenInput,
+  success: PivotGoogleConnectorState,
+  error: Schema.Union([PivotAssistantError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotGoogleTestRpc = Rpc.make(WS_METHODS.pivotGoogleTest, {
+  payload: PivotGoogleTestInput,
+  success: PivotGoogleTestResult,
+  error: Schema.Union([PivotAssistantError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotGoogleDisconnectRpc = Rpc.make(WS_METHODS.pivotGoogleDisconnect, {
+  payload: PivotGoogleDisconnectInput,
+  success: PivotGoogleConnectorState,
+  error: Schema.Union([PivotAssistantError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotComposioSaveKeyRpc = Rpc.make(WS_METHODS.pivotComposioSaveKey, {
+  payload: PivotComposioSaveKeyInput,
+  success: PivotComposioConnectorState,
+  error: Schema.Union([PivotAssistantError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotComposioStartConnectRpc = Rpc.make(WS_METHODS.pivotComposioStartConnect, {
+  payload: PivotComposioStartConnectInput,
+  success: PivotComposioStartConnectResult,
+  error: Schema.Union([PivotAssistantError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotComposioSyncRpc = Rpc.make(WS_METHODS.pivotComposioSync, {
+  payload: PivotComposioSyncInput,
+  success: PivotComposioConnectorState,
+  error: Schema.Union([PivotAssistantError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotComposioDisconnectRpc = Rpc.make(WS_METHODS.pivotComposioDisconnect, {
+  payload: PivotComposioDisconnectInput,
+  success: PivotComposioConnectorState,
+  error: Schema.Union([PivotAssistantError, EnvironmentAuthorizationError]),
+});
+
+@@ 2942 0 887 bot
+  WsPivotAssistantSnapshotRpc,
+@@ 2942 0 888 bot
+  WsPivotAssistantSendRpc,
+@@ 2942 0 889 bot
+  WsPivotAssistantResolveActionRpc,
+@@ 2942 0 890 bot
+  WsPivotAssistantClearRpc,
+@@ 2942 0 891 bot
+  WsPivotConnectorsListRpc,
+@@ 2942 0 892 bot
+  WsPivotGoogleSaveConfigRpc,
+@@ 2942 0 893 bot
+  WsPivotGoogleStartOAuthRpc,
+@@ 2942 0 894 bot
+  WsPivotGoogleConnectTokenRpc,
+@@ 2942 0 895 bot
+  WsPivotGoogleTestRpc,
+@@ 2942 0 896 bot
+  WsPivotGoogleDisconnectRpc,
+@@ 2942 0 897 bot
+  WsPivotComposioSaveKeyRpc,
+@@ 2942 0 898 bot
+  WsPivotComposioStartConnectRpc,
+@@ 2942 0 899 bot
+  WsPivotComposioSyncRpc,
+@@ 2942 0 900 bot
+  WsPivotComposioDisconnectRpc,

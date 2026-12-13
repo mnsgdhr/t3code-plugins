@@ -1,0 +1,42 @@
+@@ 26 0 586 group-chat
+import { Route as ChatGroupChatRouteImport } from './routes/_chat.group-chat'
+@@ 133 0 599 group-chat
+const ChatGroupChatRoute = ChatGroupChatRouteImport.update({
+@@ 133 0 600 group-chat
+  id: '/group-chat',
+@@ 133 0 601 group-chat
+  path: '/group-chat',
+@@ 133 0 602 group-chat
+  getParentRoute: () => ChatRoute,
+@@ 133 0 603 group-chat
+} as any)
+@@ 311 0 616 group-chat
+  '/group-chat': typeof ChatGroupChatRoute
+@@ 358 0 621 group-chat
+  '/group-chat': typeof ChatGroupChatRoute
+@@ 408 0 626 group-chat
+  '/_chat/group-chat': typeof ChatGroupChatRoute
+@@ 459 0 631 group-chat
+    | '/group-chat'
+@@ 506 0 636 group-chat
+    | '/group-chat'
+@@ 555 0 641 group-chat
+    | '/_chat/group-chat'
+@@ 716 0 658 group-chat
+    '/_chat/group-chat': {
+@@ 716 0 659 group-chat
+      id: '/_chat/group-chat'
+@@ 716 0 660 group-chat
+      path: '/group-chat'
+@@ 716 0 661 group-chat
+      fullPath: '/group-chat'
+@@ 716 0 662 group-chat
+      preLoaderRoute: typeof ChatGroupChatRouteImport
+@@ 716 0 663 group-chat
+      parentRoute: typeof ChatRoute
+@@ 716 0 664 group-chat
+    }
+@@ 1010 0 681 group-chat
+  ChatGroupChatRoute: typeof ChatGroupChatRoute
+@@ 1023 0 686 group-chat
+  ChatGroupChatRoute: ChatGroupChatRoute,

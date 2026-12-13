@@ -1,0 +1,44 @@
+@@ 227 0 297 checklist
+import { LiveStepChecklistDock } from "./chat/LiveStepChecklistDock";
+@@ 466 0 301 checklist
+const EMPTY_PROJECTION_MESSAGES: ThreadStructure["messages"] = [];
+@@ 2738 0 308 checklist
+  const hasPendingOptimisticTurn = optimisticUserMessages.some(
+    (message) =>
+      message.inputIntent !== "queued_turn" &&
+      !serverProjection?.messages.some((committed) => committed.id === message.id),
+  );
+@@ 2772 0 309 checklist
+    hasPendingOptimisticTurn,
+@@ 2775 0 310 checklist
+    projectionMessages: serverProjection?.messages ?? EMPTY_PROJECTION_MESSAGES,
+@@ 2806 5 311 checklist
+  const pendingHandoff =
+    isWorking || hasPendingOptimisticTurn
+      ? null
+      : resolvePendingHandoff(
+          serverProjection,
+          pendingHandoffSelectionUsable ? pendingHandoffSelection : null,
+          providerStatuses,
+        );
+@@ 4072 0 317 checklist
+                    {!isDraftHeroState && serverProjection ? (
+                      <LiveStepChecklistDock
+                        environmentId={
+                          displayedThreadRef?.environmentId ?? activeThread.environmentId
+                        }
+                        threadKey={displayedTimelineKey}
+                        plans={serverProjection.plans}
+                        visibleTurnItems={serverProjection.visibleTurnItems}
+                        latestRunId={activeActivityRun?.runId ?? activeLatestRun?.runId ?? null}
+                        isWorking={isWorking}
+                        hasPendingNewUserMessage={hasPendingOptimisticTurn}
+                        activeTurnStartedAt={activeWorkStartedAt}
+                        providerStartingLabel={
+                          providerStartingRun?.providerStartingLabelMsg
+                            ? messages(providerStartingRun.providerStartingLabelMsg)
+                            : null
+                        }
+                        {...(activeWorkspaceRoot ? { workspaceRoot: activeWorkspaceRoot } : {})}
+                      />
+                    ) : null}

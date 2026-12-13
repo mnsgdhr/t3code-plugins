@@ -1,0 +1,64 @@
+# Install one plugin with a coding agent
+
+[Catalog](README.md) · [中文](#中文安装说明) · [Verification](docs/verification.md)
+
+## Scope
+
+Use a trusted development machine. Git, Node 22+ for the installer and Vite+ with the host’s pinned Node version are required. The tested pairing is Pivot Kit v0.1.0 and [upstream v0.1.14](https://github.com/pingdotgg/t3code/tree/c0eed7328db2609e5a535be704e90638aef1c111). A fresh host checkout also works when you already have a desktop app. Leave installed apps, other checkouts, live data, accounts and shell profiles untouched.
+
+## Agent checklist
+
+1. Read the requested plugin’s README. Explain its data access before running it. Only select the requested IDs. Do not enable accounts, network exposure, model downloads or OS permissions as part of installation.
+2. Use an empty parent directory for the two clones below. If either destination exists, choose unused paths or reuse an explicitly selected compatible checkout. Never reset user files. Inspect the installer and manifest before running commands.
+3. Preview and install. Replace `group-chat` with the requested ID. Multiple IDs can be separated by spaces.
+
+```sh
+git clone --branch v0.1.0 --depth 1 https://github.com/mnsgdhr/pivot-kit.git
+git clone --branch v0.1.14 --depth 1 -c core.autocrlf=false -c core.longpaths=true https://github.com/pingdotgg/t3code.git host
+node pivot-kit/kit.mjs list
+node pivot-kit/kit.mjs plan host group-chat
+node pivot-kit/kit.mjs install host group-chat
+node pivot-kit/kit.mjs status host
+git -C host status --short
+git -C host diff --check
+```
+
+4. Read the diff and new files. The status command checks installed hashes. The host and server must use the same selection. Start the isolated local development app only if requested.
+
+```sh
+cd host
+vp i --frozen-lockfile
+vp run dev
+```
+
+Open the pairing link locally. Keep it private. Never start against live userdata, set VITE_HTTP_URL or VITE_WS_URL, or stop a different server. For a build check without starting a server run `vp run build` in `host/apps/web` after installing dependencies. Return the host path, IDs, checks, entry point and removal command. Avoid real prompts and paid calls during setup.
+
+## Change or remove
+
+Stop the development process you started. From the parent of both clones use the same release and the same checkout. Each line is a separate example.
+
+```sh
+node pivot-kit/kit.mjs install host sidebar
+node pivot-kit/kit.mjs remove host sidebar
+node pivot-kit/kit.mjs status host
+node pivot-kit/kit.mjs remove host group-chat
+```
+
+`install` adds IDs. `set` replaces the selection. `plan` previews additions without writing. Keep `.pivot-kit.json` with the host changes until the last plugin is removed. Files are checked against the base or the last rendered hashes. A conflict stops installation before writes. Save local edits separately and use another fresh checkout if necessary. Prefer a fresh pair of clones for upgrades. No in-place migration from another release is promised.
+
+Removal restores managed source files. It does not erase databases, imported sessions, generated documents, model downloads, browser storage, access grants, dependencies or build output. Disconnect integrations and revoke permissions separately. Use a separate profile for each installation.
+
+## Permission guide
+
+- **History and context** — session-sync imports eligible histories automatically. sidebar permits scoped manual imports. memory can extract after runs, read skills and inject recalled content. devlog reads project activity and can export Markdown. Keep sensitive projects out of the test profile.
+- **Models** — smart-router can change provider selection and fall back to another account. Council can send context and attachments to several providers. Quota and billing follow your accounts.
+- **Actions** — bot can use connectors, dispatch tasks and invoke browser or desktop helpers. Start supervised. Some modes allow automatic actions. desktop-mcp exposes macOS desktop tools to MCP callers independently of bot. Only use trusted callers and accounts.
+- **Shared code** — server plugins that store state use a shared migration ledger. Shared types, storage helpers, routing utilities and drawing components can be installed without enabling their other plugins. Each plugin acts with host privileges. Review permissions before connecting a remote client.
+
+## 中文安装说明
+
+让 Agent 在空目录按上方命令克隆两个指定版本，替换插件 ID 即可。安装器只需要 Git 和 Node，运行宿主还需要 Vite+。第一次安装固定为上游 v0.1.14，已有应用无需卸载。保留 `.pivot-kit.json`，用同一版本的安装器增删插件。遇到本地修改冲突请另外建干净副本，切勿覆盖自己的改动。
+
+从 `host` 目录执行 `vp i --frozen-lockfile` 和 `vp run dev`，在本机打开终端打印的配对链接，不要分享链接。只需检查构建时，在安装依赖后从 `host/apps/web` 执行 `vp run build`。变更前先停掉自己启动的开发进程。移除插件仅还原源码，不删除导入历史、数据库、下载模型或外部授权。
+
+自动同步会导入会话，记忆会影响模型输入，路由和群聊可能调用多个模型。Bot 可以派发任务或执行操作，建议先用监督模式。桌面 MCP 会向调用方提供 macOS 桌面操作能力，务必限于可信环境。请逐个阅读插件说明。

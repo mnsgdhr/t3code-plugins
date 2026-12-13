@@ -1,0 +1,81 @@
+@@ 1 0 930 usage-alerts
+  EnvironmentId,
+@@ 2 0 931 usage-alerts
+  ProviderInstanceId,
+  ServerProvider,
+@@ 81 1 932 usage-alerts
+export interface LimitNoticeProviderAction {
+  readonly environmentId: EnvironmentId;
+  readonly instanceId: ProviderInstanceId;
+  readonly driver: ServerProvider["driver"];
+  readonly authRequired: boolean;
+}
+
+/** @public */
+export interface LimitNoticeItem {
+  readonly message: string;
+  readonly providerAction?: LimitNoticeProviderAction;
+}
+
+/** @public */
+export function collectLimitNoticeItems(
+@@ 84 1 933 usage-alerts
+): readonly LimitNoticeItem[] {
+@@ 87 1 934 usage-alerts
+  const notices = new Map<string, LimitNoticeItem>();
+  const addNotice = (item: LimitNoticeItem) => {
+    if (!notices.has(item.message)) {
+      notices.set(item.message, item);
+    }
+  };
+@@ 90 1 935 usage-alerts
+  for (const [environmentId, presentation] of presentations.entries()) {
+@@ 103 1 936 usage-alerts
+      if (notice) {
+        const supportsSetup =
+          provider.driver === "antigravity" ||
+          provider.setup?.canAuthenticate === true ||
+          provider.setup?.canInstall === true;
+        addNotice({
+          message: `${label(environmentLabel, name)}: ${notice}`,
+          ...(supportsSetup
+            ? {
+                providerAction: {
+                  environmentId,
+                  instanceId: provider.instanceId,
+                  driver: provider.driver,
+                  authRequired:
+                    provider.auth.status === "unauthenticated" ||
+                    limits?.unavailable?.reason === "unsupported",
+                },
+              }
+            : {}),
+        });
+      }
+@@ 107 1 937 usage-alerts
+        addNotice({ message: `${label(environmentLabel, source.label)}: ${source.error}` });
+@@ 109 2 938 usage-alerts
+        addNotice({
+          message: resolve(
+@@ 113 1 939 usage-alerts
+        });
+@@ 118 3 940 usage-alerts
+        addNotice({
+          message: resolve(
+            msg`${{ source: label(environmentLabel, source.label) }}: No accounts reported.`,
+          ),
+        });
+@@ 126 1 941 usage-alerts
+        addNotice({
+          message: `${label(environmentLabel, source.label)} · ${name}: ${notice}`,
+        });
+@@ 130 1 942 usage-alerts
+  return [...notices.values()];
+}
+
+/** @public */
+export function collectLimitNotices(
+  presentations: LimitPresentations,
+  resolve: M = mFallback,
+): readonly string[] {
+  return collectLimitNoticeItems(presentations, resolve).map((item) => item.message);

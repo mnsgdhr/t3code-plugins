@@ -1,0 +1,36 @@
+@@ 670 0 518 sidebar
+  deviceTreeRow?: boolean | undefined;
+@@ 1742 0 519 sidebar
+    const worktreePath = checkoutThread.worktreePath?.trim();
+    const worktreeBadge =
+      inFolder && worktreePath ? (
+        <SharedTooltipTrigger
+          side="top"
+          render={
+            <span
+              data-testid="sidebar-worktree-indicator"
+              className="inline-flex shrink-0 items-center text-info-foreground/80"
+            />
+          }
+          label={
+            <>
+              <T>
+                独立 Worktree 隔离工作区：<Var>{formatWorktreePathForDisplay(worktreePath)}</Var>
+              </T>
+            </>
+          }
+        >
+          <FolderGit2Icon aria-hidden className="size-3" />
+        </SharedTooltipTrigger>
+      ) : null;
+@@ 1750 0 520 sidebar
+          props.deviceTreeRow &&
+            "relative before:pointer-events-none before:absolute before:inset-y-0 before:left-2.5 before:w-px before:bg-sidebar-border/45 after:pointer-events-none after:absolute after:inset-y-0 after:left-5.5 after:w-px after:bg-sidebar-border/35",
+@@ 1773 1 521 sidebar
+                inFolder && (props.deviceTreeRow ? "ps-11" : "ps-9"),
+                props.deviceTreeRow &&
+                  props.variantAction === "unsettle" &&
+                  !props.isActive &&
+                  "opacity-70 hover:opacity-100",
+@@ 1806 0 522 sidebar
+            {worktreeBadge}

@@ -1,0 +1,13 @@
+@@ 301 0 300 memory
+import { useMergedPivotProviderSkills } from "./pivot/usePivotCentralSkills";
+@@ 3084 1 313 memory
+  const rawTimelineSkills = activeProviderStatus
+@@ 3087 0 314 memory
+  const timelineSkills = useMergedPivotProviderSkills({
+    environmentId,
+    projectId: activeProject ? String(activeProject.id) : null,
+    projectCwd: gitCwd ?? activeProject?.workspaceRoot ?? null,
+    providerSkills: rawTimelineSkills,
+  });
+@@ 4203 0 320 memory&!smart-router
+                                activeProjectWorkspaceRoot={activeProject?.workspaceRoot ?? null}

@@ -1,0 +1,15 @@
+@@ 294 0 401 memory
+import { useMergedPivotProviderSkills } from "../pivot/usePivotCentralSkills";
+@@ 481 0 402 memory
+  activeProjectWorkspaceRoot?: string | null;
+@@ 620 0 403 memory
+    activeProjectWorkspaceRoot = null,
+@@ 1108 1 405 memory
+  const rawSelectedProviderSkills = selectedProviderStatus
+@@ 1111 0 406 memory
+  const selectedProviderSkills = useMergedPivotProviderSkills({
+    environmentId,
+    projectId: activeProjectId ? String(activeProjectId) : null,
+    projectCwd: gitCwd ?? activeProjectWorkspaceRoot ?? null,
+    providerSkills: rawSelectedProviderSkills,
+  });

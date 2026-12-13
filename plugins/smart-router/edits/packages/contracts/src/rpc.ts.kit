@@ -1,0 +1,142 @@
+@@ 468 0 772 smart-router
+import {
+  PivotRouterDecisionRecord,
+  PivotRouterError,
+  PivotRouterEvalSummary,
+  PivotRouterEvalSummaryInput,
+  PivotRouterExportDatasetInput,
+  PivotRouterExportDatasetResult,
+  PivotRouterFeedbackInput,
+  PivotRouterLatestForThreadInput,
+  PivotRouterLoraVersion,
+  PivotRouterModelActionInput,
+  PivotRouterRollbackLoraInput,
+  PivotRouterRuntimeStatus,
+  PivotRouterShadowEvalInput,
+  PivotRouterShadowEvalRun,
+  PivotRouterStatusInput,
+  PivotRouterTestClassifyInput,
+  PivotRouterTestClassifyResult,
+  PivotRouterTrainLoraInput,
+} from "./pivotRouterEval.ts";
+@@ 691 0 777 smart-router
+  pivotRouterStatus: "pivot.router.status",
+@@ 691 0 778 smart-router
+  pivotRouterDownloadModel: "pivot.router.downloadModel",
+@@ 691 0 779 smart-router
+  pivotRouterStartRuntime: "pivot.router.startRuntime",
+@@ 691 0 780 smart-router
+  pivotRouterStopRuntime: "pivot.router.stopRuntime",
+@@ 691 0 781 smart-router
+  pivotRouterTestClassify: "pivot.router.testClassify",
+@@ 691 0 782 smart-router
+  pivotRouterEvalSummary: "pivot.router.evalSummary",
+@@ 691 0 783 smart-router
+  pivotRouterLatestForThread: "pivot.router.latestForThread",
+@@ 691 0 784 smart-router
+  pivotRouterSubmitFeedback: "pivot.router.submitFeedback",
+@@ 691 0 785 smart-router
+  pivotRouterRunShadowEval: "pivot.router.runShadowEval",
+@@ 691 0 786 smart-router
+  pivotRouterExportDataset: "pivot.router.exportDataset",
+@@ 691 0 787 smart-router
+  pivotRouterTrainLora: "pivot.router.trainLora",
+@@ 691 0 788 smart-router
+  pivotRouterRollbackLora: "pivot.router.rollbackLora",
+@@ 2574 0 842 smart-router
+const WsPivotRouterStatusRpc = Rpc.make(WS_METHODS.pivotRouterStatus, {
+  payload: PivotRouterStatusInput,
+  success: PivotRouterRuntimeStatus,
+  error: Schema.Union([PivotRouterError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotRouterDownloadModelRpc = Rpc.make(WS_METHODS.pivotRouterDownloadModel, {
+  payload: PivotRouterModelActionInput,
+  success: PivotRouterRuntimeStatus,
+  error: Schema.Union([PivotRouterError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotRouterStartRuntimeRpc = Rpc.make(WS_METHODS.pivotRouterStartRuntime, {
+  payload: PivotRouterModelActionInput,
+  success: PivotRouterRuntimeStatus,
+  error: Schema.Union([PivotRouterError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotRouterStopRuntimeRpc = Rpc.make(WS_METHODS.pivotRouterStopRuntime, {
+  payload: PivotRouterStatusInput,
+  success: PivotRouterRuntimeStatus,
+  error: Schema.Union([PivotRouterError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotRouterTestClassifyRpc = Rpc.make(WS_METHODS.pivotRouterTestClassify, {
+  payload: PivotRouterTestClassifyInput,
+  success: PivotRouterTestClassifyResult,
+  error: Schema.Union([PivotRouterError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotRouterEvalSummaryRpc = Rpc.make(WS_METHODS.pivotRouterEvalSummary, {
+  payload: PivotRouterEvalSummaryInput,
+  success: PivotRouterEvalSummary,
+  error: Schema.Union([PivotRouterError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotRouterLatestForThreadRpc = Rpc.make(WS_METHODS.pivotRouterLatestForThread, {
+  payload: PivotRouterLatestForThreadInput,
+  success: Schema.NullOr(PivotRouterDecisionRecord),
+  error: Schema.Union([PivotRouterError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotRouterSubmitFeedbackRpc = Rpc.make(WS_METHODS.pivotRouterSubmitFeedback, {
+  payload: PivotRouterFeedbackInput,
+  success: PivotRouterDecisionRecord,
+  error: Schema.Union([PivotRouterError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotRouterRunShadowEvalRpc = Rpc.make(WS_METHODS.pivotRouterRunShadowEval, {
+  payload: PivotRouterShadowEvalInput,
+  success: PivotRouterShadowEvalRun,
+  error: Schema.Union([PivotRouterError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotRouterExportDatasetRpc = Rpc.make(WS_METHODS.pivotRouterExportDataset, {
+  payload: PivotRouterExportDatasetInput,
+  success: PivotRouterExportDatasetResult,
+  error: Schema.Union([PivotRouterError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotRouterTrainLoraRpc = Rpc.make(WS_METHODS.pivotRouterTrainLora, {
+  payload: PivotRouterTrainLoraInput,
+  success: PivotRouterLoraVersion,
+  error: Schema.Union([PivotRouterError, EnvironmentAuthorizationError]),
+});
+
+@@ 2574 0 847 smart-router
+const WsPivotRouterRollbackLoraRpc = Rpc.make(WS_METHODS.pivotRouterRollbackLora, {
+  payload: PivotRouterRollbackLoraInput,
+  success: PivotRouterEvalSummary,
+  error: Schema.Union([PivotRouterError, EnvironmentAuthorizationError]),
+});
+@@ 2942 0 848 smart-router
+  WsPivotRouterStatusRpc,
+@@ 2942 0 849 smart-router
+  WsPivotRouterDownloadModelRpc,
+@@ 2942 0 850 smart-router
+  WsPivotRouterStartRuntimeRpc,
+@@ 2942 0 851 smart-router
+  WsPivotRouterStopRuntimeRpc,
+@@ 2942 0 852 smart-router
+  WsPivotRouterTestClassifyRpc,
+@@ 2942 0 853 smart-router
+  WsPivotRouterEvalSummaryRpc,
+@@ 2942 0 854 smart-router
+  WsPivotRouterLatestForThreadRpc,
+@@ 2942 0 855 smart-router
+  WsPivotRouterSubmitFeedbackRpc,
+@@ 2942 0 856 smart-router
+  WsPivotRouterRunShadowEvalRpc,
+@@ 2942 0 857 smart-router
+  WsPivotRouterExportDatasetRpc,
+@@ 2942 0 858 smart-router
+  WsPivotRouterTrainLoraRpc,
+@@ 2942 0 859 smart-router
+  WsPivotRouterRollbackLoraRpc,

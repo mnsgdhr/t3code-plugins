@@ -1,0 +1,42 @@
+@@ 26 0 587 code-hub
+import { Route as ChatCodeHubRouteImport } from './routes/_chat.code-hub'
+@@ 133 0 604 code-hub
+const ChatCodeHubRoute = ChatCodeHubRouteImport.update({
+@@ 133 0 605 code-hub
+  id: '/code-hub',
+@@ 133 0 606 code-hub
+  path: '/code-hub',
+@@ 133 0 607 code-hub
+  getParentRoute: () => ChatRoute,
+@@ 133 0 608 code-hub
+} as any)
+@@ 311 0 615 code-hub
+  '/code-hub': typeof ChatCodeHubRoute
+@@ 358 0 620 code-hub
+  '/code-hub': typeof ChatCodeHubRoute
+@@ 408 0 625 code-hub
+  '/_chat/code-hub': typeof ChatCodeHubRoute
+@@ 459 0 630 code-hub
+    | '/code-hub'
+@@ 506 0 635 code-hub
+    | '/code-hub'
+@@ 555 0 640 code-hub
+    | '/_chat/code-hub'
+@@ 716 0 665 code-hub
+    '/_chat/code-hub': {
+@@ 716 0 666 code-hub
+      id: '/_chat/code-hub'
+@@ 716 0 667 code-hub
+      path: '/code-hub'
+@@ 716 0 668 code-hub
+      fullPath: '/code-hub'
+@@ 716 0 669 code-hub
+      preLoaderRoute: typeof ChatCodeHubRouteImport
+@@ 716 0 670 code-hub
+      parentRoute: typeof ChatRoute
+@@ 716 0 671 code-hub
+    }
+@@ 1010 0 680 code-hub
+  ChatCodeHubRoute: typeof ChatCodeHubRoute
+@@ 1023 0 685 code-hub
+  ChatCodeHubRoute: ChatCodeHubRoute,

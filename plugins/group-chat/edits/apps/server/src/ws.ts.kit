@@ -1,0 +1,30 @@
+@@ 148 0 199 group-chat
+import * as PivotGroupChat from "./pivot/PivotGroupChatService.ts";
+@@ 1606 0 207 group-chat
+      const pivotGroupChat = yield* PivotGroupChat.PivotGroupChatService;
+@@ 2575 0 270 group-chat
+        [WS_METHODS.pivotGroupChatList]: () => pivotGroupChat.listChats(),
+@@ 2575 0 271 group-chat
+        [WS_METHODS.pivotGroupChatSubscribeList]: () => pivotGroupChat.subscribeList(),
+@@ 2575 0 272 group-chat
+        [WS_METHODS.pivotGroupChatGet]: (input) => pivotGroupChat.getChat(input),
+@@ 2575 0 273 group-chat
+        [WS_METHODS.pivotGroupChatSubscribe]: (input) => pivotGroupChat.subscribeChat(input),
+@@ 2575 0 274 group-chat
+        [WS_METHODS.pivotGroupChatCreate]: (input) => pivotGroupChat.createChat(input),
+@@ 2575 0 275 group-chat
+        [WS_METHODS.pivotGroupChatStart]: (input) => pivotGroupChat.startChat(input),
+@@ 2575 0 276 group-chat
+        [WS_METHODS.pivotGroupChatPause]: (input) => pivotGroupChat.pauseChat(input),
+@@ 2575 0 277 group-chat
+        [WS_METHODS.pivotGroupChatResume]: (input) => pivotGroupChat.resumeChat(input),
+@@ 2575 0 278 group-chat
+        [WS_METHODS.pivotGroupChatStopAndReport]: (input) => pivotGroupChat.stopAndReport(input),
+@@ 2575 0 279 group-chat
+        [WS_METHODS.pivotGroupChatInterject]: (input) => pivotGroupChat.interject(input),
+@@ 2575 0 280 group-chat
+        [WS_METHODS.pivotGroupChatRename]: (input) => pivotGroupChat.renameChat(input),
+@@ 2575 0 281 group-chat
+        [WS_METHODS.pivotGroupChatDelete]: (input) => pivotGroupChat.deleteChat(input),
+@@ 4086 0 288 group-chat
+    const pivotGroupChat = yield* PivotGroupChat.PivotGroupChatService;

@@ -1,0 +1,37 @@
+@@ 90 0 85 memory
+import { PivotMemorySkillService } from "../pivot/PivotMemorySkillService.ts";
+@@ 438 0 86 memory
+    const maybeMemorySkill = yield* Effect.serviceOption(PivotMemorySkillService);
+@@ 1409 2 87 memory
+      // Inject Pivot unified memory & on-demand central skills before dispatching to any provider.
+      const baseUserText =
+@@ 1414 0 88 memory
+      const shouldInjectPivotContext =
+        Option.isSome(maybeMemorySkill) &&
+        !slashCommand &&
+        !goalCommand &&
+        !isProviderCommand(providerMessage) &&
+        providerMessage.createdBy === "user";
+      const isFirstTurnInProviderThread = projection.providerTurns.every(
+        (turn) => turn.providerThreadId !== providerThread.id,
+      );
+      const pivotInjection = shouldInjectPivotContext
+        ? yield* maybeMemorySkill.value
+            .buildTurnInjection({
+              projectId: projection.thread.projectId,
+              projectCwd: resolvedRuntimePolicy.cwd,
+              threadId: projection.thread.id,
+              userMessageText: providerMessage.text,
+              isFirstTurnInProviderThread,
+            })
+            .pipe(
+              Effect.orElseSucceed(() => ({
+                prefix: "",
+                recalledMemoryIds: [],
+                injectedSkillNames: [],
+              })),
+            )
+        : { prefix: "", recalledMemoryIds: [], injectedSkillNames: [] };
+      // Part of the user text, so every way a turn starts carries it, after the user's own words.
+      const userText =
+        pivotInjection.prefix === "" ? baseUserText : `${pivotInjection.prefix}\n\n${baseUserText}`;

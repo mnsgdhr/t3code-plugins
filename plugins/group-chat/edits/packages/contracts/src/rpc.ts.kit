@@ -1,0 +1,136 @@
+@@ 468 0 776 group-chat
+import {
+  PivotGroupChatActionInput,
+  PivotGroupChatCreateInput,
+  PivotGroupChatDeleteResult,
+  PivotGroupChatError,
+  PivotGroupChatGetInput,
+  PivotGroupChatInterjectInput,
+  PivotGroupChatListInput,
+  PivotGroupChatListResult,
+  PivotGroupChatRenameInput,
+  PivotGroupChatSnapshot,
+} from "./pivotGroupChat.ts";
+@@ 691 0 830 group-chat
+  pivotGroupChatList: "pivot.groupChat.list",
+@@ 691 0 831 group-chat
+  pivotGroupChatSubscribeList: "pivot.groupChat.subscribeList",
+@@ 691 0 832 group-chat
+  pivotGroupChatGet: "pivot.groupChat.get",
+@@ 691 0 833 group-chat
+  pivotGroupChatSubscribe: "pivot.groupChat.subscribe",
+@@ 691 0 834 group-chat
+  pivotGroupChatCreate: "pivot.groupChat.create",
+@@ 691 0 835 group-chat
+  pivotGroupChatStart: "pivot.groupChat.start",
+@@ 691 0 836 group-chat
+  pivotGroupChatPause: "pivot.groupChat.pause",
+@@ 691 0 837 group-chat
+  pivotGroupChatResume: "pivot.groupChat.resume",
+@@ 691 0 838 group-chat
+  pivotGroupChatStopAndReport: "pivot.groupChat.stopAndReport",
+@@ 691 0 839 group-chat
+  pivotGroupChatInterject: "pivot.groupChat.interject",
+@@ 691 0 840 group-chat
+  pivotGroupChatRename: "pivot.groupChat.rename",
+@@ 691 0 841 group-chat
+  pivotGroupChatDelete: "pivot.groupChat.delete",
+@@ 2574 0 846 group-chat
+const WsPivotGroupChatListRpc = Rpc.make(WS_METHODS.pivotGroupChatList, {
+  payload: PivotGroupChatListInput,
+  success: PivotGroupChatListResult,
+  error: Schema.Union([PivotGroupChatError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotGroupChatSubscribeListRpc = Rpc.make(WS_METHODS.pivotGroupChatSubscribeList, {
+  payload: PivotGroupChatListInput,
+  success: PivotGroupChatListResult,
+  error: Schema.Union([PivotGroupChatError, EnvironmentAuthorizationError]),
+  stream: true,
+});
+
+const WsPivotGroupChatGetRpc = Rpc.make(WS_METHODS.pivotGroupChatGet, {
+  payload: PivotGroupChatGetInput,
+  success: PivotGroupChatSnapshot,
+  error: Schema.Union([PivotGroupChatError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotGroupChatSubscribeRpc = Rpc.make(WS_METHODS.pivotGroupChatSubscribe, {
+  payload: PivotGroupChatGetInput,
+  success: PivotGroupChatSnapshot,
+  error: Schema.Union([PivotGroupChatError, EnvironmentAuthorizationError]),
+  stream: true,
+});
+
+const WsPivotGroupChatCreateRpc = Rpc.make(WS_METHODS.pivotGroupChatCreate, {
+  payload: PivotGroupChatCreateInput,
+  success: PivotGroupChatSnapshot,
+  error: Schema.Union([PivotGroupChatError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotGroupChatStartRpc = Rpc.make(WS_METHODS.pivotGroupChatStart, {
+  payload: PivotGroupChatActionInput,
+  success: PivotGroupChatSnapshot,
+  error: Schema.Union([PivotGroupChatError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotGroupChatPauseRpc = Rpc.make(WS_METHODS.pivotGroupChatPause, {
+  payload: PivotGroupChatActionInput,
+  success: PivotGroupChatSnapshot,
+  error: Schema.Union([PivotGroupChatError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotGroupChatResumeRpc = Rpc.make(WS_METHODS.pivotGroupChatResume, {
+  payload: PivotGroupChatActionInput,
+  success: PivotGroupChatSnapshot,
+  error: Schema.Union([PivotGroupChatError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotGroupChatStopAndReportRpc = Rpc.make(WS_METHODS.pivotGroupChatStopAndReport, {
+  payload: PivotGroupChatActionInput,
+  success: PivotGroupChatSnapshot,
+  error: Schema.Union([PivotGroupChatError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotGroupChatInterjectRpc = Rpc.make(WS_METHODS.pivotGroupChatInterject, {
+  payload: PivotGroupChatInterjectInput,
+  success: PivotGroupChatSnapshot,
+  error: Schema.Union([PivotGroupChatError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotGroupChatRenameRpc = Rpc.make(WS_METHODS.pivotGroupChatRename, {
+  payload: PivotGroupChatRenameInput,
+  success: PivotGroupChatSnapshot,
+  error: Schema.Union([PivotGroupChatError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotGroupChatDeleteRpc = Rpc.make(WS_METHODS.pivotGroupChatDelete, {
+  payload: PivotGroupChatActionInput,
+  success: PivotGroupChatDeleteResult,
+  error: Schema.Union([PivotGroupChatError, EnvironmentAuthorizationError]),
+});
+
+@@ 2942 0 901 group-chat
+  WsPivotGroupChatListRpc,
+@@ 2942 0 902 group-chat
+  WsPivotGroupChatSubscribeListRpc,
+@@ 2942 0 903 group-chat
+  WsPivotGroupChatGetRpc,
+@@ 2942 0 904 group-chat
+  WsPivotGroupChatSubscribeRpc,
+@@ 2942 0 905 group-chat
+  WsPivotGroupChatCreateRpc,
+@@ 2942 0 906 group-chat
+  WsPivotGroupChatStartRpc,
+@@ 2942 0 907 group-chat
+  WsPivotGroupChatPauseRpc,
+@@ 2942 0 908 group-chat
+  WsPivotGroupChatResumeRpc,
+@@ 2942 0 909 group-chat
+  WsPivotGroupChatStopAndReportRpc,
+@@ 2942 0 910 group-chat
+  WsPivotGroupChatInterjectRpc,
+@@ 2942 0 911 group-chat
+  WsPivotGroupChatRenameRpc,
+@@ 2942 0 912 group-chat
+  WsPivotGroupChatDeleteRpc,

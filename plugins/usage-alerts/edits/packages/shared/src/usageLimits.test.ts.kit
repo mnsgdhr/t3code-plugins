@@ -1,0 +1,79 @@
+@@ 23 0 928 usage-alerts
+import { collectLimitNoticeItems } from "./usageLimitsCopy.ts";
+@@ 1073 0 929 usage-alerts
+
+describe("external usage settings", () => {
+  it("attaches provider setup actions to provider limit notices but not source notices", () => {
+    const checkedAt = "2026-09-03T11:00:00.000Z";
+    const envId = EnvironmentId.make("a");
+    const antigravitySignIn = provider({
+      instanceId: ProviderInstanceId.make("antigravity"),
+      driver: ProviderDriverKind.make("antigravity"),
+      displayName: "Antigravity",
+      auth: { status: "unknown" },
+      usageLimits: {
+        checkedAt,
+        windows: [],
+        unavailable: {
+          reason: "unsupported",
+          message: "Sign in with Google to see Antigravity limits.",
+        },
+      },
+    });
+    const antigravityFailed = provider({
+      instanceId: ProviderInstanceId.make("antigravity-2"),
+      driver: ProviderDriverKind.make("antigravity"),
+      displayName: "Antigravity 2",
+      auth: { status: "authenticated" },
+      usageLimits: {
+        checkedAt,
+        windows: [],
+        unavailable: { reason: "probeFailed" },
+      },
+    });
+    const presentations = new Map([
+      [
+        envId,
+        {
+          entry: { target: { label: "Host" } },
+          serverConfig: {
+            providers: [antigravitySignIn, antigravityFailed],
+            usageLimitSources: [
+              {
+                id: UsageLimitSourceId.make("hub"),
+                kind: "cliproxy" as const,
+                label: "hub",
+                checkedAt,
+                accounts: [],
+                error: "Hub unreachable.",
+              },
+            ],
+          },
+        },
+      ],
+    ]);
+    expect(collectLimitNoticeItems(presentations)).toEqual([
+      {
+        message: "Antigravity: Sign in with Google to see Antigravity limits.",
+        providerAction: {
+          environmentId: envId,
+          instanceId: ProviderInstanceId.make("antigravity"),
+          driver: ProviderDriverKind.make("antigravity"),
+          authRequired: true,
+        },
+      },
+      {
+        message: "Antigravity 2: Could not read limits.",
+        providerAction: {
+          environmentId: envId,
+          instanceId: ProviderInstanceId.make("antigravity-2"),
+          driver: ProviderDriverKind.make("antigravity"),
+          authRequired: false,
+        },
+      },
+      {
+        message: "hub: Hub unreachable.",
+      },
+    ]);
+  });
+});

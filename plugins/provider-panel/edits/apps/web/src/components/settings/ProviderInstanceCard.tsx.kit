@@ -1,0 +1,24 @@
+@@ 5 0 464 provider-panel
+  ChevronRightIcon,
+@@ 916 1 465 provider-panel
+    instance.displayName?.trim() ||
+    (instance.driver === "smartRouter" ? gt`智能路由` : driverOption?.label) ||
+    String(instance.driver);
+@@ 1231 1 466 provider-panel
+            aria-expanded={selected}
+          />
+          <ChevronRightIcon
+            aria-hidden
+            className={cn(
+              "mt-0.5 size-4 shrink-0 text-muted-foreground transition-transform duration-150 motion-reduce:transition-none",
+              selected && "rotate-90",
+            )}
+@@ 1513 0 467 provider-panel
+      ) : runtime ? (
+        <div
+          inert={readOnly}
+          aria-disabled={readOnly || undefined}
+          className={readOnly ? "opacity-50 select-none" : undefined}
+        >
+          {runtime}
+        </div>

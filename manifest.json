@@ -1,0 +1,981 @@
+{
+  "base": "c0eed7328db2609e5a535be704e90638aef1c111",
+  "plugins": [
+    "smart-router",
+    "devlog",
+    "memory",
+    "bot",
+    "group-chat",
+    "sidebar",
+    "session-sync",
+    "code-hub",
+    "whiteboard",
+    "checklist",
+    "provider-panel",
+    "usage-alerts",
+    "session-recovery",
+    "desktop-mcp"
+  ],
+  "files": {
+    "apps/server/src/auth/RpcAuthorization.ts": {
+      "edits": [
+        "plugins/smart-router/edits/apps/server/src/auth/RpcAuthorization.ts.kit",
+        "plugins/devlog/edits/apps/server/src/auth/RpcAuthorization.ts.kit",
+        "plugins/memory/edits/apps/server/src/auth/RpcAuthorization.ts.kit",
+        "plugins/bot/edits/apps/server/src/auth/RpcAuthorization.ts.kit",
+        "plugins/group-chat/edits/apps/server/src/auth/RpcAuthorization.ts.kit"
+      ]
+    },
+    "apps/server/src/mcp/McpHttpServer.ts": {
+      "edits": [
+        "plugins/desktop-mcp/edits/apps/server/src/mcp/McpHttpServer.ts.kit"
+      ]
+    },
+    "apps/server/src/mcp/toolkits/computer/handlers.ts": {
+      "when": "desktop-mcp",
+      "source": "plugins/desktop-mcp/files/apps/server/src/mcp/toolkits/computer/handlers.ts"
+    },
+    "apps/server/src/mcp/toolkits/computer/tools.ts": {
+      "when": "desktop-mcp",
+      "source": "plugins/desktop-mcp/files/apps/server/src/mcp/toolkits/computer/tools.ts"
+    },
+    "apps/server/src/observability/RpcInstrumentation.ts": {
+      "edits": [
+        "plugins/smart-router/edits/apps/server/src/observability/RpcInstrumentation.ts.kit",
+        "plugins/devlog/edits/apps/server/src/observability/RpcInstrumentation.ts.kit",
+        "plugins/memory/edits/apps/server/src/observability/RpcInstrumentation.ts.kit",
+        "plugins/bot/edits/apps/server/src/observability/RpcInstrumentation.ts.kit",
+        "plugins/group-chat/edits/apps/server/src/observability/RpcInstrumentation.ts.kit"
+      ]
+    },
+    "apps/server/src/orchestration-v2/ProviderTurnStartService.ts": {
+      "edits": [
+        "plugins/memory/edits/apps/server/src/orchestration-v2/ProviderTurnStartService.ts.kit"
+      ]
+    },
+    "apps/server/src/orchestration-v2/ThreadManagementService.ts": {
+      "edits": [
+        "plugins/smart-router/edits/apps/server/src/orchestration-v2/ThreadManagementService.ts.kit"
+      ]
+    },
+    "apps/server/src/persistence/Sqlite.ts": {
+      "edits": [
+        "plugins/_shared/edits/apps/server/src/persistence/Sqlite.ts.kit"
+      ]
+    },
+    "apps/server/src/pivot/LocalLlmClient.ts": {
+      "when": "smart-router|memory|bot|devlog",
+      "source": "plugins/_shared/files/apps/server/src/pivot/LocalLlmClient.ts"
+    },
+    "apps/server/src/pivot/LocalRouterClassifier.test.ts": {
+      "when": "smart-router",
+      "source": "plugins/smart-router/files/apps/server/src/pivot/LocalRouterClassifier.test.ts"
+    },
+    "apps/server/src/pivot/LocalRouterClassifier.ts": {
+      "when": "smart-router|memory|bot",
+      "source": "plugins/_shared/files/apps/server/src/pivot/LocalRouterClassifier.ts"
+    },
+    "apps/server/src/pivot/LocalRouterRuntimeService.ts": {
+      "when": "smart-router|memory|bot|devlog",
+      "source": "plugins/_shared/files/apps/server/src/pivot/LocalRouterRuntimeService.ts"
+    },
+    "apps/server/src/pivot/ModelRoutingEngine.ts": {
+      "when": "smart-router|memory|bot",
+      "source": "plugins/_shared/files/apps/server/src/pivot/ModelRoutingEngine.ts"
+    },
+    "apps/server/src/pivot/PivotAssistantConnectors.ts": {
+      "when": "bot",
+      "source": "plugins/bot/files/apps/server/src/pivot/PivotAssistantConnectors.ts"
+    },
+    "apps/server/src/pivot/PivotAssistantExecutor.ts": {
+      "when": "bot",
+      "source": "plugins/bot/files/apps/server/src/pivot/PivotAssistantExecutor.ts"
+    },
+    "apps/server/src/pivot/PivotAssistantHttp.ts": {
+      "when": "bot|group-chat|desktop-mcp",
+      "source": "plugins/_shared/files/apps/server/src/pivot/PivotAssistantHttp.ts"
+    },
+    "apps/server/src/pivot/PivotAssistantPlanner.ts": {
+      "when": "bot",
+      "source": "plugins/bot/files/apps/server/src/pivot/PivotAssistantPlanner.ts"
+    },
+    "apps/server/src/pivot/PivotAssistantService.test.ts": {
+      "when": "bot",
+      "source": "plugins/bot/files/apps/server/src/pivot/PivotAssistantService.test.ts"
+    },
+    "apps/server/src/pivot/PivotAssistantService.ts": {
+      "when": "bot",
+      "source": "plugins/bot/files/apps/server/src/pivot/PivotAssistantService.ts"
+    },
+    "apps/server/src/pivot/PivotAssistantStore.ts": {
+      "when": "bot",
+      "source": "plugins/bot/files/apps/server/src/pivot/PivotAssistantStore.ts"
+    },
+    "apps/server/src/pivot/PivotBrowserControlService.test.ts": {
+      "when": "bot",
+      "source": "plugins/bot/files/apps/server/src/pivot/PivotBrowserControlService.test.ts"
+    },
+    "apps/server/src/pivot/PivotBrowserControlService.ts": {
+      "when": "bot",
+      "source": "plugins/bot/files/apps/server/src/pivot/PivotBrowserControlService.ts"
+    },
+    "apps/server/src/pivot/PivotComposioClient.ts": {
+      "when": "bot",
+      "source": "plugins/bot/files/apps/server/src/pivot/PivotComposioClient.ts"
+    },
+    "apps/server/src/pivot/PivotComputerUseService.test.ts": {
+      "when": "bot|desktop-mcp",
+      "source": "plugins/_shared/files/apps/server/src/pivot/PivotComputerUseService.test.ts"
+    },
+    "apps/server/src/pivot/PivotComputerUseService.ts": {
+      "when": "bot|desktop-mcp",
+      "source": "plugins/_shared/files/apps/server/src/pivot/PivotComputerUseService.ts"
+    },
+    "apps/server/src/pivot/PivotConnectorStore.ts": {
+      "when": "bot",
+      "source": "plugins/bot/files/apps/server/src/pivot/PivotConnectorStore.ts"
+    },
+    "apps/server/src/pivot/PivotGoogleClient.ts": {
+      "when": "bot",
+      "source": "plugins/bot/files/apps/server/src/pivot/PivotGoogleClient.ts"
+    },
+    "apps/server/src/pivot/PivotGroupChatPrompts.ts": {
+      "when": "group-chat",
+      "source": "plugins/group-chat/files/apps/server/src/pivot/PivotGroupChatPrompts.ts"
+    },
+    "apps/server/src/pivot/PivotGroupChatRunner.ts": {
+      "when": "group-chat",
+      "source": "plugins/group-chat/files/apps/server/src/pivot/PivotGroupChatRunner.ts"
+    },
+    "apps/server/src/pivot/PivotGroupChatService.test.ts": {
+      "when": "group-chat",
+      "source": "plugins/group-chat/files/apps/server/src/pivot/PivotGroupChatService.test.ts"
+    },
+    "apps/server/src/pivot/GroupAttachments.ts": {
+      "when": "group-chat",
+      "source": "plugins/group-chat/files/apps/server/src/pivot/GroupAttachments.ts"
+    },
+    "apps/server/src/pivot/PivotGroupChatService.ts": {
+      "when": "group-chat",
+      "source": "plugins/group-chat/files/apps/server/src/pivot/PivotGroupChatService.ts"
+    },
+    "apps/server/src/pivot/PivotGroupChatStore.ts": {
+      "when": "group-chat",
+      "source": "plugins/group-chat/files/apps/server/src/pivot/PivotGroupChatStore.ts"
+    },
+    "apps/server/src/pivot/PivotMemoryCurator.ts": {
+      "when": "memory",
+      "source": "plugins/memory/files/apps/server/src/pivot/PivotMemoryCurator.ts"
+    },
+    "apps/server/src/pivot/PivotMemoryExtractorReactor.ts": {
+      "when": "memory",
+      "source": "plugins/memory/files/apps/server/src/pivot/PivotMemoryExtractorReactor.ts"
+    },
+    "apps/server/src/pivot/PivotMemorySkillHeuristics.ts": {
+      "when": "memory",
+      "source": "plugins/memory/files/apps/server/src/pivot/PivotMemorySkillHeuristics.ts"
+    },
+    "apps/server/src/pivot/PivotMemorySkillService.test.ts": {
+      "when": "memory",
+      "source": "plugins/memory/files/apps/server/src/pivot/PivotMemorySkillService.test.ts"
+    },
+    "apps/server/src/pivot/PivotMemorySkillService.ts": {
+      "when": "memory",
+      "source": "plugins/memory/files/apps/server/src/pivot/PivotMemorySkillService.ts"
+    },
+    "apps/server/src/pivot/PivotMemorySkillStore.ts": {
+      "when": "devlog|memory",
+      "source": "plugins/_shared/files/apps/server/src/pivot/PivotMemorySkillStore.ts"
+    },
+    "apps/server/src/pivot/PivotSchemaMigrations.test.ts": {
+      "when": "smart-router|devlog|memory|bot|group-chat",
+      "source": "plugins/_shared/files/apps/server/src/pivot/PivotSchemaMigrations.test.ts"
+    },
+    "apps/server/src/pivot/PivotSchemaMigrations.ts": {
+      "when": "smart-router|devlog|memory|bot|group-chat",
+      "source": "plugins/_shared/files/apps/server/src/pivot/PivotSchemaMigrations.ts"
+    },
+    "apps/server/src/pivot/PivotSkillRegistry.ts": {
+      "when": "memory",
+      "source": "plugins/memory/files/apps/server/src/pivot/PivotSkillRegistry.ts"
+    },
+    "apps/server/src/pivot/PivotTurnContextInjector.ts": {
+      "when": "memory",
+      "source": "plugins/memory/files/apps/server/src/pivot/PivotTurnContextInjector.ts"
+    },
+    "apps/server/src/pivot/ProjectDevlogService.test.ts": {
+      "when": "devlog&memory",
+      "source": "plugins/_shared/files/apps/server/src/pivot/ProjectDevlogService.test.ts"
+    },
+    "apps/server/src/pivot/ProjectDevlogService.ts": {
+      "when": "devlog|memory",
+      "source": "plugins/_shared/files/apps/server/src/pivot/ProjectDevlogService.ts"
+    },
+    "apps/server/src/pivot/ProjectDevlogStore.ts": {
+      "when": "devlog|memory",
+      "source": "plugins/_shared/files/apps/server/src/pivot/ProjectDevlogStore.ts"
+    },
+    "apps/server/src/pivot/ProjectLogMaterializer.ts": {
+      "when": "devlog|memory",
+      "source": "plugins/_shared/files/apps/server/src/pivot/ProjectLogMaterializer.ts"
+    },
+    "apps/server/src/pivot/RouterEvalService.test.ts": {
+      "when": "smart-router",
+      "source": "plugins/smart-router/files/apps/server/src/pivot/RouterEvalService.test.ts"
+    },
+    "apps/server/src/pivot/RouterEvalService.ts": {
+      "when": "smart-router|memory|bot",
+      "source": "plugins/_shared/files/apps/server/src/pivot/RouterEvalService.ts"
+    },
+    "apps/server/src/pivot/RouterEvalStore.ts": {
+      "when": "smart-router|memory|bot",
+      "source": "plugins/_shared/files/apps/server/src/pivot/RouterEvalStore.ts"
+    },
+    "apps/server/src/pivot/SmartRouterFailoverReactor.ts": {
+      "when": "smart-router",
+      "source": "plugins/smart-router/files/apps/server/src/pivot/SmartRouterFailoverReactor.ts"
+    },
+    "apps/server/src/pivot/SmartRouterQuotaFailover.test.ts": {
+      "when": "smart-router",
+      "source": "plugins/smart-router/files/apps/server/src/pivot/SmartRouterQuotaFailover.test.ts"
+    },
+    "apps/server/src/pivot/SmartRouterQuotaTracker.ts": {
+      "when": "smart-router|devlog|memory|bot|group-chat",
+      "source": "plugins/_shared/files/apps/server/src/pivot/SmartRouterQuotaTracker.ts"
+    },
+    "apps/server/src/pivot/SmartRouterResolver.ts": {
+      "when": "smart-router|memory|bot",
+      "source": "plugins/_shared/files/apps/server/src/pivot/SmartRouterResolver.ts"
+    },
+    "apps/server/src/pivot/migrations/001_PivotWarRoom.ts": {
+      "when": "smart-router|devlog|memory|bot|group-chat",
+      "source": "plugins/_shared/files/apps/server/src/pivot/migrations/001_PivotWarRoom.ts"
+    },
+    "apps/server/src/pivot/migrations/002_PivotRouterEval.ts": {
+      "when": "smart-router|devlog|memory|bot|group-chat",
+      "source": "plugins/_shared/files/apps/server/src/pivot/migrations/002_PivotRouterEval.ts"
+    },
+    "apps/server/src/pivot/migrations/003_PivotDevlog.ts": {
+      "when": "smart-router|devlog|memory|bot|group-chat",
+      "source": "plugins/_shared/files/apps/server/src/pivot/migrations/003_PivotDevlog.ts"
+    },
+    "apps/server/src/pivot/migrations/004_PivotMemorySkills.ts": {
+      "when": "smart-router|devlog|memory|bot|group-chat",
+      "source": "plugins/_shared/files/apps/server/src/pivot/migrations/004_PivotMemorySkills.ts"
+    },
+    "apps/server/src/pivot/migrations/005_PivotMemoryVault.ts": {
+      "when": "smart-router|devlog|memory|bot|group-chat",
+      "source": "plugins/_shared/files/apps/server/src/pivot/migrations/005_PivotMemoryVault.ts"
+    },
+    "apps/server/src/pivot/migrations/006_PivotMemoryCurator.ts": {
+      "when": "smart-router|devlog|memory|bot|group-chat",
+      "source": "plugins/_shared/files/apps/server/src/pivot/migrations/006_PivotMemoryCurator.ts"
+    },
+    "apps/server/src/pivot/migrations/007_PivotGroupChat.ts": {
+      "when": "smart-router|devlog|memory|bot|group-chat",
+      "source": "plugins/_shared/files/apps/server/src/pivot/migrations/007_PivotGroupChat.ts"
+    },
+    "apps/server/src/pivot/migrations/008_PivotGroupChatAttachments.ts": {
+      "when": "smart-router|devlog|memory|bot|group-chat",
+      "source": "plugins/_shared/files/apps/server/src/pivot/migrations/008_PivotGroupChatAttachments.ts"
+    },
+    "apps/server/src/pivot/pivotScreenshots.ts": {
+      "when": "bot|desktop-mcp",
+      "source": "plugins/_shared/files/apps/server/src/pivot/pivotScreenshots.ts"
+    },
+    "apps/server/src/pivot/textSimilarity.ts": {
+      "when": "smart-router|memory|bot|devlog",
+      "source": "plugins/_shared/files/apps/server/src/pivot/textSimilarity.ts"
+    },
+    "apps/server/src/policy/managedProviders.ts": {
+      "edits": [
+        "plugins/smart-router/edits/apps/server/src/policy/managedProviders.ts.kit"
+      ]
+    },
+    "apps/server/src/project/AgentSessionImporter.test.ts": {
+      "edits": [
+        "plugins/_shared/edits/apps/server/src/project/AgentSessionImporter.test.ts.kit"
+      ]
+    },
+    "apps/server/src/project/AgentSessionImporter.ts": {
+      "edits": [
+        "plugins/_shared/edits/apps/server/src/project/AgentSessionImporter.ts.kit"
+      ]
+    },
+    "apps/server/src/project/AgentSessionScanner.test.ts": {
+      "edits": [
+        "plugins/_shared/edits/apps/server/src/project/AgentSessionScanner.test.ts.kit"
+      ]
+    },
+    "apps/server/src/project/AgentSessionScanner.ts": {
+      "edits": [
+        "plugins/_shared/edits/apps/server/src/project/AgentSessionScanner.ts.kit"
+      ]
+    },
+    "apps/server/src/provider/AgentContextBudget.test.ts": {
+      "edits": [
+        "plugins/desktop-mcp/edits/apps/server/src/provider/AgentContextBudget.test.ts.kit"
+      ]
+    },
+    "apps/server/src/provider/Drivers/SmartRouterDriver.ts": {
+      "when": "smart-router",
+      "source": "plugins/smart-router/files/apps/server/src/provider/Drivers/SmartRouterDriver.ts"
+    },
+    "apps/server/src/provider/agentContextBudget.json": {
+      "edits": [
+        "plugins/desktop-mcp/edits/apps/server/src/provider/agentContextBudget.json.kit"
+      ]
+    },
+    "apps/server/src/provider/builtInDrivers.ts": {
+      "edits": [
+        "plugins/smart-router/edits/apps/server/src/provider/builtInDrivers.ts.kit"
+      ]
+    },
+    "apps/server/src/server.ts": {
+      "edits": [
+        "plugins/_shared/edits/apps/server/src/server.ts.kit",
+        "plugins/memory/edits/apps/server/src/server.ts.kit",
+        "plugins/smart-router/edits/apps/server/src/server.ts.kit",
+        "plugins/bot/edits/apps/server/src/server.ts.kit",
+        "plugins/group-chat/edits/apps/server/src/server.ts.kit"
+      ]
+    },
+    "apps/server/src/textGeneration/CodexTextGeneration.test.ts": {
+      "edits": [
+        "plugins/_shared/edits/apps/server/src/textGeneration/CodexTextGeneration.test.ts.kit"
+      ]
+    },
+    "apps/server/src/textGeneration/TextGeneration.ts": {
+      "edits": [
+        "plugins/_shared/edits/apps/server/src/textGeneration/TextGeneration.ts.kit"
+      ]
+    },
+    "apps/server/src/ws.test.ts": {
+      "edits": [
+        "plugins/smart-router/edits/apps/server/src/ws.test.ts.kit",
+        "plugins/devlog/edits/apps/server/src/ws.test.ts.kit",
+        "plugins/memory/edits/apps/server/src/ws.test.ts.kit",
+        "plugins/bot/edits/apps/server/src/ws.test.ts.kit",
+        "plugins/group-chat/edits/apps/server/src/ws.test.ts.kit"
+      ]
+    },
+    "apps/server/src/ws.ts": {
+      "edits": [
+        "plugins/provider-panel/edits/apps/server/src/ws.ts.kit",
+        "plugins/smart-router/edits/apps/server/src/ws.ts.kit",
+        "plugins/devlog/edits/apps/server/src/ws.ts.kit",
+        "plugins/memory/edits/apps/server/src/ws.ts.kit",
+        "plugins/bot/edits/apps/server/src/ws.ts.kit",
+        "plugins/group-chat/edits/apps/server/src/ws.ts.kit",
+        "plugins/_shared/edits/apps/server/src/ws.ts.kit"
+      ]
+    },
+    "apps/web/src/closedViewStore.ts": {
+      "edits": [
+        "plugins/group-chat/edits/apps/web/src/closedViewStore.ts.kit"
+      ]
+    },
+    "apps/web/src/components/ChatView.logic.test.ts": {
+      "edits": [
+        "plugins/smart-router/edits/apps/web/src/components/ChatView.logic.test.ts.kit"
+      ]
+    },
+    "apps/web/src/components/ChatView.logic.ts": {
+      "edits": [
+        "plugins/smart-router/edits/apps/web/src/components/ChatView.logic.ts.kit"
+      ]
+    },
+    "apps/web/src/components/ChatView.tsx": {
+      "edits": [
+        "plugins/smart-router/edits/apps/web/src/components/ChatView.tsx.kit",
+        "plugins/checklist/edits/apps/web/src/components/ChatView.tsx.kit",
+        "plugins/memory/edits/apps/web/src/components/ChatView.tsx.kit",
+        "plugins/group-chat/edits/apps/web/src/components/ChatView.tsx.kit"
+      ]
+    },
+    "apps/web/src/components/RightPanelTabs.tsx": {
+      "edits": [
+        "plugins/group-chat/edits/apps/web/src/components/RightPanelTabs.tsx.kit"
+      ]
+    },
+    "apps/web/src/components/Sidebar.tsx": {
+      "edits": [
+        "plugins/bot/edits/apps/web/src/components/Sidebar.tsx.kit",
+        "plugins/sidebar/edits/apps/web/src/components/Sidebar.tsx.kit",
+        "plugins/group-chat/edits/apps/web/src/components/Sidebar.tsx.kit",
+        "plugins/_shared/edits/apps/web/src/components/Sidebar.tsx.kit"
+      ]
+    },
+    "apps/web/src/components/chat/ChatComposer.tsx": {
+      "edits": [
+        "plugins/whiteboard/edits/apps/web/src/components/chat/ChatComposer.tsx.kit",
+        "plugins/memory/edits/apps/web/src/components/chat/ChatComposer.tsx.kit"
+      ]
+    },
+    "apps/web/src/components/chat/ChatHeader.tsx": {
+      "edits": [
+        "plugins/_shared/edits/apps/web/src/components/chat/ChatHeader.tsx.kit",
+        "plugins/group-chat/edits/apps/web/src/components/chat/ChatHeader.tsx.kit",
+        "plugins/devlog/edits/apps/web/src/components/chat/ChatHeader.tsx.kit"
+      ]
+    },
+    "apps/web/src/components/chat/ComposerAttachmentStrip.tsx": {
+      "edits": [
+        "plugins/_shared/edits/apps/web/src/components/chat/ComposerAttachmentStrip.tsx.kit"
+      ]
+    },
+    "apps/web/src/components/chat/ComposerWhiteboardDialog.tsx": {
+      "when": "whiteboard|bot|group-chat",
+      "source": "plugins/_shared/files/apps/web/src/components/chat/ComposerWhiteboardDialog.tsx"
+    },
+    "apps/web/src/components/chat/LiveStepChecklistDock.tsx": {
+      "when": "checklist",
+      "source": "plugins/checklist/files/apps/web/src/components/chat/LiveStepChecklistDock.tsx"
+    },
+    "apps/web/src/components/chat/MessagesTimeline.logic.ts": {
+      "edits": [
+        "plugins/session-recovery/edits/apps/web/src/components/chat/MessagesTimeline.logic.ts.kit"
+      ]
+    },
+    "apps/web/src/components/chat/RightPanelSurfaceContent.tsx": {
+      "edits": [
+        "plugins/group-chat/edits/apps/web/src/components/chat/RightPanelSurfaceContent.tsx.kit"
+      ]
+    },
+    "apps/web/src/components/chat/ThreadActivityBanners.tsx": {
+      "edits": [
+        "plugins/checklist/edits/apps/web/src/components/chat/ThreadActivityBanners.tsx.kit"
+      ]
+    },
+    "apps/web/src/components/chat/TimelineWorkEntryRow.tsx": {
+      "edits": [
+        "plugins/session-recovery/edits/apps/web/src/components/chat/TimelineWorkEntryRow.tsx.kit"
+      ]
+    },
+    "apps/web/src/components/chat/V2ItemInspector.logic.ts": {
+      "edits": [
+        "plugins/session-recovery/edits/apps/web/src/components/chat/V2ItemInspector.logic.ts.kit"
+      ]
+    },
+    "apps/web/src/components/chat/V2ItemInspector.tsx": {
+      "edits": [
+        "plugins/session-recovery/edits/apps/web/src/components/chat/V2ItemInspector.tsx.kit"
+      ]
+    },
+    "apps/web/src/components/chat/liveStepChecklist.test.ts": {
+      "when": "checklist",
+      "source": "plugins/checklist/files/apps/web/src/components/chat/liveStepChecklist.test.ts"
+    },
+    "apps/web/src/components/chat/liveStepChecklist.ts": {
+      "when": "checklist",
+      "source": "plugins/checklist/files/apps/web/src/components/chat/liveStepChecklist.ts"
+    },
+    "apps/web/src/components/chat/useComposerSend.ts": {
+      "edits": [
+        "plugins/smart-router/edits/apps/web/src/components/chat/useComposerSend.ts.kit"
+      ]
+    },
+    "apps/web/src/components/chat/useThreadLifecycle.tsx": {
+      "edits": [
+        "plugins/checklist/edits/apps/web/src/components/chat/useThreadLifecycle.tsx.kit"
+      ]
+    },
+    "apps/web/src/components/chat/useTimelineRows.ts": {
+      "edits": [
+        "plugins/_shared/edits/apps/web/src/components/chat/useTimelineRows.ts.kit"
+      ]
+    },
+    "apps/web/src/components/chat/whiteboardModel.test.ts": {
+      "when": "whiteboard|bot|group-chat",
+      "source": "plugins/_shared/files/apps/web/src/components/chat/whiteboardModel.test.ts"
+    },
+    "apps/web/src/components/chat/whiteboardModel.ts": {
+      "when": "whiteboard|bot|group-chat",
+      "source": "plugins/_shared/files/apps/web/src/components/chat/whiteboardModel.ts"
+    },
+    "apps/web/src/components/pivot/InlineRouterFeedbackBar.tsx": {
+      "when": "smart-router",
+      "source": "plugins/smart-router/files/apps/web/src/components/pivot/InlineRouterFeedbackBar.tsx"
+    },
+    "apps/web/src/components/pivot/MemoryCenterTab.tsx": {
+      "when": "memory",
+      "source": "plugins/memory/files/apps/web/src/components/pivot/MemoryCenterTab.tsx"
+    },
+    "apps/web/src/components/pivot/MemoryDetailDrawer.tsx": {
+      "when": "memory",
+      "source": "plugins/memory/files/apps/web/src/components/pivot/MemoryDetailDrawer.tsx"
+    },
+    "apps/web/src/components/pivot/MemorySkillsHubPage.tsx": {
+      "when": "memory",
+      "source": "plugins/memory/files/apps/web/src/components/pivot/MemorySkillsHubPage.tsx"
+    },
+    "apps/web/src/components/pivot/PivotAssistantChatTab.tsx": {
+      "when": "bot",
+      "source": "plugins/bot/files/apps/web/src/components/pivot/PivotAssistantChatTab.tsx"
+    },
+    "apps/web/src/components/pivot/PivotAssistantComposer.tsx": {
+      "when": "bot",
+      "source": "plugins/bot/files/apps/web/src/components/pivot/PivotAssistantComposer.tsx"
+    },
+    "apps/web/src/components/pivot/PivotAssistantPage.tsx": {
+      "when": "bot",
+      "source": "plugins/bot/files/apps/web/src/components/pivot/PivotAssistantPage.tsx"
+    },
+    "apps/web/src/components/pivot/PivotAssistantSetupWizardCard.tsx": {
+      "when": "bot",
+      "source": "plugins/bot/files/apps/web/src/components/pivot/PivotAssistantSetupWizardCard.tsx"
+    },
+    "apps/web/src/components/pivot/PivotConnectorsTab.tsx": {
+      "when": "bot",
+      "source": "plugins/bot/files/apps/web/src/components/pivot/PivotConnectorsTab.tsx"
+    },
+    "apps/web/src/components/pivot/PivotGroupChatComposer.tsx": {
+      "when": "group-chat",
+      "source": "plugins/group-chat/files/apps/web/src/components/pivot/PivotGroupChatComposer.tsx"
+    },
+    "apps/web/src/components/pivot/PivotGroupChatCreateDialog.tsx": {
+      "when": "group-chat",
+      "source": "plugins/group-chat/files/apps/web/src/components/pivot/PivotGroupChatCreateDialog.tsx"
+    },
+    "apps/web/src/components/pivot/PivotGroupChatPage.tsx": {
+      "when": "group-chat",
+      "source": "plugins/group-chat/files/apps/web/src/components/pivot/PivotGroupChatPage.tsx"
+    },
+    "apps/web/src/components/pivot/PivotGroupChatPanel.tsx": {
+      "when": "group-chat",
+      "source": "plugins/group-chat/files/apps/web/src/components/pivot/PivotGroupChatPanel.tsx"
+    },
+    "apps/web/src/components/pivot/PivotPrIssueHubPage.tsx": {
+      "when": "code-hub",
+      "source": "plugins/code-hub/files/apps/web/src/components/pivot/PivotPrIssueHubPage.tsx"
+    },
+    "apps/web/src/components/pivot/ProjectDevlogCanvas.tsx": {
+      "when": "devlog",
+      "source": "plugins/devlog/files/apps/web/src/components/pivot/ProjectDevlogCanvas.tsx"
+    },
+    "apps/web/src/components/pivot/ProjectDevlogDetailDrawer.tsx": {
+      "when": "devlog",
+      "source": "plugins/devlog/files/apps/web/src/components/pivot/ProjectDevlogDetailDrawer.tsx"
+    },
+    "apps/web/src/components/pivot/ProjectDevlogPage.tsx": {
+      "when": "devlog",
+      "source": "plugins/devlog/files/apps/web/src/components/pivot/ProjectDevlogPage.tsx"
+    },
+    "apps/web/src/components/pivot/SidebarGroupChatSection.tsx": {
+      "when": "group-chat",
+      "source": "plugins/group-chat/files/apps/web/src/components/pivot/SidebarGroupChatSection.tsx"
+    },
+    "apps/web/src/components/pivot/SkillLibraryTab.tsx": {
+      "when": "memory",
+      "source": "plugins/memory/files/apps/web/src/components/pivot/SkillLibraryTab.tsx"
+    },
+    "apps/web/src/components/pivot/pivotGroupChatPresets.test.ts": {
+      "when": "group-chat",
+      "source": "plugins/group-chat/files/apps/web/src/components/pivot/pivotGroupChatPresets.test.ts"
+    },
+    "apps/web/src/components/pivot/pivotGroupChatPresets.ts": {
+      "when": "group-chat",
+      "source": "plugins/group-chat/files/apps/web/src/components/pivot/pivotGroupChatPresets.ts"
+    },
+    "apps/web/src/components/pivot/pivotLiveThreadSync.test.ts": {
+      "when": "devlog|memory",
+      "source": "plugins/_shared/files/apps/web/src/components/pivot/pivotLiveThreadSync.test.ts"
+    },
+    "apps/web/src/components/pivot/pivotLiveThreadSync.ts": {
+      "when": "devlog|memory",
+      "source": "plugins/_shared/files/apps/web/src/components/pivot/pivotLiveThreadSync.ts"
+    },
+    "apps/web/src/components/pivot/pivotProviderUtils.ts": {
+      "when": "smart-router|group-chat",
+      "source": "plugins/_shared/files/apps/web/src/components/pivot/pivotProviderUtils.ts"
+    },
+    "apps/web/src/components/pivot/pivotRoutingClient.ts": {
+      "when": "smart-router",
+      "source": "plugins/smart-router/files/apps/web/src/components/pivot/pivotRoutingClient.ts"
+    },
+    "apps/web/src/components/pivot/prIssueCorrelation.logic.test.ts": {
+      "when": "code-hub",
+      "source": "plugins/code-hub/files/apps/web/src/components/pivot/prIssueCorrelation.logic.test.ts"
+    },
+    "apps/web/src/components/pivot/prIssueCorrelation.logic.ts": {
+      "when": "code-hub",
+      "source": "plugins/code-hub/files/apps/web/src/components/pivot/prIssueCorrelation.logic.ts"
+    },
+    "apps/web/src/components/pivot/projectDevlogLayout.test.ts": {
+      "when": "devlog",
+      "source": "plugins/devlog/files/apps/web/src/components/pivot/projectDevlogLayout.test.ts"
+    },
+    "apps/web/src/components/pivot/projectDevlogLayout.ts": {
+      "when": "devlog",
+      "source": "plugins/devlog/files/apps/web/src/components/pivot/projectDevlogLayout.ts"
+    },
+    "apps/web/src/components/pivot/projectDevlogSubRequirements.test.ts": {
+      "when": "devlog",
+      "source": "plugins/devlog/files/apps/web/src/components/pivot/projectDevlogSubRequirements.test.ts"
+    },
+    "apps/web/src/components/pivot/projectDevlogSubRequirements.ts": {
+      "when": "devlog",
+      "source": "plugins/devlog/files/apps/web/src/components/pivot/projectDevlogSubRequirements.ts"
+    },
+    "apps/web/src/components/pivot/projectDevlogTarget.test.ts": {
+      "when": "devlog",
+      "source": "plugins/devlog/files/apps/web/src/components/pivot/projectDevlogTarget.test.ts"
+    },
+    "apps/web/src/components/pivot/projectDevlogTarget.ts": {
+      "when": "devlog",
+      "source": "plugins/devlog/files/apps/web/src/components/pivot/projectDevlogTarget.ts"
+    },
+    "apps/web/src/components/pivot/usePivotAction.ts": {
+      "when": "memory|bot",
+      "source": "plugins/_shared/files/apps/web/src/components/pivot/usePivotAction.ts"
+    },
+    "apps/web/src/components/pivot/usePivotCentralSkills.ts": {
+      "when": "memory",
+      "source": "plugins/memory/files/apps/web/src/components/pivot/usePivotCentralSkills.ts"
+    },
+    "apps/web/src/components/settings/ProviderInstanceCard.tsx": {
+      "edits": [
+        "plugins/provider-panel/edits/apps/web/src/components/settings/ProviderInstanceCard.tsx.kit"
+      ]
+    },
+    "apps/web/src/components/settings/ProviderSettingsPanel.environment.browser.test.tsx": {
+      "edits": [
+        "plugins/provider-panel/edits/apps/web/src/components/settings/ProviderSettingsPanel.environment.browser.test.tsx.kit"
+      ]
+    },
+    "apps/web/src/components/settings/ProviderSettingsPanel.logic.test.ts": {
+      "edits": [
+        "plugins/provider-panel/edits/apps/web/src/components/settings/ProviderSettingsPanel.logic.test.ts.kit"
+      ]
+    },
+    "apps/web/src/components/settings/ProviderSettingsPanel.logic.ts": {
+      "edits": [
+        "plugins/provider-panel/edits/apps/web/src/components/settings/ProviderSettingsPanel.logic.ts.kit"
+      ]
+    },
+    "apps/web/src/components/settings/ProviderSettingsPanel.tsx": {
+      "edits": [
+        "plugins/smart-router/edits/apps/web/src/components/settings/ProviderSettingsPanel.tsx.kit",
+        "plugins/provider-panel/edits/apps/web/src/components/settings/ProviderSettingsPanel.tsx.kit"
+      ]
+    },
+    "apps/web/src/components/settings/SmartRouterClassifierTab.tsx": {
+      "when": "smart-router",
+      "source": "plugins/smart-router/files/apps/web/src/components/settings/SmartRouterClassifierTab.tsx"
+    },
+    "apps/web/src/components/settings/SmartRouterEvalTab.tsx": {
+      "when": "smart-router",
+      "source": "plugins/smart-router/files/apps/web/src/components/settings/SmartRouterEvalTab.tsx"
+    },
+    "apps/web/src/components/settings/SmartRouterSettingsSection.tsx": {
+      "when": "smart-router",
+      "source": "plugins/smart-router/files/apps/web/src/components/settings/SmartRouterSettingsSection.tsx"
+    },
+    "apps/web/src/components/sidebar/SidebarChrome.tsx": {
+      "edits": [
+        "plugins/memory/edits/apps/web/src/components/sidebar/SidebarChrome.tsx.kit",
+        "plugins/code-hub/edits/apps/web/src/components/sidebar/SidebarChrome.tsx.kit"
+      ]
+    },
+    "apps/web/src/components/sidebar/SidebarDeviceTreeHeaders.tsx": {
+      "when": "sidebar",
+      "source": "plugins/sidebar/files/apps/web/src/components/sidebar/SidebarDeviceTreeHeaders.tsx"
+    },
+    "apps/web/src/components/sidebar/SidebarDeviceTreeSection.tsx": {
+      "when": "sidebar",
+      "source": "plugins/sidebar/files/apps/web/src/components/sidebar/SidebarDeviceTreeSection.tsx"
+    },
+    "apps/web/src/components/sidebar/SidebarProjectFolderHeader.tsx": {
+      "edits": [
+        "plugins/_shared/edits/apps/web/src/components/sidebar/SidebarProjectFolderHeader.tsx.kit",
+        "plugins/sidebar/edits/apps/web/src/components/sidebar/SidebarProjectFolderHeader.tsx.kit"
+      ]
+    },
+    "apps/web/src/components/sidebar/SidebarThreadHeader.tsx": {
+      "edits": [
+        "plugins/sidebar/edits/apps/web/src/components/sidebar/SidebarThreadHeader.tsx.kit"
+      ]
+    },
+    "apps/web/src/components/sidebar/SidebarThreadRow.tsx": {
+      "edits": [
+        "plugins/sidebar/edits/apps/web/src/components/sidebar/SidebarThreadRow.tsx.kit"
+      ]
+    },
+    "apps/web/src/components/sidebar/mainAppLocation.ts": {
+      "edits": [
+        "plugins/code-hub/edits/apps/web/src/components/sidebar/mainAppLocation.ts.kit",
+        "plugins/devlog/edits/apps/web/src/components/sidebar/mainAppLocation.ts.kit",
+        "plugins/group-chat/edits/apps/web/src/components/sidebar/mainAppLocation.ts.kit",
+        "plugins/memory/edits/apps/web/src/components/sidebar/mainAppLocation.ts.kit",
+        "plugins/bot/edits/apps/web/src/components/sidebar/mainAppLocation.ts.kit"
+      ]
+    },
+    "apps/web/src/components/sidebar/sidebarDeviceTree.test.ts": {
+      "when": "sidebar",
+      "source": "plugins/sidebar/files/apps/web/src/components/sidebar/sidebarDeviceTree.test.ts"
+    },
+    "apps/web/src/components/sidebar/sidebarDeviceTree.ts": {
+      "when": "sidebar|session-sync",
+      "source": "plugins/_shared/files/apps/web/src/components/sidebar/sidebarDeviceTree.ts"
+    },
+    "apps/web/src/components/sidebar/useDeviceSessionSync.ts": {
+      "when": "sidebar|session-sync",
+      "source": "plugins/_shared/files/apps/web/src/components/sidebar/useDeviceSessionSync.ts"
+    },
+    "apps/web/src/components/usage/UsageLimitsPooled.pivot.browser.test.tsx": {
+      "when": "usage-alerts",
+      "source": "plugins/usage-alerts/files/apps/web/src/components/usage/UsageLimitsPooled.pivot.browser.test.tsx"
+    },
+    "apps/web/src/components/usage/UsageLimitsPooled.tsx": {
+      "edits": [
+        "plugins/usage-alerts/edits/apps/web/src/components/usage/UsageLimitsPooled.tsx.kit"
+      ]
+    },
+    "apps/web/src/composerDraftStore.ts": {
+      "edits": [
+        "plugins/_shared/edits/apps/web/src/composerDraftStore.ts.kit"
+      ]
+    },
+    "apps/web/src/contextMenuFallback.ts": {
+      "edits": [
+        "plugins/sidebar/edits/apps/web/src/contextMenuFallback.ts.kit"
+      ]
+    },
+    "apps/web/src/hooks/useHandleNewThread.test.ts": {
+      "edits": [
+        "plugins/smart-router/edits/apps/web/src/hooks/useHandleNewThread.test.ts.kit"
+      ]
+    },
+    "apps/web/src/hooks/useHandleNewThread.ts": {
+      "edits": [
+        "plugins/smart-router/edits/apps/web/src/hooks/useHandleNewThread.ts.kit"
+      ]
+    },
+    "apps/web/src/index.css": {
+      "edits": [
+        "plugins/_shared/edits/apps/web/src/index.css.kit"
+      ]
+    },
+    "apps/web/src/lib/chatThreadActions.pivot.test.ts": {
+      "when": "smart-router",
+      "source": "plugins/smart-router/files/apps/web/src/lib/chatThreadActions.pivot.test.ts"
+    },
+    "apps/web/src/lib/chatThreadActions.ts": {
+      "edits": [
+        "plugins/smart-router/edits/apps/web/src/lib/chatThreadActions.ts.kit"
+      ]
+    },
+    "apps/web/src/lib/seedDraftModelSelection.ts": {
+      "edits": [
+        "plugins/smart-router/edits/apps/web/src/lib/seedDraftModelSelection.ts.kit"
+      ]
+    },
+    "apps/web/src/providerInstances.test.ts": {
+      "edits": [
+        "plugins/smart-router/edits/apps/web/src/providerInstances.test.ts.kit"
+      ]
+    },
+    "apps/web/src/providerInstances.ts": {
+      "edits": [
+        "plugins/smart-router/edits/apps/web/src/providerInstances.ts.kit"
+      ]
+    },
+    "apps/web/src/reopenClosedView.ts": {
+      "edits": [
+        "plugins/group-chat/edits/apps/web/src/reopenClosedView.ts.kit"
+      ]
+    },
+    "apps/web/src/rightPanelStore.ts": {
+      "edits": [
+        "plugins/group-chat/edits/apps/web/src/rightPanelStore.ts.kit"
+      ]
+    },
+    "apps/web/src/routeTree.gen.ts": {
+      "edits": [
+        "plugins/devlog/edits/apps/web/src/routeTree.gen.ts.kit",
+        "plugins/memory/edits/apps/web/src/routeTree.gen.ts.kit",
+        "plugins/group-chat/edits/apps/web/src/routeTree.gen.ts.kit",
+        "plugins/code-hub/edits/apps/web/src/routeTree.gen.ts.kit",
+        "plugins/bot/edits/apps/web/src/routeTree.gen.ts.kit"
+      ]
+    },
+    "apps/web/src/routes/_chat.assistant.tsx": {
+      "when": "bot",
+      "source": "plugins/bot/files/apps/web/src/routes/_chat.assistant.tsx"
+    },
+    "apps/web/src/routes/_chat.code-hub.tsx": {
+      "when": "code-hub",
+      "source": "plugins/code-hub/files/apps/web/src/routes/_chat.code-hub.tsx"
+    },
+    "apps/web/src/routes/_chat.group-chat.tsx": {
+      "when": "group-chat",
+      "source": "plugins/group-chat/files/apps/web/src/routes/_chat.group-chat.tsx"
+    },
+    "apps/web/src/routes/_chat.index.tsx": {
+      "edits": [
+        "plugins/sidebar/edits/apps/web/src/routes/_chat.index.tsx.kit"
+      ]
+    },
+    "apps/web/src/routes/_chat.memory-skills.tsx": {
+      "when": "memory",
+      "source": "plugins/memory/files/apps/web/src/routes/_chat.memory-skills.tsx"
+    },
+    "apps/web/src/routes/_chat.war-room.tsx": {
+      "when": "devlog",
+      "source": "plugins/devlog/files/apps/web/src/routes/_chat.war-room.tsx"
+    },
+    "apps/web/src/session-logic.ts": {
+      "edits": [
+        "plugins/session-recovery/edits/apps/web/src/session-logic.ts.kit"
+      ]
+    },
+    "packages/client-runtime/src/handoff.test.ts": {
+      "edits": [
+        "plugins/smart-router/edits/packages/client-runtime/src/handoff.test.ts.kit"
+      ]
+    },
+    "packages/client-runtime/src/handoff.ts": {
+      "edits": [
+        "plugins/smart-router/edits/packages/client-runtime/src/handoff.ts.kit",
+        "plugins/_shared/edits/packages/client-runtime/src/handoff.ts.kit"
+      ]
+    },
+    "packages/client-runtime/src/providerClients.ts": {
+      "edits": [
+        "plugins/smart-router/edits/packages/client-runtime/src/providerClients.ts.kit"
+      ]
+    },
+    "packages/client-runtime/src/rpc/client.ts": {
+      "edits": [
+        "plugins/group-chat/edits/packages/client-runtime/src/rpc/client.ts.kit"
+      ]
+    },
+    "packages/client-runtime/src/state/pivot.ts": {
+      "when": "smart-router|devlog|memory|bot|group-chat",
+      "source": "plugins/_shared/files/packages/client-runtime/src/state/pivot.ts"
+    },
+    "packages/client-runtime/src/state/server.ts": {
+      "edits": [
+        "plugins/_shared/edits/packages/client-runtime/src/state/server.ts.kit"
+      ]
+    },
+    "packages/client-runtime/src/work-log/presentation.ts": {
+      "edits": [
+        "plugins/session-recovery/edits/packages/client-runtime/src/work-log/presentation.ts.kit"
+      ]
+    },
+    "packages/client-runtime/src/work-log/threadFeed.ts": {
+      "edits": [
+        "plugins/session-recovery/edits/packages/client-runtime/src/work-log/threadFeed.ts.kit"
+      ]
+    },
+    "packages/contracts/src/agentSessions.ts": {
+      "edits": [
+        "plugins/_shared/edits/packages/contracts/src/agentSessions.ts.kit"
+      ]
+    },
+    "packages/contracts/src/clientRpcPermissions.ts": {
+      "edits": [
+        "plugins/memory/edits/packages/contracts/src/clientRpcPermissions.ts.kit",
+        "plugins/smart-router/edits/packages/contracts/src/clientRpcPermissions.ts.kit",
+        "plugins/devlog/edits/packages/contracts/src/clientRpcPermissions.ts.kit",
+        "plugins/bot/edits/packages/contracts/src/clientRpcPermissions.ts.kit",
+        "plugins/group-chat/edits/packages/contracts/src/clientRpcPermissions.ts.kit"
+      ]
+    },
+    "packages/contracts/src/index.ts": {
+      "edits": [
+        "plugins/_shared/edits/packages/contracts/src/index.ts.kit",
+        "plugins/group-chat/edits/packages/contracts/src/index.ts.kit"
+      ]
+    },
+    "packages/contracts/src/model.ts": {
+      "edits": [
+        "plugins/_shared/edits/packages/contracts/src/model.ts.kit"
+      ]
+    },
+    "packages/contracts/src/pivotAssistant.ts": {
+      "when": "bot|group-chat|desktop-mcp",
+      "source": "plugins/_shared/files/packages/contracts/src/pivotAssistant.ts"
+    },
+    "packages/contracts/src/pivotDevlog.ts": {
+      "when": "devlog|memory",
+      "source": "plugins/_shared/files/packages/contracts/src/pivotDevlog.ts"
+    },
+    "packages/contracts/src/pivotGroupChat.ts": {
+      "when": "group-chat",
+      "source": "plugins/group-chat/files/packages/contracts/src/pivotGroupChat.ts"
+    },
+    "packages/contracts/src/pivotMemorySkills.ts": {
+      "when": "devlog|memory",
+      "source": "plugins/_shared/files/packages/contracts/src/pivotMemorySkills.ts"
+    },
+    "packages/contracts/src/pivotRouterEval.ts": {
+      "when": "smart-router|memory|bot|devlog",
+      "source": "plugins/_shared/files/packages/contracts/src/pivotRouterEval.ts"
+    },
+    "packages/contracts/src/pivotRouting.ts": {
+      "when": "smart-router|memory|bot|devlog",
+      "source": "plugins/_shared/files/packages/contracts/src/pivotRouting.ts"
+    },
+    "packages/contracts/src/rpc.ts": {
+      "edits": [
+        "plugins/smart-router/edits/packages/contracts/src/rpc.ts.kit",
+        "plugins/devlog/edits/packages/contracts/src/rpc.ts.kit",
+        "plugins/memory/edits/packages/contracts/src/rpc.ts.kit",
+        "plugins/bot/edits/packages/contracts/src/rpc.ts.kit",
+        "plugins/group-chat/edits/packages/contracts/src/rpc.ts.kit"
+      ]
+    },
+    "packages/contracts/src/settings.ts": {
+      "edits": [
+        "plugins/_shared/edits/packages/contracts/src/settings.ts.kit",
+        "plugins/smart-router/edits/packages/contracts/src/settings.ts.kit"
+      ]
+    },
+    "packages/provider-core/src/server/managedProvider.ts": {
+      "edits": [
+        "plugins/provider-panel/edits/packages/provider-core/src/server/managedProvider.ts.kit"
+      ]
+    },
+    "packages/provider-core/src/server/textGeneration.ts": {
+      "edits": [
+        "plugins/_shared/edits/packages/provider-core/src/server/textGeneration.ts.kit"
+      ]
+    },
+    "packages/provider-core/src/server/textGenerationOperations.ts": {
+      "edits": [
+        "plugins/_shared/edits/packages/provider-core/src/server/textGenerationOperations.ts.kit"
+      ]
+    },
+    "packages/provider-muse/src/server/textGeneration.ts": {
+      "edits": [
+        "plugins/_shared/edits/packages/provider-muse/src/server/textGeneration.ts.kit"
+      ]
+    },
+    "packages/shared/package.json": {
+      "edits": [
+        "plugins/_shared/edits/packages/shared/package.json.kit"
+      ]
+    },
+    "packages/shared/src/pivotRouting.ts": {
+      "when": "smart-router|memory|bot",
+      "source": "plugins/_shared/files/packages/shared/src/pivotRouting.ts"
+    },
+    "packages/shared/src/usageLimits.test.ts": {
+      "edits": [
+        "plugins/usage-alerts/edits/packages/shared/src/usageLimits.test.ts.kit"
+      ]
+    },
+    "packages/shared/src/usageLimitsCopy.ts": {
+      "edits": [
+        "plugins/usage-alerts/edits/packages/shared/src/usageLimitsCopy.ts.kit"
+      ]
+    },
+    "apps/server/src/persistence/Sqlite.test.ts": {
+      "edits": [
+        "plugins/_shared/edits/apps/server/src/persistence/Sqlite.test.ts.kit"
+      ]
+    }
+  }
+}

@@ -1,0 +1,52 @@
+@@ 18 0 410 group-chat
+import { UsersIcon } from "lucide-react";
+@@ 52 0 412 group-chat
+import { useRightPanelStore } from "../../rightPanelStore";
+@@ 429 0 415 group-chat
+      {isServerThread || (activeProject && !activeProject.isScratch) ? (
+        <SharedTooltipTrigger
+          side="bottom"
+          render={
+            <button
+              type="button"
+              data-testid="chat-header-group-chat-btn"
+              aria-label={gt`发起多 Agent 群聊讨论当前问题`}
+              onClick={() => {
+                if (activeThreadRef) {
+                  useRightPanelStore.getState().openGroupChat(activeThreadRef, {
+                    chatId: null,
+                    environmentId: String(activeThreadRef.environmentId),
+                  });
+                  return;
+                }
+                void navigate({
+                  to: "/group-chat",
+                  search: {
+                    create: "1",
+                    ...(activeProject
+                      ? {
+                          environmentId: activeProject.environmentId,
+                          ...(activeProject.isScratch ? {} : { projectId: activeProject.id }),
+                        }
+                      : isServerThread
+                        ? { environmentId: activeThreadEnvironmentId }
+                        : {}),
+                    ...(isServerThread ? { fromThreadId: String(activeThreadId) } : {}),
+                  },
+                });
+              }}
+              className="inline-flex h-6.5 shrink-0 cursor-pointer items-center gap-1 rounded-full border border-border/80 bg-card/80 px-2.5 text-2xs font-medium text-muted-foreground transition-colors hover:border-pivot-accent/50 hover:bg-pivot-accent/10 hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+            />
+          }
+          label={
+            <>
+              <T>拉多 Agent 群聊讨论当前会话遇到的问题</T>
+            </>
+          }
+        >
+          <UsersIcon aria-hidden className="size-3.5 text-pivot-accent" />
+          <span className="hidden sm:inline">
+            <T>拉群讨论</T>
+          </span>
+        </SharedTooltipTrigger>
+      ) : null}

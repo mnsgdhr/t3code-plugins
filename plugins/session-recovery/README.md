@@ -1,0 +1,31 @@
+[Pivot Kit](../../README.md) / [中文目录](../../README.zh-CN.md)
+
+# Session Recovery · 会话占用恢复
+
+For a locked Codex thread, fork from the latest completed run when available.
+
+Codex 会话被占用时，可从最近一次完成的运行分叉继续。
+
+## Try it
+
+When the timeline reports that a thread is already in use, inspect the notice and choose the fork action if available. Confirm the new conversation has the expected context.
+
+遇到会话被占用提示时，若有分叉按钮可从已完成的运行继续。切换后请确认新对话的上下文。
+
+## Access and limits
+
+Requires a completed run and permission to fork. The original thread remains intact.
+
+需要有可用的已完成运行和分叉权限，原会话保留。
+
+## Ask your agent
+
+> Follow [INSTALL.md](../../INSTALL.md) from mnsgdhr/pivot-kit at v0.1.0. Install only `session-recovery` in a separate v0.1.14 source checkout. Show me the diff and the verification result. Leave accounts, real data and OS permissions untouched.
+
+```sh
+node kit.mjs plan ../host session-recovery
+node kit.mjs install ../host session-recovery
+node kit.mjs remove ../host session-recovery
+```
+
+Run the removal line only when you want to uninstall. Restart the development app after changing plugins.

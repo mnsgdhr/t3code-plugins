@@ -1,0 +1,42 @@
+@@ 21 0 584 devlog
+import { Route as ChatWarRoomRouteImport } from './routes/_chat.war-room'
+@@ 108 0 589 devlog
+const ChatWarRoomRoute = ChatWarRoomRouteImport.update({
+@@ 108 0 590 devlog
+  id: '/war-room',
+@@ 108 0 591 devlog
+  path: '/war-room',
+@@ 108 0 592 devlog
+  getParentRoute: () => ChatRoute,
+@@ 108 0 593 devlog
+} as any)
+@@ 316 0 618 devlog
+  '/war-room': typeof ChatWarRoomRoute
+@@ 363 0 623 devlog
+  '/war-room': typeof ChatWarRoomRoute
+@@ 413 0 628 devlog
+  '/_chat/war-room': typeof ChatWarRoomRoute
+@@ 464 0 633 devlog
+    | '/war-room'
+@@ 511 0 638 devlog
+    | '/war-room'
+@@ 560 0 643 devlog
+    | '/_chat/war-room'
+@@ 681 0 644 devlog
+    '/_chat/war-room': {
+@@ 681 0 645 devlog
+      id: '/_chat/war-room'
+@@ 681 0 646 devlog
+      path: '/war-room'
+@@ 681 0 647 devlog
+      fullPath: '/war-room'
+@@ 681 0 648 devlog
+      preLoaderRoute: typeof ChatWarRoomRouteImport
+@@ 681 0 649 devlog
+      parentRoute: typeof ChatRoute
+@@ 681 0 650 devlog
+    }
+@@ 1015 0 683 devlog
+  ChatWarRoomRoute: typeof ChatWarRoomRoute
+@@ 1028 0 688 devlog
+  ChatWarRoomRoute: ChatWarRoomRoute,

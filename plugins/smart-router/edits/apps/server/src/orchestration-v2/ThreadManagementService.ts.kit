@@ -1,0 +1,113 @@
+@@ 77 0 89 smart-router
+import * as ProviderRegistry from "../provider/ProviderRegistry.ts";
+import {
+  clearRecentSmartRoutedTurn,
+  isSmartRouterInstanceId,
+  recordManualSelectionShadow,
+  resolveSmartRouterSelectionWithEval,
+} from "../pivot/SmartRouterResolver.ts";
+import { RouterEvalService } from "../pivot/RouterEvalService.ts";
+@@ 644 0 90 smart-router
+  const maybeProviders = yield* Effect.serviceOption(ProviderRegistry.ProviderRegistry);
+@@ 841 0 91 smart-router
+  const resolveCommandSmartRouter = Effect.fn(
+    "orchestrationV2.threadManagement.resolveCommandSmartRouter",
+  )(function* (
+    command: OrchestrationV2ServerCommand,
+  ): Effect.fn.Return<OrchestrationV2ServerCommand> {
+    if (Option.isNone(maybeProviders)) {
+      return command;
+    }
+    if (
+      command.type !== "thread.create" &&
+      command.type !== "message.dispatch" &&
+      command.type !== "delegated_task.request"
+    ) {
+      return command;
+    }
+    const selection = command.modelSelection;
+    if (!selection) {
+      return command;
+    }
+    if (yield* hasReceipt(command.commandId)) {
+      return command;
+    }
+    const providers = yield* maybeProviders.value.getProviders.pipe(Effect.orElseSucceed(() => []));
+    const settings = yield* serverSettings.getSettings.pipe(Effect.orElseSucceed(() => null));
+    const promptText =
+      command.type === "message.dispatch"
+        ? command.text
+        : command.type === "thread.create"
+          ? (command.initialMessage?.text ?? command.title)
+          : command.task;
+    const routerEval = Option.getOrNull(yield* Effect.serviceOption(RouterEvalService));
+    const isSmartSelection = isSmartRouterInstanceId(selection.instanceId, providers, settings);
+    const isInteractiveUserCommand =
+      command.creationSource !== "server" &&
+      command.createdBy !== "system" &&
+      command.createdBy !== "agent";
+    const attachmentCount =
+      command.type === "message.dispatch" ? (command.attachments?.length ?? 0) : 0;
+    const threadIdStr = "threadId" in command && command.threadId ? String(command.threadId) : null;
+    const projectIdStr =
+      "projectId" in command && command.projectId ? String(command.projectId) : null;
+
+    if (!isSmartSelection && threadIdStr && isInteractiveUserCommand) {
+      clearRecentSmartRoutedTurn(threadIdStr);
+    }
+
+    if (
+      command.type === "message.dispatch" &&
+      threadIdStr &&
+      routerEval &&
+      isInteractiveUserCommand
+    ) {
+      yield* routerEval
+        .recordFollowUpSignal({
+          threadId: threadIdStr,
+          promptText,
+          manualOverrideModel: isSmartSelection ? null : selection.model,
+        })
+        .pipe(Effect.ignore);
+    }
+
+    const resolved = yield* resolveSmartRouterSelectionWithEval({
+      selection,
+      promptText,
+      providers,
+      settings,
+      routerEval,
+      threadId: threadIdStr,
+      projectId: projectIdStr,
+      source: "chat",
+      attachmentCount,
+    });
+    if (!resolved.routed) {
+      if (isInteractiveUserCommand) {
+        yield* recordManualSelectionShadow({
+          routerEval,
+          selection,
+          promptText,
+          providers,
+          settings,
+          threadId: threadIdStr,
+          projectId: projectIdStr,
+          source: "chat",
+          attachmentCount,
+        });
+      }
+      return command;
+    }
+    return {
+      ...command,
+      modelSelection: resolved.selection,
+    };
+  });
+@@ 842 3 92 smart-router
+    resolveCommandSmartRouter(command).pipe(
+      Effect.flatMap((resolvedCommand) =>
+        ensureCommandTranscripts(resolvedCommand).pipe(
+          Effect.andThen(assertDispatchTargetEnabled(resolvedCommand)),
+          Effect.andThen(orchestrator.dispatch(resolvedCommand)),
+        ),
+      ),

@@ -1,0 +1,33 @@
+[Pivot Kit](../../README.md) / [中文目录](../../README.zh-CN.md)
+
+# Project Timeline · 项目开发日志
+
+Turn threads into an editable requirements timeline. Trace a change back to its conversation.
+
+把多个会话整理成可编辑的需求时间线，回到原对话追踪改动。
+
+![Project Timeline · component test with synthetic data](../../docs/images/devlog.png)
+
+## Try it
+
+Open 开发日志 from a project thread. Sync the project, select a card and follow the original thread. Merge duplicates, split an iteration or edit a title. With sidebar installed the project row also has a shortcut.
+
+从项目会话顶部打开开发日志，同步后点卡片回看原始对话。可以合并重复需求、拆分迭代、编辑标题。装有 sidebar 时也能从项目行进入。
+
+## Access and limits
+
+Reads project history. Workspace export may write Markdown containing prompts and project details. Review the diff before sharing.
+
+会读取项目历史。导出到工作区的 Markdown 可能包含原始提示词和项目信息，提交前请检查。
+
+## Ask your agent
+
+> Follow [INSTALL.md](../../INSTALL.md) from mnsgdhr/pivot-kit at v0.1.0. Install only `devlog` in a separate v0.1.14 source checkout. Show me the diff and the verification result. Leave accounts, real data and OS permissions untouched.
+
+```sh
+node kit.mjs plan ../host devlog
+node kit.mjs install ../host devlog
+node kit.mjs remove ../host devlog
+```
+
+Run the removal line only when you want to uninstall. Restart the development app after changing plugins.

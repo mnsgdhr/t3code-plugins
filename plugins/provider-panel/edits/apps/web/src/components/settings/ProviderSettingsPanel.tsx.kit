@@ -1,0 +1,113 @@
+@@ 137 0 473 provider-panel
+  sortProviderInstanceRows,
+@@ 615 0 474 provider-panel
+  const [disabledOrderById, setDisabledOrderById] = useState<
+    ReadonlyMap<ProviderInstanceId, number>
+  >(() => new Map());
+@@ 619 0 475 provider-panel
+  const disableSeqRef = useRef(0);
+@@ 810 0 476 provider-panel
+  const representativeProjectId = projectIds[0];
+  const showProjectOverride =
+    representativeProjectId !== undefined && supportsProjectProviderOverrides;
+  const isRowEnabled = (row: InstanceRow): boolean =>
+    showProjectOverride
+      ? resolveProjectProviderInstanceEnabled(settings, representativeProjectId, row.instanceId)
+      : resolveProviderInstanceEnabled(row.explicitInstance ?? { driver: row.driver });
+  const sortedRows = sortProviderInstanceRows(rows, isRowEnabled, disabledOrderById);
+@@ 813 4 477 provider-panel
+    !sortedRows.some((row) => row.instanceId === targetInstanceId);
+  const expandedRow =
+    selectedInstanceId === null
+      ? null
+      : (sortedRows.find((row) => row.instanceId === selectedInstanceId) ?? null);
+@@ 861 0 478 provider-panel
+  const markInstanceDisabled = (instanceId: ProviderInstanceId) => {
+    disableSeqRef.current += 1;
+    const seq = disableSeqRef.current;
+    setDisabledOrderById((previous) => {
+      const next = new Map(previous);
+      next.set(instanceId, seq);
+      return next;
+    });
+    setSelectedInstanceId((current) => (current === instanceId ? null : current));
+  };
+
+  const clearInstanceDisabledOrder = (instanceId: ProviderInstanceId) => {
+    setDisabledOrderById((previous) => {
+      if (!previous.has(instanceId)) return previous;
+      const next = new Map(previous);
+      next.delete(instanceId);
+      return next;
+    });
+  };
+@@ 867 1 479 provider-panel
+      const wasEnabled = resolveProviderInstanceEnabled(previous);
+      const willBeEnabled = resolveProviderInstanceEnabled(next);
+      const isDisabling = !willBeEnabled && wasEnabled;
+      if (isDisabling) {
+        markInstanceDisabled(instanceId);
+      } else if (willBeEnabled && !wasEnabled) {
+        clearInstanceDisabledOrder(instanceId);
+      }
+@@ 881 2 480 provider-panel
+    (instanceId: ProviderInstanceId, next: ProviderInstanceConfig) => {
+      clearInstanceDisabledOrder(instanceId);
+      return persistInstance(instanceId, next);
+    },
+@@ 959 0 481 provider-panel
+      if (next === false) {
+        markInstanceDisabled(instanceId);
+      } else {
+        clearInstanceDisabledOrder(instanceId);
+      }
+@@ 970 0 482 provider-panel
+  const toggleExpandedInstance = useStableCallback((instanceId: ProviderInstanceId) => {
+    setSelectedInstanceId((current) => (current === instanceId ? null : instanceId));
+  });
+@@ 982 1 483 provider-panel
+    selectInstance: toggleExpandedInstance,
+@@ 987 1 484 provider-panel
+@@ 989 2 485 provider-panel
+@@ 1002 1 486 provider-panel
+        selected={mode === "list" && expandedRow?.instanceId === row.instanceId}
+@@ 1103 25 487 provider-panel
+        <SettingsGroup divided={false} className="overflow-hidden">
+          <div className="divide-y divide-border/50">
+            {targetInstanceMissing ? (
+              <div className="p-6 text-sm text-muted-foreground">
+                {gt`This provider instance is no longer available on this device.`}
+@@ 1129 12 488 provider-panel
+            ) : null}
+            {sortedRows.length === 0 && !targetInstanceMissing ? (
+@@ 1142 3 489 provider-panel
+                {gt`No providers configured.`}
+@@ 1146 0 490 provider-panel
+            ) : (
+              sortedRows.map((row) => {
+                const isExpanded = expandedRow?.instanceId === row.instanceId;
+                return (
+                  <div key={row.instanceId} data-provider-accordion-item={row.instanceId}>
+                    {renderProviderInstance(row, "list")}
+                    {isExpanded ? (
+                      <div
+                        data-provider-detail
+                        className="space-y-6 border-t border-border/50 bg-muted/15 py-4"
+                      >
+                        {renderProviderInstance(row, "editor")}
+                      </div>
+                    ) : null}
+                  </div>
+                );
+              })
+@@ 1147 0 491 provider-panel
+            {canAddProvider ? (
+              <button
+                type="button"
+                className="flex w-full cursor-pointer items-center gap-3 px-3 py-3 text-left text-sm text-muted-foreground transition-colors outline-none hover:bg-muted/25 hover:text-foreground focus-visible:bg-muted/25 focus-visible:text-foreground sm:px-4"
+                onClick={() => setIsAddInstanceDialogOpen(true)}
+              >
+                <PlusIcon className="size-4 shrink-0" />
+                <T>Add provider</T>
+              </button>
+            ) : null}

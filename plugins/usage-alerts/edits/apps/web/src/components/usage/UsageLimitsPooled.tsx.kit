@@ -1,0 +1,57 @@
+@@ 15 0 528 usage-alerts
+import { useNavigate } from "@tanstack/react-router";
+@@ 38 1 529 usage-alerts
+import { Alert, AlertAction, AlertTitle } from "../ui/alert";
+@@ 43 1 530 usage-alerts
+  collectLimitNoticeItems,
+  type LimitNoticeItem,
+@@ 696 1 531 usage-alerts
+  const notices = collectLimitNoticeItems(presentations, m);
+@@ 791 1 532 usage-alerts
+function LimitNotices({ notices }: { readonly notices: readonly LimitNoticeItem[] }) {
+  const navigate = useNavigate();
+@@ 793 0 533 usage-alerts
+  const hasAction = notices.some((notice) => notice.providerAction !== undefined);
+  if (!hasAction) {
+    return (
+      <Alert variant="warning" controlAlignment="first-line">
+        <AlertTriangleIcon />
+        {notices.map((notice) => (
+          <AlertTitle key={notice.message} className="break-words">
+            {notice.message}
+          </AlertTitle>
+        ))}
+      </Alert>
+    );
+  }
+@@ 794 8 534 usage-alerts
+    <div className="flex flex-col gap-2">
+      {notices.map((notice) => {
+        const action = notice.providerAction;
+        return (
+          <Alert key={notice.message} variant="warning" controlAlignment="first-line">
+            <AlertTriangleIcon />
+            <AlertTitle className="break-words">{notice.message}</AlertTitle>
+            {action ? (
+              <AlertAction>
+                <Button
+                  size="xs"
+                  variant="outline"
+                  onClick={() =>
+                    void navigate({
+                      to: "/settings/providers",
+                      search: {
+                        environmentId: action.environmentId,
+                        instanceId: action.instanceId,
+                      },
+                    })
+                  }
+                >
+                  {action.authRequired ? <T>Sign in</T> : <T>Open provider setup</T>}
+                </Button>
+              </AlertAction>
+            ) : null}
+          </Alert>
+        );
+      })}
+    </div>

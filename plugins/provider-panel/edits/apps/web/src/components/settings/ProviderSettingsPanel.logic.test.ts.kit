@@ -1,0 +1,41 @@
+@@ 11 0 469 provider-panel
+  sortProviderInstanceRows,
+@@ 102 0 470 provider-panel
+
+describe("sortProviderInstanceRows", () => {
+  const rows = [
+    { instanceId: ProviderInstanceId.make("router"), enabled: true },
+    { instanceId: ProviderInstanceId.make("codex"), enabled: true },
+    { instanceId: ProviderInstanceId.make("claudeAgent"), enabled: false },
+    { instanceId: ProviderInstanceId.make("antigravity"), enabled: true },
+    { instanceId: ProviderInstanceId.make("pi"), enabled: false },
+  ];
+
+  it("moves disabled providers to the bottom while preserving relative order", () => {
+    const sorted = sortProviderInstanceRows(rows, (row) => row.enabled);
+    expect(sorted.map((row) => row.instanceId)).toEqual([
+      "router",
+      "codex",
+      "antigravity",
+      "claudeAgent",
+      "pi",
+    ]);
+  });
+
+  it("places a newly disabled provider at the very bottom below previously disabled ones", () => {
+    const updated = rows.map((row) =>
+      row.instanceId === "codex" ? { ...row, enabled: false } : row,
+    );
+    const disabledOrder = new Map<ProviderInstanceId, number>([
+      [ProviderInstanceId.make("codex"), 1],
+    ]);
+    const sorted = sortProviderInstanceRows(updated, (row) => row.enabled, disabledOrder);
+    expect(sorted.map((row) => row.instanceId)).toEqual([
+      "router",
+      "antigravity",
+      "claudeAgent",
+      "pi",
+      "codex",
+    ]);
+  });
+});

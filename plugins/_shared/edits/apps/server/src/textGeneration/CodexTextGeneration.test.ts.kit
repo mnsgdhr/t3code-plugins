@@ -1,0 +1,16 @@
+@@ 572 1 175 bot|group-chat
+          generateTranscriptionPostProcessing: ({ modelSelection }) =>
+            Effect.sync(() => {
+              calls.push(modelSelection);
+              return { transcription: "Checked selected model" };
+            }),
+@@ 613 0 176 bot|group-chat
+    if (primaryState === "signed out") {
+      yield* service.generateTranscriptionPostProcessing({
+        cwd: "/tmp",
+        prompt: "Check the selected model",
+        modelSelection: selection,
+        exactSelection: { projectId },
+      });
+      expect(calls.splice(0)).toEqual([selection]);
+    }

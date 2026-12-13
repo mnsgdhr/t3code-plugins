@@ -1,0 +1,8 @@
+@@ 167 0 575 group-chat
+    case "group-chat":
+      panels.openGroupChat(ref, {
+        chatId: surface.chatId,
+        ...(surface.environmentId ? { environmentId: surface.environmentId } : {}),
+        ...(surface.title ? { title: surface.title } : {}),
+      });
+      return true;

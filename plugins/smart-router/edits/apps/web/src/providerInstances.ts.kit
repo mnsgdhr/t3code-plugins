@@ -1,0 +1,90 @@
+@@ 5 0 570 smart-router
+  SMART_ROUTER_DRIVER_KIND,
+@@ 14 0 571 smart-router
+import { resolveNewThreadModelSelection } from "@t3tools/shared/usageLimits";
+@@ 281 0 572 smart-router
+export function isProviderInstanceSelectableForProject(
+  providers: ReadonlyArray<ServerProvider>,
+  settings: Pick<ServerSettings, "providerInstances" | "projectSettingsOverrides">,
+  projectId: ProjectId | null,
+  instanceId: ProviderInstanceId,
+): boolean {
+  if (providers.length === 0) return true;
+  return providerInstanceEntriesFor(providers, settings, projectId).some(
+    (entry) => entry.instanceId === instanceId && entry.enabled && entry.isAvailable,
+  );
+}
+
+export function resolveSmartRouterDefaultModelSelection(
+  providers: ReadonlyArray<ServerProvider>,
+  settings: Pick<ServerSettings, "providerInstances" | "projectSettingsOverrides">,
+  projectId: ProjectId | null,
+): ModelSelection | null {
+  const entries = providerInstanceEntriesFor(providers, settings, projectId);
+  const entry = resolveSelectableProviderInstanceEntry(
+    entries.filter((candidate) => candidate.driverKind === SMART_ROUTER_DRIVER_KIND),
+    undefined,
+  );
+  if (!entry) return null;
+  const model = getDefaultProviderInstanceModel(providers, entry.instanceId) ?? "smart-auto";
+  return { instanceId: entry.instanceId, model };
+}
+@@ 286 0 573 smart-router
+  const smartRouterDefault = resolveSmartRouterDefaultModelSelection(
+    providers,
+    settings,
+    projectId,
+  );
+  if (smartRouterDefault) return smartRouterDefault;
+@@ 296 0 574 smart-router
+
+export function resolvePreferredDraftModelSelection(input: {
+  readonly providers: ReadonlyArray<ServerProvider>;
+  readonly settings: ServerSettings | undefined;
+  readonly projectId: ProjectId | null;
+  readonly defaultSelection: ModelSelection | null;
+  readonly lastUsedSelection: ModelSelection | null;
+  readonly allowProjectDefaultFallback?: boolean | undefined;
+  readonly now: number;
+}) {
+  const validLastUsedSelection =
+    input.lastUsedSelection &&
+    (!input.settings ||
+      isProviderInstanceSelectableForProject(
+        input.providers,
+        input.settings,
+        input.projectId,
+        input.lastUsedSelection.instanceId,
+      ))
+      ? input.lastUsedSelection
+      : null;
+  const smartRouterDefaultSelection = input.settings
+    ? resolveSmartRouterDefaultModelSelection(input.providers, input.settings, input.projectId)
+    : null;
+  const baseSelection =
+    validLastUsedSelection ??
+    input.defaultSelection ??
+    smartRouterDefaultSelection ??
+    (input.settings && input.allowProjectDefaultFallback !== false
+      ? resolveProjectDefaultProviderModelSelection(
+          input.providers,
+          input.settings,
+          input.projectId,
+        )
+      : null);
+  const resolution = resolveNewThreadModelSelection({
+    defaultSelection: baseSelection,
+    fallbackSelection: input.settings?.fallbackModelSelection ?? null,
+    providers: input.providers,
+    ...(input.settings ? { settings: input.settings } : {}),
+    projectId: input.projectId,
+    now: input.now,
+  });
+  return {
+    validLastUsedSelection,
+    smartRouterDefaultSelection,
+    baseSelection,
+    resolution,
+    effectiveSelection: resolution.fallback ? resolution.selection : baseSelection,
+  };
+}

@@ -1,0 +1,14 @@
+@@ 367 0 293 smart-router
+
+  it("prefers smartRouter when no candidate instance is requested and provider is unlocked", () => {
+    const codexEntry = entry("codex");
+    const smartRouterEntry = entry("smartRouter");
+    const selection = resolveComposerProviderSelection({
+      entries: [codexEntry, smartRouterEntry],
+      candidateInstanceIds: [null, undefined],
+      lockedProvider: null,
+      lockedInstanceId: null,
+    });
+
+    expect(selection.selectedProviderEntry?.instanceId).toBe(smartRouterEntry.instanceId);
+  });
