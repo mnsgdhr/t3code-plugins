@@ -1,3 +1,7 @@
+# v0.1.1 · New repository address
+
+Pivot Kit now lives at [mnsgdhr/t3code-plugins](https://github.com/mnsgdhr/t3code-plugins). Updated the bilingual guides and agent instructions. All 14 plugin implementations, host compatibility and installed file hashes are unchanged. Existing users do not need to reinstall.
+
 # v0.1.0 · First source preview
 
 - Fourteen individually selectable plugins, starting with Agent Council, Smart Router, Device Tree, Project Timeline and Pivot Bot.

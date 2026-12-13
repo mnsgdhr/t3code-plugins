@@ -1,3 +1,7 @@
+# v0.1.1 · Repository rename
+
+The repository URL and installation paths changed. The plugin sources, host version and lock format are unchanged from v0.1.0. [Installer verification runs](https://github.com/mnsgdhr/t3code-plugins/actions/workflows/verify.yml) cover all 14 plugins. The host checks below were run for the initial release.
+
 # v0.1.0 verification
 
 **Target** — upstream v0.1.14 at `c0eed7328db2609e5a535be704e90638aef1c111`. Source preview tested locally on Apple silicon, Node 26.13.1, Vite+ 1.8.0 and the host lockfile.

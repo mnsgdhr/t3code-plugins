@@ -1,10 +1,12 @@
 ![Pivot Kit. Pick a feature. Ask your agent to install it.](docs/images/cover.svg)
 
-[简体中文](README.zh-CN.md) · [Install with an agent](INSTALL.md) · [Screenshots](docs/gallery.md) · [Verification](docs/verification.md) · [Release notes](https://github.com/mnsgdhr/pivot-kit/releases)
+[简体中文](README.zh-CN.md) · [Install with an agent](INSTALL.md) · [Screenshots](docs/gallery.md) · [Verification](docs/verification.md) · [Release notes](https://github.com/mnsgdhr/t3code-plugins/releases)
 
 **Independent, unofficial source plugins for T3 Code v0.1.14.** No affiliation with or endorsement by T3 Tools, Inc. Early preview for a local source checkout. Many plugin controls are in Chinese.
 
-# Let your agents review the same change
+# t3code-plugins · 14 unofficial plugins for T3 Code
+
+## Let your agents review the same change
 
 Ask Codex and Claude Code to investigate a regression. Give them the same thread, cap the discussion at two rounds, then ask a supervisor to summarize what they agree on and what still needs a test.
 
@@ -13,7 +15,7 @@ Ask Codex and Claude Code to investigate a regression. Give them the same thread
 **Copy this to your coding agent**
 
 ```text
-Install only group-chat from https://github.com/mnsgdhr/pivot-kit at v0.1.0.
+Install only group-chat from https://github.com/mnsgdhr/t3code-plugins at v0.1.1.
 Read INSTALL.md, use a separate upstream v0.1.14 source checkout, preview
 the changes, install, verify and tell me how to start it and undo it.
 Leave my installed app, data, credentials and provider accounts alone.
@@ -51,21 +53,21 @@ The [Project Timeline](plugins/devlog/) groups conversation history into require
 With Node, Git and [Vite+](https://viteplus.dev/) installed, run these commands from a new directory. The installer itself uses only Node built-ins and Git.
 
 ```sh
-git clone --branch v0.1.0 --depth 1 https://github.com/mnsgdhr/pivot-kit.git
+git clone --branch v0.1.1 --depth 1 https://github.com/mnsgdhr/t3code-plugins.git
 git clone --branch v0.1.14 --depth 1 -c core.autocrlf=false https://github.com/pingdotgg/t3code.git host
-node pivot-kit/kit.mjs plan host sidebar
-node pivot-kit/kit.mjs install host sidebar
+node t3code-plugins/kit.mjs plan host sidebar
+node t3code-plugins/kit.mjs install host sidebar
 cd host
 vp i --frozen-lockfile
 vp run dev
 ```
 
-Open the private pairing link printed in your terminal. Use the tree button above the thread list. Stop your dev process before removing the plugin with `node ../pivot-kit/kit.mjs remove . sidebar` from the host directory.
+Open the private pairing link printed in your terminal. Use the tree button above the thread list. Stop your dev process before removing the plugin with `node ../t3code-plugins/kit.mjs remove . sidebar` from the host directory.
 
 These plugins modify the host source. They cannot be loaded into an installed desktop binary or the hosted web app. Some share code, account types and database migrations. See [installation, access and removal](INSTALL.md) before enabling history import, memory, connectors or desktop control.
 
 ## Help shape the next release
 
-If a plugin saved you time, **star Pivot Kit** so you can find it again. A useful [bug report](https://github.com/mnsgdhr/pivot-kit/issues/new/choose) includes the plugin ID and a small example we can reproduce. [Contributions](CONTRIBUTING.md) and English UI translations are welcome.
+If a plugin saved you time, **star Pivot Kit** so you can find it again. A useful [bug report](https://github.com/mnsgdhr/t3code-plugins/issues/new/choose) includes the plugin ID and a small example we can reproduce. [Contributions](CONTRIBUTING.md) and English UI translations are welcome.
 
 [MIT source license](LICENSE) · [Attribution](NOTICE.md) · [Security](SECURITY.md)

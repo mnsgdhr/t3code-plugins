@@ -4,7 +4,9 @@
 
 ## Scope
 
-Use a trusted development machine. Git, Node 22+ for the installer and Vite+ with the host’s pinned Node version are required. The tested pairing is Pivot Kit v0.1.0 and [upstream v0.1.14](https://github.com/pingdotgg/t3code/tree/c0eed7328db2609e5a535be704e90638aef1c111). A fresh host checkout also works when you already have a desktop app. Leave installed apps, other checkouts, live data, accounts and shell profiles untouched.
+Use a trusted development machine. Git, Node 22+ for the installer and Vite+ with the host’s pinned Node version are required. The tested pairing is Pivot Kit v0.1.1 and [upstream v0.1.14](https://github.com/pingdotgg/t3code/tree/c0eed7328db2609e5a535be704e90638aef1c111). A fresh host checkout also works when you already have a desktop app. Leave installed apps, other checkouts, live data, accounts and shell profiles untouched.
+
+Existing **v0.1.0** installations keep their original checkout path and installer. Only the repository address changed. The lock file remains `.pivot-kit.json`.
 
 ## Agent checklist
 
@@ -13,12 +15,12 @@ Use a trusted development machine. Git, Node 22+ for the installer and Vite+ wit
 3. Preview and install. Replace `group-chat` with the requested ID. Multiple IDs can be separated by spaces.
 
 ```sh
-git clone --branch v0.1.0 --depth 1 https://github.com/mnsgdhr/pivot-kit.git
+git clone --branch v0.1.1 --depth 1 https://github.com/mnsgdhr/t3code-plugins.git
 git clone --branch v0.1.14 --depth 1 -c core.autocrlf=false -c core.longpaths=true https://github.com/pingdotgg/t3code.git host
-node pivot-kit/kit.mjs list
-node pivot-kit/kit.mjs plan host group-chat
-node pivot-kit/kit.mjs install host group-chat
-node pivot-kit/kit.mjs status host
+node t3code-plugins/kit.mjs list
+node t3code-plugins/kit.mjs plan host group-chat
+node t3code-plugins/kit.mjs install host group-chat
+node t3code-plugins/kit.mjs status host
 git -C host status --short
 git -C host diff --check
 ```
@@ -38,10 +40,10 @@ Open the pairing link locally. Keep it private. Never start against live userdat
 Stop the development process you started. From the parent of both clones use the same release and the same checkout. Each line is a separate example.
 
 ```sh
-node pivot-kit/kit.mjs install host sidebar
-node pivot-kit/kit.mjs remove host sidebar
-node pivot-kit/kit.mjs status host
-node pivot-kit/kit.mjs remove host group-chat
+node t3code-plugins/kit.mjs install host sidebar
+node t3code-plugins/kit.mjs remove host sidebar
+node t3code-plugins/kit.mjs status host
+node t3code-plugins/kit.mjs remove host group-chat
 ```
 
 `install` adds IDs. `set` replaces the selection. `plan` previews additions without writing. Keep `.pivot-kit.json` with the host changes until the last plugin is removed. Files are checked against the base or the last rendered hashes. A conflict stops installation before writes. Save local edits separately and use another fresh checkout if necessary. Prefer a fresh pair of clones for upgrades. No in-place migration from another release is promised.

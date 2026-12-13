@@ -1,5 +1,5 @@
 <svg width="1280" height="352" viewBox="0 0 1280 352" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
-<title id="title">Pivot Kit</title>
+<title id="title">Pivot Kit · Unofficial plugins for T3 Code</title>
 <desc id="desc">Fourteen source plugins for coding agents. A prompt fans out into three distinct routes that merge at a checkpoint.</desc>
 <defs>
  <pattern id="dots" width="25" height="25" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#49576c"/></pattern>
@@ -8,7 +8,7 @@
 <rect width="1280" height="352" rx="22" fill="url(#bg)"/>
 <rect x="622" y="22" width="634" height="308" fill="url(#dots)" opacity=".62"/>
 <g font-family="Arial, Helvetica, sans-serif">
- <text x="68" y="74" fill="#83efd4" font-size="18" letter-spacing="4" font-weight="bold">14 SOURCE PLUGINS</text>
+ <text x="68" y="74" fill="#83efd4" font-size="18" letter-spacing="4" font-weight="bold">T3CODE-PLUGINS  /  UNOFFICIAL</text>
  <text x="62" y="203" font-weight="bold" letter-spacing="-6" font-size="130" fill="#f5f6ff">Pivot Kit</text>
  <text x="69" y="276" font-size="30" fill="#bfccdc">Pick a feature. Ask your agent to install it.</text>
 </g>

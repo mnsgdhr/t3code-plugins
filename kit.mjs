@@ -20,6 +20,7 @@ const guard = (ok, message) => {
   if (!ok) throw new Error(message);
 };
 const state = ".pivot-kit.json";
+// The repository rename did not change the installed files or their lock format.
 const release = "0.1.0";
 
 function active(condition, ids) {
