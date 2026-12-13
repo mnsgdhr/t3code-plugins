@@ -1,4 +1,4 @@
-![Pivot Kit. Pick a feature. Ask your agent to install it.](docs/images/cover.svg)
+![t3code-plugins. Pick a feature. Ask your agent to install it.](docs/images/t3code-plugins.svg)
 
 [简体中文](README.zh-CN.md) · [Install with an agent](INSTALL.md) · [Screenshots](docs/gallery.md) · [Verification](docs/verification.md) · [Release notes](https://github.com/mnsgdhr/t3code-plugins/releases)
 
@@ -68,6 +68,6 @@ These plugins modify the host source. They cannot be loaded into an installed de
 
 ## Help shape the next release
 
-If a plugin saved you time, **star Pivot Kit** so you can find it again. A useful [bug report](https://github.com/mnsgdhr/t3code-plugins/issues/new/choose) includes the plugin ID and a small example we can reproduce. [Contributions](CONTRIBUTING.md) and English UI translations are welcome.
+If a plugin saved you time, **star t3code-plugins** so you can find it again. A useful [bug report](https://github.com/mnsgdhr/t3code-plugins/issues/new/choose) includes the plugin ID and a small example we can reproduce. [Contributions](CONTRIBUTING.md) and English UI translations are welcome.
 
 [MIT source license](LICENSE) · [Attribution](NOTICE.md) · [Security](SECURITY.md)

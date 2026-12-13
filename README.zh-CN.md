@@ -1,8 +1,8 @@
-![Pivot Kit](docs/images/cover.svg)
+![t3code-plugins · 14 个可按需安装的非官方源码插件](docs/images/t3code-plugins.svg)
 
 [English](README.md) · [安装说明](INSTALL.md) · [截图](docs/gallery.md) · [验证结果](docs/verification.md) · [版本发布](https://github.com/mnsgdhr/t3code-plugins/releases)
 
-**Pivot Kit 是适用于 T3 Code v0.1.14 的非官方源码插件合集**，独立维护，与 T3 Tools, Inc. 无隶属或背书关系。首版为预览版，需要本地源码环境。
+**t3code-plugins 是适用于 T3 Code v0.1.14 的非官方源码插件合集**，独立维护，与 T3 Tools, Inc. 无隶属或背书关系。首版为预览版，需要本地源码环境。
 
 # t3code-plugins · 14 个可按需安装的非官方插件
 
