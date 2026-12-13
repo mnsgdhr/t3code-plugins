@@ -132,7 +132,7 @@ export const SidebarDeviceHeader = memo(function SidebarDeviceHeader(props: {
         </span>
         {node.isPrimary && props.showPrimaryBadge ? (
           <span className="shrink-0 rounded-full border border-sidebar-border/80 bg-accent/70 px-1.5 py-px text-3xs font-medium text-sidebar-muted-foreground">
-            <T>本机</T>
+            <T>Local</T>
           </span>
         ) : null}
         {dot ? (
@@ -169,14 +169,12 @@ export const SidebarDeviceHeader = memo(function SidebarDeviceHeader(props: {
                   size="icon-xs"
                   variant="ghost-muted"
                   disabled={isSyncingSessions}
-                  aria-label={gt`同步「${{ device: node.label }}」的外部会话`}
+                  aria-label={gt`Sync external sessions for ${{ device: node.label }}`}
                   onClick={() => props.onSyncDeviceSessions?.(node)}
                 />
               }
               label={
-                <T>
-                  同步 <Var>{node.label}</Var> 的外部会话
-                </T>
+                <T>Sync sessions for <Var>{node.label}</Var></T>
               }
             >
               <RefreshCwIcon
@@ -192,14 +190,12 @@ export const SidebarDeviceHeader = memo(function SidebarDeviceHeader(props: {
                   data-sidebar-action-for={rowId}
                   size="icon-xs"
                   variant="ghost-muted"
-                  aria-label={gt`在「${{ device: node.label }}」新建会话`}
+                  aria-label={gt`New thread on ${{ device: node.label }}`}
                   onClick={() => props.onNewThreadOnDevice?.(node)}
                 />
               }
               label={
-                <T>
-                  在 <Var>{node.label}</Var> 新建会话
-                </T>
+                <T>New thread in <Var>{node.label}</Var></T>
               }
             >
               <SquarePenIcon aria-hidden />
@@ -274,7 +270,7 @@ export const SidebarDeviceAgentHeader = memo(function SidebarDeviceAgentHeader(p
           <BotIcon aria-hidden className="size-3.5 shrink-0 text-sidebar-muted-foreground/85" />
         )}
         <span className="min-w-0 flex-1 truncate text-2xs font-semibold tracking-wide text-sidebar-muted-foreground">
-          {node.isUnassigned ? <T>其他项目</T> : node.label}
+          {node.isUnassigned ? <T>Other projects</T> : node.label}
         </span>
         {dot ? (
           <span className={cn("size-1.5 shrink-0 rounded-full", TREE_DOT_CLASS_NAME[dot])}>
@@ -309,14 +305,12 @@ export const SidebarDeviceAgentHeader = memo(function SidebarDeviceAgentHeader(p
                 size="icon-xs"
                 variant="ghost-muted"
                 disabled={isSyncingSessions}
-                aria-label={gt`同步「${{ agent: node.label }}」的外部会话`}
+                aria-label={gt`Sync external sessions for ${{ agent: node.label }}`}
                 onClick={() => props.onSyncAgentSessions?.(node)}
               />
             }
             label={
-              <T>
-                同步 <Var>{node.label}</Var> 的外部会话
-              </T>
+              <T>Sync sessions for <Var>{node.label}</Var></T>
             }
           >
             <RefreshCwIcon
@@ -418,14 +412,12 @@ export const SidebarDeviceProjectHeader = memo(function SidebarDeviceProjectHead
                 size="icon-xs"
                 variant="ghost-muted"
                 disabled={isSyncingSessions}
-                aria-label={gt`同步「${{ project: node.displayName }}」的外部会话`}
+                aria-label={gt`Sync external sessions for ${{ project: node.displayName }}`}
                 onClick={() => props.onSyncSessions?.(node)}
               />
             }
             label={
-              <T>
-                同步 <Var>{node.displayName}</Var> 的外部会话
-              </T>
+              <T>Sync sessions for <Var>{node.displayName}</Var></T>
             }
           >
             <RefreshCwIcon
@@ -441,14 +433,12 @@ export const SidebarDeviceProjectHeader = memo(function SidebarDeviceProjectHead
               data-sidebar-action-for={rowId}
               size="icon-xs"
               variant="ghost-muted"
-              aria-label={gt`打开「${{ project: node.displayName }}」开发日志`}
+              aria-label={gt`Open timeline for ${{ project: node.displayName }}`}
               onClick={() => props.onOpenDevlog(node)}
             />
           }
           label={
-            <T>
-              <Var>{node.displayName}</Var> 开发日志
-            </T>
+            <T><Var>{node.displayName}</Var> timeline</T>
           }
         >
           <GitCommitHorizontalIcon aria-hidden />
@@ -460,14 +450,12 @@ export const SidebarDeviceProjectHeader = memo(function SidebarDeviceProjectHead
               data-sidebar-action-for={rowId}
               size="icon-xs"
               variant="ghost-muted"
-              aria-label={gt`在「${{ project: node.displayName }}」新建会话`}
+              aria-label={gt`New thread on ${{ project: node.displayName }}`}
               onClick={() => props.onNewThread(node)}
             />
           }
           label={
-            <T>
-              在 <Var>{node.displayName}</Var> 新建会话
-            </T>
+            <T>New thread in <Var>{node.displayName}</Var></T>
           }
         >
           <SquarePenIcon aria-hidden />

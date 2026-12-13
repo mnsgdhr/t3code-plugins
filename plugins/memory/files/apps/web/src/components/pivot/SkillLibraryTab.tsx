@@ -61,7 +61,7 @@ function SkillEditorCard({
   const [tagsRaw, setTagsRaw] = useState(initial?.tags.join(", ") ?? "");
   const [body, setBody] = useState(
     initial?.body ??
-      "## 使用场景\n\n当需要执行该专项任务时触发。\n\n## 执行步骤\n\n1. 先读取相关代码或上下文。\n2. 严格按规范完成修改并验证。",
+      gt`## When to use\n\nUse for this specific task.\n\n## Steps\n\n1. Read the relevant code and context.\n2. Follow the requirements and verify the changes.`,
   );
 
   const canSave = name.trim().length > 0 && body.trim().length > 0 && !isBusy;
@@ -76,11 +76,9 @@ function SkillEditorCard({
         <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
           <WrenchIcon className="size-4 text-pivot-accent" />
           {initial ? (
-            <T>
-              编辑技能 · $<Var>{initial.name}</Var>
-            </T>
+            <T>Edit skill · $<Var>{initial.name}</Var></T>
           ) : (
-            <T>新建 Pivot 统一技能</T>
+            <T>New skill</T>
           )}
         </div>
         <Button type="button" size="icon-xs" variant="ghost" onClick={onCancel}>
@@ -91,30 +89,30 @@ function SkillEditorCard({
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
         <div>
           <label className="block text-2xs font-medium text-muted-foreground">
-            <T>技能标识（用于 $ 唤起）</T>
+            <T>Skill ID (use with $)</T>
           </label>
           <input
             type="text"
             value={name}
             disabled={Boolean(initial)}
             onChange={(event) => setName(event.target.value)}
-            placeholder={gt`如 code-review 或 deploy-check`}
+            placeholder={gt`Example · code-review or deploy-check`}
             className="mt-1 h-8 w-full rounded-lg border border-border bg-background px-2.5 text-xs text-foreground outline-none focus:border-pivot-accent disabled:opacity-60"
           />
         </div>
         <div>
           <label className="block text-2xs font-medium text-muted-foreground">
-            <T>作用域</T>
+            <T>Scope</T>
           </label>
           <select
-            aria-label={gt`技能作用域`}
+            aria-label={gt`Skill scope`}
             value={scope}
             disabled={Boolean(initial) || (!projectCwd && scope === "global")}
             onChange={(event) => setScope(event.target.value as PivotSkillScope)}
             className="mt-1 h-8 w-full rounded-lg border border-border bg-background px-2 text-xs text-foreground outline-none focus:border-pivot-accent"
           >
-            <option value="global">{gt`全局技能（~/.t3/skills）`}</option>
-            {projectCwd ? <option value="project">{gt`当前项目技能（.t3/skills）`}</option> : null}
+            <option value="global">{gt`Global skill (~/.t3/skills)`}</option>
+            {projectCwd ? <option value="project">{gt`Project skill (.t3/skills)`}</option> : null}
           </select>
         </div>
       </div>
@@ -122,25 +120,25 @@ function SkillEditorCard({
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
         <div>
           <label className="block text-2xs font-medium text-muted-foreground">
-            <T>一句话描述（供自动匹配与目录展示）</T>
+            <T>Short description for search and matching</T>
           </label>
           <input
             type="text"
             value={description}
             onChange={(event) => setDescription(event.target.value)}
-            placeholder={gt`简述该技能解决什么问题`}
+            placeholder={gt`What does this skill help with?`}
             className="mt-1 h-8 w-full rounded-lg border border-border bg-background px-2.5 text-xs text-foreground outline-none focus:border-pivot-accent"
           />
         </div>
         <div>
           <label className="block text-2xs font-medium text-muted-foreground">
-            <T>标签（英文逗号分隔，可选）</T>
+            <T>Tags (comma-separated, optional)</T>
           </label>
           <input
             type="text"
             value={tagsRaw}
             onChange={(event) => setTagsRaw(event.target.value)}
-            placeholder={gt`如 react, lint, git`}
+            placeholder={gt`Example · react, lint, git`}
             className="mt-1 h-8 w-full rounded-lg border border-border bg-background px-2.5 text-xs text-foreground outline-none focus:border-pivot-accent"
           />
         </div>
@@ -148,7 +146,7 @@ function SkillEditorCard({
 
       <div className="mt-3">
         <label className="block text-2xs font-medium text-muted-foreground">
-          <T>SKILL.md 规范正文（发给被选中 Agent 的指导说明）</T>
+          <T>SKILL.md instructions for the selected agent</T>
         </label>
         <textarea
           rows={7}
@@ -160,7 +158,7 @@ function SkillEditorCard({
 
       <div className="mt-3 flex items-center justify-end gap-2">
         <Button type="button" size="xs" variant="ghost" onClick={onCancel}>
-          <T>取消</T>
+          <T>Cancel</T>
         </Button>
         <Button
           type="button"
@@ -187,7 +185,7 @@ function SkillEditorCard({
           }
         >
           <SaveIcon className="size-3" />
-          <T>保存到 Pivot 技能库</T>
+          <T>Save to skill library</T>
         </Button>
       </div>
     </div>
@@ -278,13 +276,11 @@ export function SkillLibraryTab({
                 )}
               >
                 {filter === "all" ? (
-                  <T>
-                    全部 (<Var>{skills.length}</Var>)
-                  </T>
+                  <T>All (<Var>{skills.length}</Var>)</T>
                 ) : filter === "global" ? (
-                  <T>全局技能</T>
+                  <T>Global skills</T>
                 ) : (
-                  <T>项目技能</T>
+                  <T>Project skills</T>
                 )}
               </button>
             ))}
@@ -296,7 +292,7 @@ export function SkillLibraryTab({
               type="text"
               value={search}
               onChange={(event) => setSearch(event.target.value)}
-              placeholder={gt`搜索技能名称、描述或标签…`}
+              placeholder={gt`Search skills, descriptions or tags…`}
               className="h-8 w-full rounded-lg border border-border bg-background pr-2.5 pl-8 text-xs text-foreground outline-none focus:border-pivot-accent"
             />
           </div>
@@ -312,7 +308,7 @@ export function SkillLibraryTab({
             onClick={() => onEnrichSkills(false)}
           >
             <TagIcon className="size-3" />
-            <T>AI 整理标签与简介</T>
+            <T>Generate tags and summaries</T>
           </Button>
           <Button
             type="button"
@@ -323,7 +319,7 @@ export function SkillLibraryTab({
             onClick={() => onImportExternal("global")}
           >
             <DownloadIcon className="size-3" />
-            <T>一键导入本机外部技能</T>
+            <T>Import local skills</T>
           </Button>
           {projectCwd ? (
             <Button
@@ -334,7 +330,7 @@ export function SkillLibraryTab({
               onClick={() => onImportExternal("project")}
             >
               <FolderCodeIcon className="size-3" />
-              <T>导入项目目录技能</T>
+              <T>Import project skills</T>
             </Button>
           ) : null}
           <Button
@@ -346,7 +342,7 @@ export function SkillLibraryTab({
             onClick={() => setEditing("new")}
           >
             <PlusIcon className="size-3" />
-            <T>新建技能</T>
+            <T>New skill</T>
           </Button>
         </div>
       </div>
@@ -357,11 +353,7 @@ export function SkillLibraryTab({
           data-testid="pivot-skill-import-result"
           className="rounded-xl border border-success/35 bg-success/10 px-3.5 py-2 text-xs text-success-foreground"
         >
-          <T>
-            已扫描 <Var>{lastImportResult.sourcesScanned.length}</Var> 个目录：新导入{" "}
-            <Var>{lastImportResult.imported.length}</Var> 项技能，跳过已存在{" "}
-            <Var>{lastImportResult.skippedCount}</Var> 项。
-          </T>
+          <T>Folders scanned <Var>{lastImportResult.sourcesScanned.length}</Var> · Skills imported{" "} <Var>{lastImportResult.imported.length}</Var> · Existing skills skipped{" "} <Var>{lastImportResult.skippedCount}</Var></T>
         </div>
       ) : null}
 
@@ -372,11 +364,7 @@ export function SkillLibraryTab({
           className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-info/35 bg-info/10 px-3.5 py-2 text-xs text-info-foreground"
         >
           <span>
-            <T>
-              已为 <Var>{lastEnrichResult.enrichedCount}</Var> 项技能生成标签与简短描述（跳过{" "}
-              <Var>{lastEnrichResult.skippedCount}</Var> 项，引擎：
-              <Var>{lastEnrichResult.engineUsed}</Var>）。
-            </T>
+            <T>Updated <Var>{lastEnrichResult.enrichedCount}</Var> skills (skipped{" "} <Var>{lastEnrichResult.skippedCount}</Var>, model <Var>{lastEnrichResult.engineUsed}</Var>).</T>
           </span>
           <button
             type="button"
@@ -384,7 +372,7 @@ export function SkillLibraryTab({
             onClick={() => onEnrichSkills(true)}
             className="cursor-pointer font-medium underline-offset-2 hover:underline disabled:opacity-50"
           >
-            <T>全部重新生成</T>
+            <T>Regenerate all</T>
           </button>
         </div>
       ) : null}
@@ -402,7 +390,7 @@ export function SkillLibraryTab({
                 : "border-border bg-card/70 text-muted-foreground hover:text-foreground",
             )}
           >
-            <T>全部标签</T>
+            <T>All tags</T>
           </button>
           {topTags.map(([tag, count]) => {
             const selected = activeSelectedTag === tag;
@@ -447,14 +435,10 @@ export function SkillLibraryTab({
       {filteredSkills.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-border bg-card/50 px-6 py-12 text-center">
           <div className="text-sm font-medium text-foreground">
-            <T>统一技能库暂时为空</T>
+            <T>No skills yet</T>
           </div>
           <p className="mt-1.5 text-xs text-muted-foreground">
-            <T>
-              点击右上角「一键导入本机外部技能」汇总 ~/.claude/skills、~/.codex/skills、~/.gemini
-              技能，或直接「新建技能」。开启后在智能路由和所有 Agent 对话中都能通过 $
-              唤起并自动按需注入。
-            </T>
+            <T>Import skills from your local Claude, Codex or Gemini directories, or create one. Enable a skill to invoke it with $ or match it automatically.</T>
           </p>
         </div>
       ) : (
@@ -490,13 +474,11 @@ export function SkillLibraryTab({
                           ) : (
                             <GlobeIcon className="size-2.5" />
                           )}
-                          {skill.scope === "project" ? <T>项目</T> : <T>全局</T>}
+                          {skill.scope === "project" ? <T>Project</T> : <T>Global</T>}
                         </span>
                         {skill.usageCount > 0 ? (
                           <span className="rounded-full bg-muted px-2 py-0.5 text-3xs text-muted-foreground tabular-nums">
-                            <T>
-                              命中 <Var>{skill.usageCount}</Var> 次
-                            </T>
+                            <T>Uses <Var>{skill.usageCount}</Var></T>
                           </span>
                         ) : null}
                       </div>
@@ -510,7 +492,7 @@ export function SkillLibraryTab({
                         type="button"
                         size="icon-xs"
                         variant="ghost"
-                        aria-label={gt`编辑技能 ${{ name: skill.name }}`}
+                        aria-label={gt`Edit skill ${{ name: skill.name }}`}
                         onClick={() => setEditing(skill)}
                       >
                         <PencilIcon className="size-3.5" />
@@ -519,7 +501,7 @@ export function SkillLibraryTab({
                         type="button"
                         size="icon-xs"
                         variant="ghost"
-                        aria-label={gt`删除技能 ${{ name: skill.name }}`}
+                        aria-label={gt`Delete skill ${{ name: skill.name }}`}
                         disabled={isBusy}
                         onClick={() => onDeleteSkill(skill)}
                       >
@@ -567,7 +549,7 @@ export function SkillLibraryTab({
                           onCheckedChange={(checked) => onToggleSkill(skill, { enabled: checked })}
                         />
                         <span className="text-foreground/85">
-                          <T>启用分发</T>
+                          <T>Enable sharing</T>
                         </span>
                       </label>
                       <label className="inline-flex cursor-pointer items-center gap-1.5">
@@ -579,7 +561,7 @@ export function SkillLibraryTab({
                           }
                         />
                         <span className="text-foreground/85">
-                          <T>自动匹配</T>
+                          <T>Automatic match</T>
                         </span>
                       </label>
                     </div>
@@ -592,19 +574,16 @@ export function SkillLibraryTab({
                       className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-border bg-background/80 px-2 py-0.5 text-3xs font-medium text-muted-foreground transition hover:text-foreground"
                     >
                       <Link2Icon className="size-3" />
-                      <T>
-                        软链同步
-                        <Var>
+                      <T>Sync symlink <Var>
                           {skill.syncedTargets.length > 0 ? ` (${skill.syncedTargets.length})` : ""}
-                        </Var>
-                      </T>
+                        </Var></T>
                     </button>
                   </div>
 
                   {isSymlinkMenuOpen ? (
                     <div className="flex flex-wrap items-center gap-1.5 rounded-lg border border-border/75 bg-muted/40 px-2.5 py-2 text-3xs">
                       <span className="text-muted-foreground">
-                        <T>同步软链到外部 CLI：</T>
+                        <T>Sync symlinks to other CLIs</T>
                       </span>
                       {SYNC_TARGET_OPTIONS.map((opt) => {
                         const active = skill.syncedTargets.includes(opt.target);

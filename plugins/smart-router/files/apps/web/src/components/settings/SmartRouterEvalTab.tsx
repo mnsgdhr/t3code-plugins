@@ -121,7 +121,7 @@ export function SmartRouterEvalTab({
         if (!isCurrentTarget(targetEnvId)) return;
         setBusyAction(null);
         if (res._tag === "Success") {
-          setMessageText(gt`已记录人工黄金反馈并更新错题本。`);
+          setMessageText(gt`Feedback saved and examples updated.`);
           loadSummary(preference);
         } else {
           setErrorText(errorDisplayMessage(squashAtomCommandFailure(res)));
@@ -144,7 +144,7 @@ export function SmartRouterEvalTab({
       setBusyAction(null);
       if (res._tag === "Success") {
         setMessageText(
-          gt`已完成 ${{ count: String(res.value.sampleCount) }} 条真实样本的影子 A/B 对比。`,
+          gt`Compared ${{ count: String(res.value.sampleCount) }} samples in a shadow test.`,
         );
         loadSummary(preference);
       } else {
@@ -165,7 +165,7 @@ export function SmartRouterEvalTab({
       if (res._tag === "Success") {
         setExportInfo(res.value);
         setMessageText(
-          gt`已导出训练集 ${{ train: String(res.value.trainCount) }} 条 + Holdout 验证集 ${{ valid: String(res.value.holdoutCount) }} 条。`,
+          gt`Exported ${{ train: String(res.value.trainCount) }} training and ${{ valid: String(res.value.holdoutCount) }} holdout samples.`,
         );
       } else {
         setErrorText(errorDisplayMessage(squashAtomCommandFailure(res)));
@@ -201,7 +201,7 @@ export function SmartRouterEvalTab({
       setBusyAction(null);
       if (res._tag === "Success") {
         setSummary(res.value);
-        setMessageText(gt`已切换生效 LoRA 版本。`);
+        setMessageText(gt`Active LoRA version changed.`);
       } else {
         setErrorText(errorDisplayMessage(squashAtomCommandFailure(res)));
       }
@@ -215,14 +215,14 @@ export function SmartRouterEvalTab({
         <div className="flex items-center gap-2">
           <BarChart3Icon className="size-4 text-pivot-accent" />
           <span className="text-xs font-semibold text-foreground">
-            <T>Pareto 性能 × 花费偏好</T>
+            <T>Cost and performance trade-off</T>
           </span>
           <div className="flex items-center gap-1 rounded-lg border border-border bg-background p-0.5">
             {(
               [
-                { id: "cost_first", label: gt`偏省钱` },
-                { id: "balanced", label: gt`均衡` },
-                { id: "quality_first", label: gt`偏稳妥` },
+                { id: "cost_first", label: gt`Lower cost` },
+                { id: "balanced", label: gt`Balanced` },
+                { id: "quality_first", label: gt`Higher reliability` },
               ] as const
             ).map((opt) => (
               <button
@@ -253,7 +253,7 @@ export function SmartRouterEvalTab({
           onClick={() => loadSummary(preference)}
         >
           <RefreshCwIcon className={cn("size-3", busyAction === "summary" && "animate-spin")} />
-          <T>刷新评估数据</T>
+          <T>Refresh metrics</T>
         </Button>
       </div>
 
@@ -275,35 +275,31 @@ export function SmartRouterEvalTab({
           <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
             <div className="rounded-xl border border-border bg-card/40 p-3">
               <div className="text-3xs text-muted-foreground">
-                <T>一次通过率</T>
+                <T>First-pass success</T>
               </div>
               <div className="mt-1 font-mono text-lg font-semibold text-foreground">
                 {pct(summary.metrics.estimatedFirstPassRate)}
               </div>
               <div className="text-3xs text-muted-foreground">
-                <T>
-                  已标注 <Var>{summary.labeledDecisions}</Var> / <Var>{summary.totalDecisions}</Var>
-                </T>
+                <T>Labeled <Var>{summary.labeledDecisions}</Var> / <Var>{summary.totalDecisions}</Var></T>
               </div>
             </div>
 
             <div className="rounded-xl border border-border bg-card/40 p-3">
               <div className="text-3xs text-muted-foreground">
-                <T>成本节省率（对比全强档）</T>
+                <T>Savings vs. highest tier</T>
               </div>
               <div className="mt-1 font-mono text-lg font-semibold text-success">
                 {pct(summary.metrics.costSavingsRate)}
               </div>
               <div className="text-3xs text-muted-foreground">
-                <T>
-                  过配率 <Var>{pct(summary.metrics.overRouteRate)}</Var>
-                </T>
+                <T>Overprovisioned <Var>{pct(summary.metrics.overRouteRate)}</Var></T>
               </div>
             </div>
 
             <div className="rounded-xl border border-border bg-card/40 p-3">
               <div className="text-3xs text-muted-foreground">
-                <T>欠配翻车率（红线 &lt;5%）</T>
+                <T>Underpowered failures (target below 5%)</T>
               </div>
               <div
                 className={cn(
@@ -314,23 +310,19 @@ export function SmartRouterEvalTab({
                 {pct(summary.metrics.underRouteRate)}
               </div>
               <div className="text-3xs text-muted-foreground">
-                <T>
-                  错题本 <Var>{summary.mistakeExemplarCount}</Var> 条
-                </T>
+                <T>Correction examples <Var>{summary.mistakeExemplarCount}</Var></T>
               </div>
             </div>
 
             <div className="rounded-xl border border-border bg-card/40 p-3">
               <div className="text-3xs text-muted-foreground">
-                <T>Pareto 综合效用分</T>
+                <T>Overall utility</T>
               </div>
               <div className="mt-1 font-mono text-lg font-semibold text-pivot-accent">
                 {summary.metrics.utilityScore.toFixed(3)}
               </div>
               <div className="text-3xs text-muted-foreground">
-                <T>
-                  平均判档 <Var>{summary.metrics.avgLatencyMs}</Var>ms
-                </T>
+                <T>Mean latency <Var>{summary.metrics.avgLatencyMs}</Var> ms</T>
               </div>
             </div>
           </div>
@@ -340,12 +332,10 @@ export function SmartRouterEvalTab({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <div className="text-xs font-semibold text-foreground">
-                  <T>离线影子 A/B 对比（纯规则 vs Qwen3-4B vs Qwen3-8B）</T>
+                  <T>Offline comparison · Rules, Qwen3-4B and Qwen3-8B</T>
                 </div>
                 <div className="text-2xs text-muted-foreground">
-                  <T>
-                    用同一批历史真实已标注 Prompt 免费在本地重放对比，零 API 花费直接看各模型差异。
-                  </T>
+                  <T>Replay the same labeled prompts locally and compare results without API charges.</T>
                 </div>
               </div>
               <Button
@@ -356,7 +346,7 @@ export function SmartRouterEvalTab({
                 onClick={handleRunShadow}
               >
                 <FlaskConicalIcon className="size-3" />
-                <T>运行影子 A/B 对比</T>
+                <T>Run comparison</T>
               </Button>
             </div>
 
@@ -366,25 +356,25 @@ export function SmartRouterEvalTab({
                   <thead>
                     <tr className="border-b border-border text-muted-foreground">
                       <th className="py-1.5 pr-2 font-medium">
-                        <T>引擎</T>
+                        <T>Engine</T>
                       </th>
                       <th className="px-2 py-1.5 font-medium">
-                        <T>精准命中</T>
+                        <T>Exact match</T>
                       </th>
                       <th className="px-2 py-1.5 font-medium">
-                        <T>一次通过</T>
+                        <T>First pass</T>
                       </th>
                       <th className="px-2 py-1.5 font-medium">
-                        <T>省钱率</T>
+                        <T>Savings</T>
                       </th>
                       <th className="px-2 py-1.5 font-medium">
-                        <T>欠配率</T>
+                        <T>Underpowered</T>
                       </th>
                       <th className="px-2 py-1.5 font-medium">
-                        <T>均耗时</T>
+                        <T>Mean time</T>
                       </th>
                       <th className="py-1.5 pl-2 font-medium">
-                        <T>效用总分</T>
+                        <T>Utility</T>
                       </th>
                     </tr>
                   </thead>
@@ -407,7 +397,7 @@ export function SmartRouterEvalTab({
               </div>
             ) : (
               <div className="rounded-lg border border-dashed border-border px-3 py-2.5 text-center text-2xs text-muted-foreground">
-                <T>尚未运行影子对比。对下方记录点几条纠偏或确认后即可一键对比。</T>
+                <T>Label some decisions below to run your first comparison.</T>
               </div>
             )}
           </div>
@@ -415,11 +405,11 @@ export function SmartRouterEvalTab({
           {/* Recent decisions + 1-click feedback */}
           <div className="space-y-2.5 rounded-xl border border-border bg-card/40 p-3.5">
             <div className="text-xs font-semibold text-foreground">
-              <T>最近路由决策记录（支持一键黄金纠偏）</T>
+              <T>Recent routing decisions</T>
             </div>
             {summary.recentDecisions.length === 0 ? (
               <div className="rounded-lg border border-dashed border-border px-3 py-3 text-center text-2xs text-muted-foreground">
-                <T>暂无路由决策记录。可在「本地判档引擎」试跑或在聊天中选用「智能路由」。</T>
+                <T>No decisions yet. Test the classifier or select Smart Router in a chat.</T>
               </div>
             ) : (
               <div className="max-h-72 space-y-1.5 overflow-y-auto pr-1">
@@ -457,21 +447,19 @@ export function SmartRouterEvalTab({
                         {rec.labelSource ? (
                           <span className="rounded bg-muted px-1.5 py-0.5 text-foreground">
                             {rec.labelSource === "manual_selection" ? (
-                              <T>手选直标</T>
+                              <T>Manual label</T>
                             ) : rec.labelSource === "user_feedback" ? (
-                              <T>人工纠偏</T>
+                              <T>Correction</T>
                             ) : rec.labelSource === "judge_8b" ? (
-                              <T>8B 裁决</T>
+                              <T>8B review</T>
                             ) : (
-                              <T>自动结算</T>
+                              <T>Automatic result</T>
                             )}
                           </span>
                         ) : null}
                         {rec.goldTier ? (
                           <span className="rounded bg-muted px-1.5 py-0.5 text-foreground">
-                            <T>
-                              最优：<Var>{m(TIER_SHORT_LABEL[rec.goldTier])}</Var>
-                            </T>
+                            <T>Best · <Var>{m(TIER_SHORT_LABEL[rec.goldTier])}</Var></T>
                           </span>
                         ) : null}
                       </div>
@@ -482,17 +470,17 @@ export function SmartRouterEvalTab({
                         size="xs"
                         variant="ghost"
                         disabled={busyAction !== null || !canSubmitFeedback}
-                        title={gt`选弱了（标记为欠配并加入错题本）`}
+                        title={gt`Too weak. Record as underpowered.`}
                         onClick={() => handleFeedback(rec.id, "too_weak")}
                       >
                         <ArrowUpIcon className="size-3 text-destructive" />
-                        <T>选弱</T>
+                        <T>Too weak</T>
                       </Button>
                       <Button
                         size="xs"
                         variant="ghost"
                         disabled={busyAction !== null || !canSubmitFeedback}
-                        title={gt`分档刚好合适`}
+                        title={gt`Right tier`}
                         onClick={() => handleFeedback(rec.id, "just_right")}
                       >
                         <CheckIcon className="size-3 text-success" />
@@ -501,11 +489,11 @@ export function SmartRouterEvalTab({
                         size="xs"
                         variant="ghost"
                         disabled={busyAction !== null || !canSubmitFeedback}
-                        title={gt`选贵了（标记为过配并加入错题本）`}
+                        title={gt`Too costly. Record as overprovisioned.`}
                         onClick={() => handleFeedback(rec.id, "too_expensive")}
                       >
                         <ArrowDownIcon className="size-3 text-warning" />
-                        <T>选贵</T>
+                        <T>Too costly</T>
                       </Button>
                     </div>
                   </div>
@@ -519,18 +507,14 @@ export function SmartRouterEvalTab({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <div className="text-xs font-semibold text-foreground">
-                  <T>Stage 2 数据飞轮：JSONL 导出与后台 LoRA 门禁训练</T>
+                  <T>Training data · JSONL export and background LoRA training</T>
                 </div>
                 <div className="text-2xs text-muted-foreground">
-                  <T>
-                    已标注 <Var>{summary.labeledDecisions}</Var> /{" "}
-                    <Var>{summary.nextLoraThreshold}</Var> 条推荐 LoRA 门槛 ·{" "}
-                    <Var>
+                  <T>Labeled <Var>{summary.labeledDecisions}</Var> /{" "} <Var>{summary.nextLoraThreshold}</Var> suggested samples for LoRA ·{" "} <Var>
                       {summary.mlxAvailable
-                        ? gt`本机已检测到 mlx_lm`
-                        : gt`未安装 mlx_lm（可运行 uv tool install mlx-lm）`}
-                    </Var>
-                  </T>
+                        ? gt`mlx_lm detected`
+                        : gt`Install mlx_lm with uv tool install mlx-lm`}
+                    </Var></T>
                 </div>
               </div>
               <div className="flex items-center gap-1.5">
@@ -541,7 +525,7 @@ export function SmartRouterEvalTab({
                   onClick={handleExportDataset}
                 >
                   <DownloadIcon className="size-3" />
-                  <T>导出 JSONL</T>
+                  <T>Export JSONL</T>
                 </Button>
                 <Button
                   size="xs"
@@ -549,7 +533,7 @@ export function SmartRouterEvalTab({
                   disabled={busyAction !== null || !canMaintainLora}
                   onClick={handleTrainLora}
                 >
-                  <T>触发 LoRA 训练</T>
+                  <T>Start LoRA training</T>
                 </Button>
               </div>
             </div>
@@ -580,7 +564,7 @@ export function SmartRouterEvalTab({
                       onClick={() => handleRollback(ver.active ? null : ver.versionId)}
                     >
                       <RotateCcwIcon className="size-3" />
-                      {ver.active ? <T>停用</T> : <T>切换启用</T>}
+                      {ver.active ? <T>Disable</T> : <T>Activate</T>}
                     </Button>
                   </div>
                 ))}
@@ -590,7 +574,7 @@ export function SmartRouterEvalTab({
         </>
       ) : (
         <div className="rounded-xl border border-dashed border-border px-4 py-6 text-center text-xs text-muted-foreground">
-          <T>点击右上角「刷新评估数据」加载 SQLite 路由遥测与性能/花费指标。</T>
+          <T>Refresh metrics to load routing decisions, performance and cost data.</T>
         </div>
       )}
     </div>

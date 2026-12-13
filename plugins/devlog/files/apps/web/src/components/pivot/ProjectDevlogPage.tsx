@@ -238,7 +238,7 @@ export function ProjectDevlogPage() {
       ? devlogOverride.data
       : devlogQuery.data;
 
-  const activeProjectName = activeProject?.title ?? devlog?.projectName ?? gt`未选择项目`;
+  const activeProjectName = activeProject?.title ?? devlog?.projectName ?? gt`No project selected`;
 
   const selectedEntry =
     devlog && selectedEntryId
@@ -368,7 +368,7 @@ export function ProjectDevlogPage() {
         if (result._tag === "Success") {
           setDevlogOverride({ refKey: callRefKey, data: result.value });
         } else {
-          setErrorMessage(gt`整理项目开发日志失败，请稍后重试。`);
+          setErrorMessage(gt`Could not organize the timeline. Try again later.`);
         }
       });
   };
@@ -400,7 +400,7 @@ export function ProjectDevlogPage() {
       if (result._tag === "Success") {
         setDevlogOverride({ refKey: callRefKey, data: result.value });
       } else {
-        setErrorMessage(gt`保存需求修改失败。`);
+        setErrorMessage(gt`Could not save the request.`);
       }
     });
   };
@@ -422,7 +422,7 @@ export function ProjectDevlogPage() {
         setDevlogOverride({ refKey: callRefKey, data: result.value });
         setSelectedEntryId(targetEntryId);
       } else {
-        setErrorMessage(gt`合并需求失败。`);
+        setErrorMessage(gt`Could not merge requests.`);
       }
     });
   };
@@ -443,7 +443,7 @@ export function ProjectDevlogPage() {
       if (result._tag === "Success") {
         setDevlogOverride({ refKey: callRefKey, data: result.value });
       } else {
-        setErrorMessage(gt`拆分迭代记录失败。`);
+        setErrorMessage(gt`Could not split the iteration.`);
       }
     });
   };
@@ -464,12 +464,12 @@ export function ProjectDevlogPage() {
               onClick={handleBackToChat}
             >
               <ArrowLeftIcon className="size-3.5" />
-              <T>返回对话</T>
+              <T>Back to chat</T>
             </Button>
 
             <span className="h-4 w-px bg-border" aria-hidden="true" />
 
-            <WorkspaceBreadcrumb ariaLabel={gt`项目开发日志`}>
+            <WorkspaceBreadcrumb ariaLabel={gt`Project timeline`}>
               <WorkspaceBreadcrumbItem>
                 <span className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground">
                   {activeProject ? (
@@ -496,7 +496,7 @@ export function ProjectDevlogPage() {
                   <WorkspaceBreadcrumbText>
                     <span className="inline-flex items-center gap-1.5">
                       <GitCommitHorizontalIcon className="size-3.5 text-pivot-accent" />
-                      <T>开发日志</T>
+                      <T>Timeline</T>
                     </span>
                   </WorkspaceBreadcrumbText>
                 </WorkspaceBreadcrumbItem>
@@ -512,12 +512,12 @@ export function ProjectDevlogPage() {
                 className="inline-flex h-7 items-center rounded-lg border border-border bg-card shadow-2xs"
               >
                 <span className="hidden px-2 text-2xs font-medium text-muted-foreground xl:inline">
-                  <T>字号</T>
+                  <T>Font size</T>
                 </span>
                 <button
                   type="button"
                   data-testid="devlog-font-dec"
-                  aria-label={gt`减小字号`}
+                  aria-label={gt`Decrease font size`}
                   disabled={fontScale <= DEVLOG_FONT_SCALE_MIN}
                   onClick={() => updateFontScale(fontScale - DEVLOG_FONT_SCALE_STEP)}
                   className="inline-flex h-full cursor-pointer items-center justify-center px-2 text-xs font-semibold text-foreground/85 transition hover:bg-muted disabled:cursor-not-allowed disabled:opacity-40 xl:border-l xl:border-border/75"
@@ -527,7 +527,7 @@ export function ProjectDevlogPage() {
                 <button
                   type="button"
                   data-testid="devlog-font-reset"
-                  aria-label={gt`重置默认字号`}
+                  aria-label={gt`Reset font size`}
                   onClick={() => updateFontScale(1)}
                   className="inline-flex h-full min-w-10 cursor-pointer items-center justify-center border-l border-border/75 px-1.5 text-2xs font-medium tabular-nums text-foreground/85 transition hover:bg-muted"
                 >
@@ -536,7 +536,7 @@ export function ProjectDevlogPage() {
                 <button
                   type="button"
                   data-testid="devlog-font-inc"
-                  aria-label={gt`增大字号`}
+                  aria-label={gt`Increase font size`}
                   disabled={fontScale >= DEVLOG_FONT_SCALE_MAX}
                   onClick={() => updateFontScale(fontScale + DEVLOG_FONT_SCALE_STEP)}
                   className="inline-flex h-full cursor-pointer items-center justify-center border-l border-border/75 px-2 text-xs font-semibold text-foreground/85 transition hover:bg-muted disabled:cursor-not-allowed disabled:opacity-40"
@@ -552,12 +552,12 @@ export function ProjectDevlogPage() {
                 className="inline-flex h-7 items-center rounded-lg border border-border bg-card shadow-2xs"
               >
                 <span className="hidden px-2 text-2xs font-medium text-muted-foreground xl:inline">
-                  <T>视图</T>
+                  <T>View</T>
                 </span>
                 <button
                   type="button"
                   data-testid="devlog-zoom-out"
-                  aria-label={gt`缩小视图`}
+                  aria-label={gt`Zoom out`}
                   disabled={derivedCamera.scale <= DEVLOG_ZOOM_MIN}
                   onClick={() => handleZoomStep(-1)}
                   className="inline-flex h-full cursor-pointer items-center justify-center px-1.5 text-foreground/85 transition hover:bg-muted disabled:cursor-not-allowed disabled:opacity-40 xl:border-l xl:border-border/75"
@@ -567,7 +567,7 @@ export function ProjectDevlogPage() {
                 <button
                   type="button"
                   data-testid="devlog-zoom-reset"
-                  aria-label={gt`重置视图为 100%`}
+                  aria-label={gt`Reset zoom to 100%`}
                   onClick={handleZoomReset}
                   className="inline-flex h-full min-w-10 cursor-pointer items-center justify-center border-l border-border/75 px-1.5 text-2xs font-medium tabular-nums text-foreground/85 transition hover:bg-muted"
                 >
@@ -576,7 +576,7 @@ export function ProjectDevlogPage() {
                 <button
                   type="button"
                   data-testid="devlog-zoom-in"
-                  aria-label={gt`放大视图`}
+                  aria-label={gt`Zoom in`}
                   disabled={derivedCamera.scale >= DEVLOG_ZOOM_MAX}
                   onClick={() => handleZoomStep(1)}
                   className="inline-flex h-full cursor-pointer items-center justify-center border-l border-border/75 px-1.5 text-foreground/85 transition hover:bg-muted disabled:cursor-not-allowed disabled:opacity-40"
@@ -586,7 +586,7 @@ export function ProjectDevlogPage() {
                 <button
                   type="button"
                   data-testid="devlog-zoom-fit"
-                  aria-label={gt`适应窗口`}
+                  aria-label={gt`Fit to window`}
                   onClick={handleFitCanvas}
                   className="inline-flex h-full cursor-pointer items-center justify-center border-l border-border/75 px-1.5 text-foreground/85 transition hover:bg-muted"
                 >
@@ -602,18 +602,16 @@ export function ProjectDevlogPage() {
               >
                 <CpuIcon className="size-3 text-pivot-accent" />
                 {engineUsed === "local:qwen3-8b" ? (
-                  <T>Qwen3-8B 智能归并</T>
+                  <T>Group with Qwen3-8B</T>
                 ) : engineUsed === "local:qwen3-4b-instruct" ? (
-                  <T>Qwen3-4B 智能归并</T>
+                  <T>Group with Qwen3-4B</T>
                 ) : engineUsed.startsWith("local:") ? (
-                  <T>本地模型智能归并</T>
+                  <T>Group with local model</T>
                 ) : (
-                  <T>结构化归并</T>
+                  <T>Group by structure</T>
                 )}
                 <span className="opacity-50">·</span>
-                <T>
-                  <Var>{devlog.entries.length}</Var> 项需求
-                </T>
+                <T>Requests <Var>{devlog.entries.length}</Var></T>
               </span>
             ) : null}
 
@@ -633,10 +631,7 @@ export function ProjectDevlogPage() {
                   }
                 />
                 <TooltipPopup>
-                  <T>
-                    结构化项目日志已同步到 <Var>{devlog.docsExport.indexPath}</Var>（共{" "}
-                    <Var>{devlog.docsExport.filesWritten.length}</Var> 个文件）
-                  </T>
+                  <T>Timeline synced to <Var>{devlog.docsExport.indexPath}</Var> (files{" "} <Var>{devlog.docsExport.filesWritten.length}</Var>)</T>
                 </TooltipPopup>
               </Tooltip>
             ) : null}
@@ -651,7 +646,7 @@ export function ProjectDevlogPage() {
             >
               <RefreshCwIcon className={cn("size-3", busyAction === "sync" && "animate-spin")} />
               <span className="hidden lg:inline">
-                <T>同步新对话</T>
+                <T>Sync new messages</T>
               </span>
             </Button>
 
@@ -665,14 +660,14 @@ export function ProjectDevlogPage() {
             >
               <RotateCcwIcon className={cn("size-3", busyAction === "rebuild" && "animate-spin")} />
               <span className="hidden xl:inline">
-                <T>重新整理</T>
+                <T>Reorganize</T>
               </span>
             </Button>
 
             {selectableProjects.length > 1 ? (
               <select
                 data-testid="devlog-project-selector"
-                aria-label={gt`切换查看其他项目的开发日志`}
+                aria-label={gt`Switch project timeline`}
                 value={refKey ?? ""}
                 onChange={(event) => {
                   setOverrideSelection({
@@ -693,7 +688,7 @@ export function ProjectDevlogPage() {
                             const stat = envStats?.get(String(project.id));
                             const label =
                               stat && stat.total > 0
-                                ? gt`${{ title: project.title }}（${{ count: stat.total }} 会话）`
+                                ? gt`${{ title: project.title }} (threads ${{ count: stat.total }})`
                                 : project.title;
                             const optionValue = devlogProjectRefKey(
                               String(project.environmentId),
@@ -713,7 +708,7 @@ export function ProjectDevlogPage() {
                       const stat = envStats?.get(String(project.id));
                       const label =
                         stat && stat.total > 0
-                          ? gt`${{ title: project.title }}（${{ count: stat.total }} 会话）`
+                          ? gt`${{ title: project.title }} (threads ${{ count: stat.total }})`
                           : project.title;
                       const optionValue = devlogProjectRefKey(
                         String(project.environmentId),
@@ -743,10 +738,10 @@ export function ProjectDevlogPage() {
           <div className="max-w-md rounded-2xl border border-border bg-card/90 p-6 shadow-md">
             <GitCommitHorizontalIcon className="mx-auto size-8 text-pivot-accent" />
             <h2 className="mt-3 text-base font-semibold text-foreground">
-              <T>请先打开一个项目文件夹</T>
+              <T>Open a project folder first</T>
             </h2>
             <p className="mt-1.5 text-xs text-muted-foreground">
-              <T>开发日志绑定在具体项目下，用于跨会话汇总该项目的全部需求演进时间线。</T>
+              <T>The timeline combines requests from all conversations in one project.</T>
             </p>
           </div>
         </div>
@@ -754,9 +749,7 @@ export function ProjectDevlogPage() {
         <div className="pivot-canvas-studio flex min-h-0 flex-1 items-center justify-center p-8 text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card/90 px-4 py-2 text-xs font-medium text-muted-foreground shadow-sm">
             <RefreshCwIcon className="size-3.5 animate-spin text-pivot-accent" />
-            <T>
-              正在整理「<Var>{activeProjectName}</Var>」的项目开发日志…
-            </T>
+            <T>Organizing the timeline for <Var>{activeProjectName}</Var>…</T>
           </div>
         </div>
       ) : (

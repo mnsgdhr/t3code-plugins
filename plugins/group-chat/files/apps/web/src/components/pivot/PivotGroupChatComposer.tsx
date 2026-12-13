@@ -88,7 +88,7 @@ export function PivotGroupChatComposer(props: PivotGroupChatComposerProps) {
     const validFiles = files.filter((file) => file.size <= MAX_GROUP_CHAT_ATTACHMENT_BYTES);
     if (oversized.length > 0) {
       setAttachmentError(
-        gt`附件「${{ name: oversized[0]?.name || "attachment" }}」超过 8 MB 大小限制，已跳过。`,
+        gt`Skipped ${{ name: oversized[0]?.name || "attachment" }} because it exceeds 8 MB.`,
       );
     } else {
       setAttachmentError(null);
@@ -97,7 +97,7 @@ export function PivotGroupChatComposer(props: PivotGroupChatComposerProps) {
     setAttachments((prev) => {
       const remainingSlots = Math.max(0, MAX_GROUP_CHAT_ATTACHMENTS - prev.length);
       if (remainingSlots === 0) {
-        setAttachmentError(gt`单条消息最多支持 6 个附件。`);
+        setAttachmentError(gt`Attach up to six files per message.`);
         return prev;
       }
       const additions: PendingGroupChatAttachment[] = validFiles
@@ -274,7 +274,7 @@ export function PivotGroupChatComposer(props: PivotGroupChatComposerProps) {
                     onClick={() => setAttachmentError(null)}
                     className="cursor-pointer font-medium hover:underline"
                   >
-                    <T>关闭</T>
+                    <T>Close</T>
                   </button>
                 </div>
               ) : null}
@@ -305,7 +305,7 @@ export function PivotGroupChatComposer(props: PivotGroupChatComposerProps) {
                         <button
                           type="button"
                           onClick={() => removeAttachment(att.id)}
-                          aria-label={gt`移除 ${{ name: att.name }}`}
+                          aria-label={gt`Remove ${{ name: att.name }}`}
                           className="absolute top-1 right-1 flex size-4 cursor-pointer items-center justify-center rounded-full bg-background/85 text-foreground shadow-xs hover:bg-background"
                         >
                           <XIcon className="size-3" />
@@ -324,7 +324,7 @@ export function PivotGroupChatComposer(props: PivotGroupChatComposerProps) {
                         <button
                           type="button"
                           onClick={() => removeAttachment(att.id)}
-                          aria-label={gt`移除 ${{ name: att.name }}`}
+                          aria-label={gt`Remove ${{ name: att.name }}`}
                           className="cursor-pointer text-muted-foreground hover:text-foreground"
                         >
                           <XIcon className="size-3" />
@@ -359,7 +359,7 @@ export function PivotGroupChatComposer(props: PivotGroupChatComposerProps) {
                     onOpenWhiteboard={() => setIsWhiteboardOpen(true)}
                   />
                   <span className="hidden text-3xs text-muted-foreground sm:inline">
-                    <T>支持图片/文件上传、拖拽、粘贴与画板绘图</T>
+                    <T>Drop, paste or upload files and images, or sketch on the whiteboard</T>
                   </span>
                 </div>
 
@@ -370,7 +370,7 @@ export function PivotGroupChatComposer(props: PivotGroupChatComposerProps) {
                         type="submit"
                         size="icon-sm-pill"
                         data-testid="group-chat-composer-send"
-                        aria-label={props.isSending ? gt`发送中` : gt`发送讨论内容`}
+                        aria-label={props.isSending ? gt`Sending` : gt`Send to group`}
                         disabled={props.disabled || props.isSending || !hasSendableContent}
                       />
                     }
@@ -382,7 +382,7 @@ export function PivotGroupChatComposer(props: PivotGroupChatComposerProps) {
                     )}
                   </TooltipTrigger>
                   <TooltipPopup side="top">
-                    {props.isSending ? <T>发送中…</T> : <T>发送 (Enter)</T>}
+                    {props.isSending ? <T>Sending…</T> : <T>Send (Enter)</T>}
                   </TooltipPopup>
                 </Tooltip>
               </div>

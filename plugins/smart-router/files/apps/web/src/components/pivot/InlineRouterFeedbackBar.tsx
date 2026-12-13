@@ -106,7 +106,7 @@ export function InlineRouterFeedbackBar({
       <div className="flex min-w-0 flex-wrap items-center gap-1.5">
         <RouteIcon className="size-3 shrink-0 text-primary" />
         <span className="font-medium text-foreground">
-          {isManualShadow ? <T>手选对照</T> : <T>本轮路由</T>}
+          {isManualShadow ? <T>Manual comparison</T> : <T>Routing this turn</T>}
         </span>
         <span
           className={cn(
@@ -123,16 +123,12 @@ export function InlineRouterFeedbackBar({
         ) : null}
         {isManualShadow && record.goldTier ? (
           <span className="rounded bg-muted px-1.5 py-0.5 text-3xs text-foreground">
-            <T>
-              实选：<Var>{m(TIER_SHORT_LABEL[record.goldTier])}</Var>
-            </T>
+            <T>Selected <Var>{m(TIER_SHORT_LABEL[record.goldTier])}</Var></T>
           </span>
         ) : null}
         {isUserVerified && record.goldTier ? (
           <span className="rounded bg-muted px-1.5 py-0.5 text-3xs text-foreground">
-            <T>
-              已标注：<Var>{m(TIER_SHORT_LABEL[record.goldTier])}</Var>
-            </T>
+            <T>Rated <Var>{m(TIER_SHORT_LABEL[record.goldTier])}</Var></T>
           </span>
         ) : null}
       </div>
@@ -146,7 +142,7 @@ export function InlineRouterFeedbackBar({
           onClick={() => submit("too_weak")}
         >
           <ArrowUpIcon className="size-3 text-destructive" />
-          <T>选弱</T>
+          <T>Too weak</T>
         </Button>
         <Button
           data-testid="inline-router-fb-ok"
@@ -158,7 +154,7 @@ export function InlineRouterFeedbackBar({
           onClick={() => submit("just_right")}
         >
           <CheckIcon className="size-3 text-primary" />
-          <T>合适</T>
+          <T>Good fit</T>
         </Button>
         <Button
           data-testid="inline-router-fb-expensive"
@@ -168,7 +164,7 @@ export function InlineRouterFeedbackBar({
           onClick={() => submit("too_expensive")}
         >
           <ArrowDownIcon className="size-3" />
-          <T>选贵</T>
+          <T>Too costly</T>
         </Button>
       </div>
     </div>

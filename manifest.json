@@ -976,6 +976,20 @@
       "edits": [
         "plugins/_shared/edits/apps/server/src/persistence/Sqlite.test.ts.kit"
       ]
+    },
+    "apps/web/src/i18n/translations/zh.json": {
+      "edits": [
+        "plugins/_shared/edits/apps/web/src/i18n/translations/zh.json.kit"
+      ]
+    },
+    "apps/web/src/state/server.ts": {
+      "edits": [
+        "plugins/smart-router/edits/apps/web/src/state/server.ts.kit"
+      ]
+    },
+    "apps/web/src/state/routerMessages.ts": {
+      "source": "plugins/smart-router/files/apps/web/src/state/routerMessages.ts",
+      "when": "smart-router"
     }
   }
 }

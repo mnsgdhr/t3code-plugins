@@ -66,7 +66,7 @@ export const reSignPivotAssetUrl = Effect.fn("PivotAssistantHttp.reSignPivotAsse
 });
 
 // @kit bot
-function renderOAuthCallbackHtml(result: {
+function renderOAuthCallbackHtml(language: string | undefined, result: {
   readonly connectorId?: "google" | "composio";
   readonly app?: string | null;
   readonly ok: boolean;
@@ -83,15 +83,23 @@ function renderOAuthCallbackHtml(result: {
     email: result.email,
     error: result.error,
   });
+  const zh = /^zh(?:-|,|;|$)/i.test(language ?? "");
   const connectorLabel = connectorId === "composio" ? "Composio 应用" : "Google 账号";
-  const title = result.ok ? `${connectorLabel}授权成功` : `${connectorLabel}授权未完成`;
-  const subtitle = result.ok
+  const app = connectorId === "composio" ? "Composio" : "Google";
+  const title = !zh
+    ? result.ok ? `${app} connected` : `${app} authorization incomplete`
+    : result.ok ? `${connectorLabel}授权成功` : `${connectorLabel}授权未完成`;
+  const subtitle = !zh
+    ? result.ok
+      ? `Connected ${escapeHtml(safeApp ?? result.email ?? app)}. This window will close automatically.`
+      : `Close this window, check your settings and try again. ${escapeHtml(result.error ?? "")}`
+    : result.ok
     ? connectorId === "composio"
       ? `已完成授权并将状态同步到 Pivot（${escapeHtml(safeApp ?? "App")}）。此窗口即将自动关闭。`
       : `已连接账号：${escapeHtml(result.email ?? "Google User")}。此窗口即将自动关闭并同步到 Pivot。`
     : `错误信息：${escapeHtml(result.error ?? "未知错误")}。请关闭此窗口并检查配置后重试。`;
   return `<!doctype html>
-<html lang="zh-CN">
+<html lang="${zh ? "zh-CN" : "en"}">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -107,10 +115,10 @@ function renderOAuthCallbackHtml(result: {
 </head>
 <body>
   <div class="card">
-    <div class="badge">${result.ok ? "Connected" : "Authorization Failed"}</div>
+    <div class="badge">${zh ? result.ok ? "已连接" : "授权失败" : result.ok ? "Connected" : "Authorization failed"}</div>
     <h1>${escapeHtml(title)}</h1>
     <p>${subtitle}</p>
-    <a href="/assistant?tab=connectors" onclick="window.close(); return true;">返回 Pivot</a>
+    <a href="/assistant?tab=connectors" onclick="window.close(); return true;">${zh ? "返回 Pivot" : "Back to Pivot"}</a>
   </div>
   <script>
     (function () {
@@ -149,7 +157,7 @@ const googleCallbackRoute = Layer.unwrap(
           state: params.get("state") ?? undefined,
           error: params.get("error") ?? undefined,
         });
-        return HttpServerResponse.text(renderOAuthCallbackHtml(outcome), {
+        return HttpServerResponse.text(renderOAuthCallbackHtml(request.headers["accept-language"], outcome), {
           status: outcome.ok ? 200 : 400,
           contentType: "text/html; charset=utf-8",
           headers: { "Cache-Control": "no-store" },
@@ -177,7 +185,7 @@ const composioCallbackRoute = Layer.unwrap(
           state: params.get("state"),
         });
         return HttpServerResponse.text(
-          renderOAuthCallbackHtml({
+          renderOAuthCallbackHtml(request.headers["accept-language"], {
             connectorId: "composio",
             app: outcome.app,
             ok: outcome.ok,

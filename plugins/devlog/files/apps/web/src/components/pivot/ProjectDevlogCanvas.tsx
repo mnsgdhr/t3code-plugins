@@ -184,7 +184,7 @@ export function ProjectDevlogCanvas({
       <div
         ref={observeViewport}
         tabIndex={0}
-        aria-label={gt`项目开发日志时间线画布，可拖拽平移，按住 Command 滚轮缩放`}
+        aria-label={gt`Project timeline. Drag to pan or hold Command and scroll to zoom.`}
         onPointerDown={(event) => {
           if (event.button !== 0) return;
           if ((event.target as HTMLElement).closest("[data-devlog-interactive='true']")) return;
@@ -368,7 +368,7 @@ export function ProjectDevlogCanvas({
               >
                 {rootRequirementSummary || (
                   <span style={{ fontSize: px(16) }} className="font-medium text-muted-foreground">
-                    <T>等待首条项目总需求</T>
+                    <T>Waiting for the first request</T>
                   </span>
                 )}
               </div>
@@ -378,9 +378,7 @@ export function ProjectDevlogCanvas({
                 className="flex items-center justify-between gap-2 font-medium text-foreground/80"
               >
                 <span>
-                  <T>
-                    <Var>{devlog.entries.length}</Var> 项后续需求
-                  </T>
+                  <T>Follow-up requests · <Var>{devlog.entries.length}</Var></T>
                 </span>
               </div>
             </div>
@@ -396,13 +394,10 @@ export function ProjectDevlogCanvas({
               className="absolute w-88 rounded-2xl border border-dashed border-border bg-card/85 p-4 text-left backdrop-blur-md"
             >
               <div className="text-base font-semibold text-foreground">
-                {rootRequirementSummary ? <T>项目总需求已确立</T> : <T>项目开发时间线已就绪</T>}
+                {rootRequirementSummary ? <T>Project brief set</T> : <T>Your project timeline is ready</T>}
               </div>
               <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-                <T>
-                  后续在该项目下展开的每个功能模块与演进节点（#1、#2、#3…）都会挂在这条时间线上，同一功能的反复修改与修
-                  Bug 会自动归并到对应节点。
-                </T>
+                <T>Each new feature gets a card. Revisions and bug fixes are grouped with the feature they affect.</T>
               </p>
             </div>
           ) : null}
@@ -478,7 +473,7 @@ export function ProjectDevlogCanvas({
                         ) : (
                           <CheckCircle2Icon className="size-3.5" />
                         )}
-                        {isInProgress ? <T>进行中</T> : <T>已完成</T>}
+                        {isInProgress ? <T>In progress</T> : <T>Done</T>}
                       </span>
                     </div>
 
@@ -487,9 +482,7 @@ export function ProjectDevlogCanvas({
                         style={{ fontSize: px(14) }}
                         className="shrink-0 rounded-full bg-muted px-2 py-0.5 font-medium text-foreground/80 tabular-nums"
                       >
-                        <T>
-                          <Var>{subRequirements.length}</Var> 项
-                        </T>
+                        <T>Steps <Var>{subRequirements.length}</Var></T>
                       </span>
                     ) : null}
                   </div>
@@ -526,7 +519,7 @@ export function ProjectDevlogCanvas({
             }}
             className="pointer-events-none absolute font-medium text-muted-foreground/85"
           >
-            <T>时间线 · 持续演进</T>
+            <T>Timeline continues</T>
           </div>
         </div>
 
@@ -567,7 +560,7 @@ export function ProjectDevlogCanvas({
                       className="inline-flex items-center gap-2 font-bold text-pivot-accent"
                     >
                       <GitCommitHorizontalIcon className="size-5 shrink-0" />
-                      <T>项目初始总需求</T>
+                      <T>Original request</T>
                     </span>
                     {devlog.projectStartedAt ? (
                       <span
@@ -586,7 +579,7 @@ export function ProjectDevlogCanvas({
                       devlog.initialRequirement
                     ) : (
                       <span className="text-muted-foreground">
-                        <T>该项目尚未提交第一条需求。在对话框发出首条指令后会自动记录在此。</T>
+                        <T>Send the first message in this project to record its initial request.</T>
                       </span>
                     )}
                   </p>
@@ -595,10 +588,7 @@ export function ProjectDevlogCanvas({
                     className="mt-4 flex shrink-0 items-center justify-between border-t border-border/75 pt-3 text-muted-foreground"
                   >
                     <span>
-                      <T>
-                        累计 <Var>{devlog.entries.length}</Var> 项需求 ·{" "}
-                        <Var>{devlog.totalThreadCount}</Var> 个会话
-                      </T>
+                      <T>Requests <Var>{devlog.entries.length}</Var> ·{" "} Threads <Var>{devlog.totalThreadCount}</Var></T>
                     </span>
                     {devlog.initialThreadId ? (
                       <button
@@ -610,7 +600,7 @@ export function ProjectDevlogCanvas({
                         className="inline-flex cursor-pointer items-center gap-1.5 font-semibold text-pivot-accent hover:underline"
                       >
                         <ExternalLinkIcon className="size-3.5" />
-                        <T>查看初始会话</T>
+                        <T>Open first thread</T>
                       </button>
                     ) : null}
                   </div>
@@ -675,9 +665,7 @@ export function ProjectDevlogCanvas({
                   style={{ fontSize: px(14) }}
                   className="shrink-0 rounded-full bg-pivot-accent/16 px-2.5 py-0.5 font-semibold text-pivot-accent tabular-nums"
                 >
-                  <T>
-                    <Var>{subRequirements.length}</Var> 项
-                  </T>
+                  <T>Steps <Var>{subRequirements.length}</Var></T>
                 </span>
               </div>
 
@@ -731,9 +719,7 @@ export function ProjectDevlogCanvas({
                   style={{ fontSize: px(14) }}
                   className="mt-2.5 shrink-0 font-medium text-muted-foreground"
                 >
-                  <T>
-                    另有 <Var>{hiddenSubCount}</Var> 项子需求…
-                  </T>
+                  <T>More steps · <Var>{hiddenSubCount}</Var></T>
                 </div>
               ) : null}
 
@@ -742,13 +728,10 @@ export function ProjectDevlogCanvas({
                 className="mt-3.5 flex shrink-0 items-center justify-between border-t border-border/75 pt-3 text-muted-foreground"
               >
                 <span>
-                  <T>
-                    共 <Var>{entry.iterations.length}</Var> 轮对话 · 关联{" "}
-                    <Var>{entry.threadIds.length}</Var> 个会话
-                  </T>
+                  <T>Turns <Var>{entry.iterations.length}</Var> ·{" "} Threads <Var>{entry.threadIds.length}</Var></T>
                 </span>
                 <span className="font-semibold text-pivot-accent">
-                  <T>点击查看详情</T>
+                  <T>View details</T>
                 </span>
               </div>
             </div>

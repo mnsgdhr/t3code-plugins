@@ -1,3 +1,14 @@
+# v0.1.3 · Language and screenshot checks
+
+Tested in a separate upstream v0.1.14 checkout with all 14 plugins selected.
+
+- Web and server type checks, the Web production build, 30 targeted Web tests and 62 server tests passed.
+- Chromium component tests captured nine screenshots and five interaction clips in each language. The English capture run checked visible text for Chinese characters. A separate test rendered the Smart Router model name in English, Simplified Chinese and English again.
+- The installer checks each selection independently, compares the combined Chinese dictionary with the union of the individual installs, and checks the language paths and image counts in the guides.
+- Captures use sample data. They cover Web components, without a live provider, an OAuth exchange, a remote device or a full desktop or mobile walkthrough. Generated content, server diagnostics and provider-supplied text can appear in other languages.
+
+For an installation, use [INSTALL.md](../INSTALL.md). Run any catalog regeneration below only in a disposable verification checkout. It rewrites files that the installer checks for local changes.
+
 # v0.1.2 · Installer compatibility
 
 The installer suite now checks new lock names, legacy selection changes, refusal when both locks exist and complete removal. Plugin sources and the upstream target are unchanged. See [what each plugin adds](upstream.md).

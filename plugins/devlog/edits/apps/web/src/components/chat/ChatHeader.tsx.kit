@@ -8,7 +8,7 @@ import { GitCommitHorizontalIcon } from "lucide-react";
             <button
               type="button"
               data-testid="chat-header-devlog-btn"
-              aria-label={gt`打开「${{ project: activeProjectName ?? "" }}」开发日志`}
+              aria-label={gt`Open timeline for ${{ project: activeProjectName ?? "" }}`}
               onClick={() =>
                 void navigate({
                   to: "/war-room",
@@ -24,15 +24,13 @@ import { GitCommitHorizontalIcon } from "lucide-react";
           }
           label={
             <>
-              <T>
-                查看「<Var>{activeProjectName}</Var>」项目开发日志时间线
-              </T>
+              <T>View the project timeline for <Var>{activeProjectName}</Var></T>
             </>
           }
         >
           <GitCommitHorizontalIcon aria-hidden className="size-3.5 text-pivot-accent" />
           <span className="hidden sm:inline">
-            <T>开发日志</T>
+            <T>Timeline</T>
           </span>
         </SharedTooltipTrigger>
       ) : null}

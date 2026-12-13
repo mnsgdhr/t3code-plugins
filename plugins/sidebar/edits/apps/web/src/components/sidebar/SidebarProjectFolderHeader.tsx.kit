@@ -41,15 +41,13 @@ import { ChevronDownIcon, PlusIcon, RefreshCwIcon } from "lucide-react";
                 size="icon-xs"
                 variant="ghost-muted"
                 disabled={isSyncingSessions}
-                aria-label={gt`同步「${{ project: group.displayName }}」的外部会话`}
+                aria-label={gt`Sync external sessions for ${{ project: group.displayName }}`}
                 onClick={() => props.onSyncSessions?.(group)}
               />
             }
             label={
               <>
-                <T>
-                  同步 <Var>{group.displayName}</Var> 的外部会话
-                </T>
+                <T>Sync sessions for <Var>{group.displayName}</Var></T>
               </>
             }
           >
@@ -67,15 +65,13 @@ import { ChevronDownIcon, PlusIcon, RefreshCwIcon } from "lucide-react";
               data-testid="sidebar-project-devlog-btn"
               size="icon-xs"
               variant="ghost-muted"
-              aria-label={gt`打开「${{ project: group.displayName }}」开发日志`}
+              aria-label={gt`Open timeline for ${{ project: group.displayName }}`}
               onClick={() => props.onOpenDevlog(group)}
             />
           }
           label={
             <>
-              <T>
-                <Var>{group.displayName}</Var> 开发日志
-              </T>
+              <T><Var>{group.displayName}</Var> timeline</T>
             </>
           }
         >

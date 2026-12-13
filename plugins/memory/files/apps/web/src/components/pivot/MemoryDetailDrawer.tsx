@@ -6,7 +6,7 @@ import type {
   PivotMemoryStatus,
   PivotMemoryTier,
 } from "@t3tools/contracts";
-import { T, useGT, Var } from "gt-react";
+import { T, useGT, Var, msg, useMessages } from "gt-react";
 import {
   CalendarIcon,
   CheckIcon,
@@ -28,19 +28,19 @@ import { Button } from "../ui/button";
 import { Switch } from "../ui/switch";
 
 const SOURCE_AGENT_LABELS: Record<PivotMemorySourceAgent, string> = {
-  pivot: "Pivot 原生",
+  pivot: msg("Pivot"),
   codex: "Codex",
   claude: "Claude",
   antigravity: "Antigravity",
-  project_file: "仓库规则文件",
+  project_file: msg("Project rule file"),
 };
 
 const CATEGORY_LABELS: Record<PivotMemoryCategory, string> = {
-  fact: "项目知识与实现",
-  pitfall: "踩坑与排错",
-  decision: "架构决策",
-  constraint: "硬性红线",
-  preference: "个人偏好",
+  fact: msg("Project knowledge"),
+  pitfall: msg("Troubleshooting"),
+  decision: msg("Architecture decision"),
+  constraint: msg("Constraint"),
+  preference: msg("Preference"),
 };
 
 function sanitizeDraftSkillName(raw: string): string {
@@ -79,6 +79,7 @@ function MemoryDetailPanel({
   readonly onOpenThread: (threadId: string) => void;
 }) {
   const gt = useGT();
+  const resolve = useMessages();
   const [editingMode, setEditingMode] = useState(false);
   const [copied, setCopied] = useState(false);
   const mountedRef = useRef(true);
@@ -113,7 +114,7 @@ function MemoryDetailPanel({
       "---",
       `title: ${memory.title}`,
       `date: ${memory.recordedAt.slice(0, 10)}`,
-      `source: ${SOURCE_AGENT_LABELS[memory.sourceAgent]}`,
+      `source: ${resolve(SOURCE_AGENT_LABELS[memory.sourceAgent])}`,
       ...(memory.projectName ? [`project: ${memory.projectName}`] : []),
       ...(memory.tags.length > 0 ? [`tags: [${memory.tags.join(", ")}]`] : []),
       "---",
@@ -152,7 +153,7 @@ function MemoryDetailPanel({
               {memory.recordedAt.slice(0, 10)}
             </span>
             <span className="rounded-full border border-info/35 bg-info/10 px-2 py-0.5 font-medium text-info-foreground">
-              {SOURCE_AGENT_LABELS[memory.sourceAgent]}
+              {resolve(SOURCE_AGENT_LABELS[memory.sourceAgent])}
             </span>
             {memory.projectName ? (
               <span className="inline-flex items-center gap-1 rounded-full border border-border bg-background px-2 py-0.5 font-medium text-foreground/85">
@@ -162,11 +163,11 @@ function MemoryDetailPanel({
             ) : (
               <span className="inline-flex items-center gap-1 rounded-full border border-border bg-background px-2 py-0.5 font-medium text-muted-foreground">
                 <GlobeIcon className="size-2.5" />
-                <T>跨项目通用</T>
+                <T>Shared across projects</T>
               </span>
             )}
             <span className="rounded-full bg-muted px-2 py-0.5 font-medium text-muted-foreground">
-              {CATEGORY_LABELS[memory.category]}
+              {resolve(CATEGORY_LABELS[memory.category])}
             </span>
             {memory.promotedSkillName ? (
               <span className="rounded-full border border-success/40 bg-success/12 px-2 py-0.5 font-mono font-medium text-success-foreground">
@@ -183,7 +184,7 @@ function MemoryDetailPanel({
           type="button"
           size="icon-xs"
           variant="ghost"
-          aria-label={gt`关闭详情`}
+          aria-label={gt`Close details`}
           onClick={onClose}
         >
           <XIcon className="size-4" />
@@ -197,7 +198,7 @@ function MemoryDetailPanel({
             <div className="grid gap-3 sm:grid-cols-2">
               <div>
                 <label className="block text-2xs font-medium text-muted-foreground">
-                  <T>文档标题</T>
+                  <T>Note title</T>
                 </label>
                 <input
                   type="text"
@@ -208,13 +209,13 @@ function MemoryDetailPanel({
               </div>
               <div>
                 <label className="block text-2xs font-medium text-muted-foreground">
-                  <T>关联项目名称</T>
+                  <T>Project name</T>
                 </label>
                 <input
                   type="text"
                   value={projectName}
                   onChange={(e) => setProjectName(e.target.value)}
-                  placeholder={gt`如 demoportal、newssite、pivot`}
+                  placeholder={gt`Example · Atlas, Storefront`}
                   className="mt-1 h-8 w-full rounded-lg border border-border bg-background px-2.5 text-xs text-foreground outline-none focus:border-pivot-accent"
                 />
               </div>
@@ -222,7 +223,7 @@ function MemoryDetailPanel({
 
             <div>
               <label className="block text-2xs font-medium text-muted-foreground">
-                <T>一句话核心摘要</T>
+                <T>Short summary</T>
               </label>
               <input
                 type="text"
@@ -235,39 +236,39 @@ function MemoryDetailPanel({
             <div className="grid gap-3 sm:grid-cols-3">
               <div>
                 <label className="block text-2xs font-medium text-muted-foreground">
-                  <T>记忆类型</T>
+                  <T>Memory type</T>
                 </label>
                 <select
-                  aria-label={gt`记忆类型`}
+                  aria-label={gt`Memory type`}
                   value={category}
                   onChange={(e) => setCategory(e.target.value as PivotMemoryCategory)}
                   className="mt-1 h-8 w-full rounded-lg border border-border bg-background px-2 text-xs text-foreground outline-none focus:border-pivot-accent"
                 >
                   {(Object.keys(CATEGORY_LABELS) as Array<PivotMemoryCategory>).map((cat) => (
                     <option key={cat} value={cat}>
-                      {CATEGORY_LABELS[cat]}
+                      {resolve(CATEGORY_LABELS[cat])}
                     </option>
                   ))}
                 </select>
               </div>
               <div>
                 <label className="block text-2xs font-medium text-muted-foreground">
-                  <T>分发策略</T>
+                  <T>Context policy</T>
                 </label>
                 <select
-                  aria-label={gt`分发策略`}
+                  aria-label={gt`Context policy`}
                   value={tier}
                   onChange={(e) => setTier(e.target.value as PivotMemoryTier)}
                   className="mt-1 h-8 w-full rounded-lg border border-border bg-background px-2 text-xs text-foreground outline-none focus:border-pivot-accent"
                 >
-                  <option value="L3_episodic">{gt`按需相关性召回`}</option>
-                  {projectId ? <option value="L2_project">{gt`当前项目对话常驻`}</option> : null}
-                  <option value="L1_global">{gt`全局全项目常驻`}</option>
+                  <option value="L3_episodic">{gt`Recall when relevant`}</option>
+                  {projectId ? <option value="L2_project">{gt`Always include in project chats`}</option> : null}
+                  <option value="L1_global">{gt`Always include in every project`}</option>
                 </select>
               </div>
               <div>
                 <label className="block text-2xs font-medium text-muted-foreground">
-                  <T>记录日期</T>
+                  <T>Date recorded</T>
                 </label>
                 <input
                   type="date"
@@ -281,7 +282,7 @@ function MemoryDetailPanel({
             <div className="grid gap-3 sm:grid-cols-2">
               <div>
                 <label className="block text-2xs font-medium text-muted-foreground">
-                  <T>标签（英文逗号分隔）</T>
+                  <T>Tags (comma-separated)</T>
                 </label>
                 <input
                   type="text"
@@ -294,7 +295,7 @@ function MemoryDetailPanel({
                 <label className="inline-flex cursor-pointer items-center gap-2 text-xs">
                   <Switch checked={pinned} onCheckedChange={setPinned} />
                   <span>
-                    <T>高优置顶（优先注入）</T>
+                    <T>Pin for priority inclusion</T>
                   </span>
                 </label>
               </div>
@@ -302,7 +303,7 @@ function MemoryDetailPanel({
 
             <div>
               <label className="block text-2xs font-medium text-muted-foreground">
-                <T>Markdown 完整正文</T>
+                <T>Markdown content</T>
               </label>
               <textarea
                 rows={11}
@@ -314,7 +315,7 @@ function MemoryDetailPanel({
 
             <div className="flex items-center justify-end gap-2">
               <Button type="button" size="xs" variant="ghost" onClick={() => setEditingMode(false)}>
-                <T>取消</T>
+                <T>Cancel</T>
               </Button>
               <Button
                 type="button"
@@ -345,7 +346,7 @@ function MemoryDetailPanel({
                 }}
               >
                 <SaveIcon className="size-3" />
-                <T>保存并同步 MD 文档</T>
+                <T>Save and sync Markdown</T>
               </Button>
             </div>
           </div>
@@ -354,8 +355,8 @@ function MemoryDetailPanel({
             {memory.summary ? (
               <div className="rounded-xl border border-pivot-accent/30 bg-pivot-accent/8 px-3.5 py-2.5 text-xs leading-relaxed text-foreground">
                 <span className="font-semibold text-pivot-accent">
-                  <T>核心提炼：</T>
-                </span>
+                  <T>Key insight</T>
+                </span>{" "}
                 {memory.summary}
               </div>
             ) : null}
@@ -378,7 +379,7 @@ function MemoryDetailPanel({
               <div className="mb-2 flex items-center justify-between text-2xs text-muted-foreground">
                 <span className="inline-flex items-center gap-1 font-medium">
                   <FileTextIcon className="size-3" />
-                  <T>完整记忆文档内容</T>
+                  <T>Memory content</T>
                 </span>
                 <button
                   type="button"
@@ -390,7 +391,7 @@ function MemoryDetailPanel({
                   ) : (
                     <CopyIcon className="size-3" />
                   )}
-                  {copied ? <T>已复制</T> : <T>复制 Markdown</T>}
+                  {copied ? <T>Copied</T> : <T>Copy Markdown</T>}
                 </button>
               </div>
               <pre className="whitespace-pre-wrap font-sans text-xs leading-relaxed text-foreground/90">
@@ -402,30 +403,28 @@ function MemoryDetailPanel({
             <div className="rounded-xl border border-border/70 bg-muted/25 p-3.5 text-3xs text-muted-foreground space-y-1.5">
               <div className="flex flex-wrap justify-between gap-2">
                 <span>
-                  <T>分发模式：</T>
+                  <T>Context policy</T>{" "}
                   <strong className="text-foreground">
                     {memory.tier === "L1_global"
-                      ? gt`全局全项目常驻`
+                      ? gt`Always include in every project`
                       : memory.tier === "L2_project"
-                        ? gt`当前项目常驻`
-                        : gt`跨项目按需语义召回`}
+                        ? gt`Always in this project`
+                        : gt`Recall across projects when relevant`}
                   </strong>
                 </span>
                 <span className="tabular-nums">
-                  <T>
-                    累计注入命中 <Var>{memory.hitCount}</Var> 次
-                  </T>
+                  <T>Included in context <Var>{memory.hitCount}</Var> times</T>
                 </span>
               </div>
               {memory.archivePath ? (
                 <div className="truncate font-mono">
-                  <T>MD 归档：</T>
+                  <T>Markdown archive</T>
                   {memory.archivePath}
                 </div>
               ) : null}
               {memory.sourcePath ? (
                 <div className="truncate font-mono">
-                  <T>原始来源：</T>
+                  <T>Original source</T>
                   {memory.sourcePath}
                 </div>
               ) : null}
@@ -434,13 +433,10 @@ function MemoryDetailPanel({
             {/* Promote to Skill Box */}
             <div className="rounded-xl border border-border/80 bg-card/90 p-3.5 space-y-2">
               <div className="text-xs font-semibold text-foreground">
-                <T>将此条经验沉淀为可复用 Skill</T>
+                <T>Turn this memory into a reusable skill</T>
               </div>
               <p className="text-2xs text-muted-foreground">
-                <T>
-                  把具体排错套路、发布检查或业务实现规范一键升格为标准化 SKILL.md，后续所有 Agent
-                  都可通过 $ 直接调用或自动匹配。
-                </T>
+                <T>Save this workflow as a SKILL.md file. Other agents can match it automatically or invoke it with $.</T>
               </p>
               <div className="flex flex-wrap items-center gap-2">
                 <input
@@ -448,7 +444,7 @@ function MemoryDetailPanel({
                   data-testid="pivot-memory-promote-name-input"
                   value={skillNameDraft}
                   onChange={(e) => setSkillNameDraft(e.target.value)}
-                  placeholder={gt`输入 Skill 标识名`}
+                  placeholder={gt`Enter a skill ID`}
                   className="h-8 min-w-44 flex-1 rounded-lg border border-border bg-background px-2.5 font-mono text-xs text-foreground outline-none focus:border-pivot-accent"
                 />
                 <Button
@@ -460,7 +456,7 @@ function MemoryDetailPanel({
                   onClick={() => onPromoteToSkill(memory, skillNameDraft.trim())}
                 >
                   <Wand2Icon className="size-3" />
-                  {memory.promotedSkillName ? <T>更新对应 Skill</T> : <T>一键升格为 Skill</T>}
+                  {memory.promotedSkillName ? <T>Update skill</T> : <T>Create skill</T>}
                 </Button>
               </div>
             </div>
@@ -478,7 +474,7 @@ function MemoryDetailPanel({
             onClick={() => setEditingMode((prev) => !prev)}
           >
             <PencilIcon className="size-3" />
-            {editingMode ? <T>返回预览</T> : <T>编辑文档</T>}
+            {editingMode ? <T>Back to preview</T> : <T>Edit note</T>}
           </Button>
           <Button
             type="button"
@@ -488,7 +484,7 @@ function MemoryDetailPanel({
             onClick={() => onUpdateStatus(memory.id, { pinned: !memory.pinned })}
           >
             <PinIcon className="size-3" />
-            {memory.pinned ? <T>取消置顶</T> : <T>置顶高优</T>}
+            {memory.pinned ? <T>Unpin</T> : <T>Pin to top</T>}
           </Button>
           {memory.sourceThreadId && !memory.sourceThreadId.startsWith("rules:") ? (
             <Button
@@ -498,7 +494,7 @@ function MemoryDetailPanel({
               onClick={() => onOpenThread(memory.sourceThreadId!)}
             >
               <ExternalLinkIcon className="size-3" />
-              <T>查看来源对话</T>
+              <T>Open source thread</T>
             </Button>
           ) : null}
         </div>
@@ -513,7 +509,7 @@ function MemoryDetailPanel({
               onClick={() => onUpdateStatus(memory.id, { status: "active" })}
             >
               <CheckIcon className="size-3" />
-              <T>采纳入库</T>
+              <T>Accept memory</T>
             </Button>
           ) : null}
           <Button
@@ -527,7 +523,7 @@ function MemoryDetailPanel({
             }}
           >
             <Trash2Icon className="size-3 text-destructive" />
-            <T>删除</T>
+            <T>Delete</T>
           </Button>
         </div>
       </div>
@@ -567,7 +563,7 @@ export function MemoryDetailDrawer({
       <div
         role="button"
         tabIndex={-1}
-        aria-label={gt`关闭记忆详情`}
+        aria-label={gt`Close memory details`}
         onClick={onClose}
         onKeyDown={(e) => {
           if (e.key === "Escape") onClose();

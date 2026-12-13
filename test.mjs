@@ -4,6 +4,7 @@ import { existsSync, mkdtempSync, readFileSync, writeFileSync, renameSync, rmSyn
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+const root = fileURLToPath(new URL(".", import.meta.url));
 const dir = mkdtempSync(join(tmpdir(), "t3code-plugins-"));
 const kit = fileURLToPath(new URL("./kit.mjs", import.meta.url));
 const invoke = (...args) =>
@@ -28,14 +29,41 @@ try {
     );
   }
   clean();
+  for (const [language, suffix] of [["en", ""], ["zh-CN", ".zh-CN"]]) {
+    const home = "README" + suffix + ".md";
+    const gallery = "docs/gallery" + suffix + ".md";
+    for (const page of [home, gallery, ...ids.map((id) => "plugins/" + id + "/" + home)]) {
+      const source = readFileSync(join(root, page), "utf8");
+      const images = [...source.matchAll(/images\/([a-zA-Z0-9./-]+\.(?:png|gif|svg))/g)];
+      if (page === home || page === gallery) {
+        assert.equal(images.filter(([, name]) => name.endsWith(".gif")).length, 5);
+        assert.equal(images.filter(([, name]) => name.endsWith(".png")).length, page === home ? 5 : 9);
+      }
+      for (const [, name] of images) {
+        assert(name.startsWith(language + "/"), page + " uses " + name);
+        assert(existsSync(join(root, "docs/images", name)), name);
+      }
+    }
+  }
   assert.throws(() => run("install", "unknown"));
   assert.throws(() => run("install"));
+  const catalog = "apps/web/src/i18n/translations/zh.json";
+  const translations = () => JSON.parse(readFileSync(join(dir, catalog), "utf8"));
+  const upstream = translations();
+  const combined = { ...upstream };
   for (const id of ids) {
     const plan = run("plan", id);
     assert.deepEqual(plan.plugins, [id]);
     assert(plan.changes.length > 1);
     clean();
     assert.deepEqual(run("install", id), plan);
+    const installed = translations();
+    for (const [key, value] of Object.entries(installed)) {
+      if (key in combined) assert.deepEqual(value, combined[key], key);
+      else combined[key] = value;
+    }
+    if (id === "group-chat") assert(Object.values(installed).includes("快速推演"));
+    if (id === "smart-router") assert(Object.values(installed).includes("智能路由 · 自动分档"));
     const files = plan.changes.join("\n");
     if (id !== "desktop-mcp") assert(!files.includes("mcp/toolkits/computer"));
     if (id !== "bot") assert(!files.includes("PivotAssistantExecutor.ts"));
@@ -68,6 +96,7 @@ try {
   run("remove", "bot");
   assert.deepEqual(run("status").plugins, ["devlog", "group-chat"]);
   run("set", ...ids);
+  assert.deepEqual(translations(), combined);
   assert.deepEqual(run("install", ...ids).changes, []);
   git("diff", "--check");
   run("remove", ...ids);

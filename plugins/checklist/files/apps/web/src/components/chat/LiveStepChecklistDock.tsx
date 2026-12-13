@@ -105,7 +105,7 @@ export const LiveStepChecklistDock = memo(function LiveStepChecklistDock({
           <div className="absolute top-2 right-2 flex items-center gap-0.5 opacity-0 transition-opacity focus-within:opacity-100 group-hover/checklist:opacity-100">
             <button
               type="button"
-              aria-label={isChecklistCollapsed ? gt`展开步骤清单` : gt`折叠步骤清单`}
+              aria-label={isChecklistCollapsed ? gt`Expand steps` : gt`Collapse steps`}
               onClick={() =>
                 setChecklistCollapsedKey((prev) => (prev === instanceKey ? null : instanceKey))
               }
@@ -120,7 +120,7 @@ export const LiveStepChecklistDock = memo(function LiveStepChecklistDock({
             {!snapshot.isWorking ? (
               <button
                 type="button"
-                aria-label={gt`关闭步骤清单`}
+                aria-label={gt`Dismiss steps`}
                 onClick={() => setDismissedKey(instanceKey)}
                 className="inline-flex size-6 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition hover:bg-accent hover:text-foreground"
               >
@@ -141,14 +141,11 @@ export const LiveStepChecklistDock = memo(function LiveStepChecklistDock({
                 <CheckCircle2Icon aria-hidden="true" className="size-3.5 shrink-0 text-success" />
               )}
               <span className="min-w-0 flex-1 truncate font-medium">
-                <T>
-                  执行步骤 · <Var>{snapshot.completedCount}</Var>/<Var>{snapshot.totalCount}</Var>{" "}
-                  已完成
-                </T>
+                <T>Steps · <Var>{snapshot.completedCount}</Var>/<Var>{snapshot.totalCount}</Var>{" "} complete</T>
               </span>
             </button>
           ) : (
-            <ol aria-label={gt`当前执行步骤`} className="max-h-60 space-y-2.5 overflow-y-auto pr-6">
+            <ol aria-label={gt`Current step`} className="max-h-60 space-y-2.5 overflow-y-auto pr-6">
               {snapshot.steps.map((step) => (
                 <li
                   key={step.id}

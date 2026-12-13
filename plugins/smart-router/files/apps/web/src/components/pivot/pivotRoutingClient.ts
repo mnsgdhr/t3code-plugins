@@ -25,25 +25,25 @@ export {
 };
 
 const REASONING_EFFORT_LABEL: Readonly<Record<string, string>> = {
-  off: msg("关闭思考"),
-  none: msg("不思考"),
-  minimal: msg("极简思考"),
-  low: msg("轻度思考"),
-  medium: msg("标准思考"),
-  high: msg("深度思考"),
-  xhigh: msg("极限推理"),
+  off: msg("Disable reasoning"),
+  none: msg("No reasoning"),
+  minimal: msg("Minimal reasoning"),
+  low: msg("Low reasoning"),
+  medium: msg("Standard reasoning"),
+  high: msg("High reasoning"),
+  xhigh: msg("Extra high reasoning"),
   max: msg("Max"),
   ultra: msg("Ultra"),
 };
 
 const REASONING_EFFORT_SHORT_LABEL: Readonly<Record<string, string>> = {
-  off: msg("关闭"),
-  none: msg("无"),
-  minimal: msg("极简"),
-  low: msg("轻度"),
-  medium: msg("标准"),
-  high: msg("深度"),
-  xhigh: msg("极限"),
+  off: msg("Close"),
+  none: msg("None"),
+  minimal: msg("Minimal"),
+  low: msg("Low"),
+  medium: msg("Standard"),
+  high: msg("High"),
+  xhigh: msg("Extra high"),
   max: msg("Max"),
   ultra: msg("Ultra"),
 };
@@ -92,24 +92,24 @@ export function formatClientReasoningEffort(
 }
 
 export const TIER_LABEL = {
-  hard: msg("强推理档"),
-  fast: msg("高速批量档"),
-  cheap: msg("经济轻量档"),
-  standard: msg("均衡主力档"),
+  hard: msg("Deep reasoning"),
+  fast: msg("Fast batch"),
+  cheap: msg("Economy"),
+  standard: msg("Balanced"),
 } as const;
 
 export const TIER_SHORT_LABEL = {
-  hard: msg("强推理"),
-  fast: msg("高速"),
-  cheap: msg("经济"),
-  standard: msg("均衡"),
+  hard: msg("Deep"),
+  fast: msg("Fast"),
+  cheap: msg("Budget"),
+  standard: msg("Balanced"),
 } as const;
 
 export const TIER_HINT = {
-  hard: msg("困难/架构/跨分支契约/主 Agent 全局评估/返工兜底"),
-  fast: msg("工作量大但不复杂：批量改造、报表、多步骤执行"),
-  cheap: msg("简单轻量：单点小改、文案微调、状态问答"),
-  standard: msg("常规中等复杂度开发任务（默认主力）"),
+  hard: msg("Architecture, cross-branch changes and difficult revisions"),
+  fast: msg("Large batches, reports and multi-step tasks"),
+  cheap: msg("Small edits, copy changes and status questions"),
+  standard: msg("Everyday development tasks"),
 } as const;
 
 export function tierBadgeClass(tier: PivotModelTier): string {

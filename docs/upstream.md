@@ -38,24 +38,24 @@ This comparison targets [upstream v0.1.14](https://github.com/pingdotgg/t3code/t
 
 | 插件 | 原版已有 | 插件增加 |
 |---|---|---|
-| [smart-router](../plugins/smart-router/) | [模型选择器](https://github.com/pingdotgg/t3code/blob/v0.1.14/apps/web/src/components/chat/ProviderModelPicker.tsx) | 每轮按任务分四档，选择模型和思考强度，额度不足时切换。 |
-| [devlog](../plugins/devlog/) | [项目会话](https://github.com/pingdotgg/t3code/blob/v0.1.14/apps/server/src/orchestration-v2/ThreadManagementService.ts) | 跨会话整理需求卡片，按时间排列，可合并、拆分和回到原对话。 |
-| [memory](../plugins/memory/) | [服务商提供的技能](https://github.com/pingdotgg/t3code/blob/v0.1.14/apps/server/src/provider/Drivers/ClaudeSkills.ts) | 自动提取、审核和召回项目经验，把选中的记录转成技能。 |
-| [bot](../plugins/bot/) | [任务委派](https://github.com/pingdotgg/t3code/blob/v0.1.14/apps/server/src/orchestration-v2/DelegatedTaskQuestionReactor.ts) | 增加个人助理会话、应用连接器和操作确认，可起草邮件、查日历、派发任务。 |
-| [group-chat](../plugins/group-chat/) | [子任务委派](https://github.com/pingdotgg/t3code/blob/v0.1.14/apps/server/src/orchestration-v2/DelegatedTaskQuestionReactor.ts) | 让 2–6 个 Agent 在同一讨论里按轮次发言，监督员汇总，支持导出 Markdown。 |
-| [whiteboard](../plugins/whiteboard/) | [图片附件](https://github.com/pingdotgg/t3code/blob/v0.1.14/apps/web/src/components/chat/ComposerAttachmentStrip.tsx) | 输入框内画图、加标注，生成 PNG 附件。 |
-| [desktop-mcp](../plugins/desktop-mcp/) | [模拟器设备工具](https://github.com/pingdotgg/t3code/blob/v0.1.14/apps/server/src/mcp/toolkits/device/tools.ts) | 新增四种 macOS 桌面工具，列窗口、检查界面、截图、操作。需要系统授权。 |
+| [smart-router](../plugins/smart-router/README.zh-CN.md) | [模型选择器](https://github.com/pingdotgg/t3code/blob/v0.1.14/apps/web/src/components/chat/ProviderModelPicker.tsx) | 每轮按任务分四档，选择模型和思考强度，额度不足时切换。 |
+| [devlog](../plugins/devlog/README.zh-CN.md) | [项目会话](https://github.com/pingdotgg/t3code/blob/v0.1.14/apps/server/src/orchestration-v2/ThreadManagementService.ts) | 跨会话整理需求卡片，按时间排列，可合并、拆分和回到原对话。 |
+| [memory](../plugins/memory/README.zh-CN.md) | [服务商提供的技能](https://github.com/pingdotgg/t3code/blob/v0.1.14/apps/server/src/provider/Drivers/ClaudeSkills.ts) | 自动提取、审核和召回项目经验，把选中的记录转成技能。 |
+| [bot](../plugins/bot/README.zh-CN.md) | [任务委派](https://github.com/pingdotgg/t3code/blob/v0.1.14/apps/server/src/orchestration-v2/DelegatedTaskQuestionReactor.ts) | 增加个人助理会话、应用连接器和操作确认，可起草邮件、查日历、派发任务。 |
+| [group-chat](../plugins/group-chat/README.zh-CN.md) | [子任务委派](https://github.com/pingdotgg/t3code/blob/v0.1.14/apps/server/src/orchestration-v2/DelegatedTaskQuestionReactor.ts) | 让 2–6 个 Agent 在同一讨论里按轮次发言，监督员汇总，支持导出 Markdown。 |
+| [whiteboard](../plugins/whiteboard/README.zh-CN.md) | [图片附件](https://github.com/pingdotgg/t3code/blob/v0.1.14/apps/web/src/components/chat/ComposerAttachmentStrip.tsx) | 输入框内画图、加标注，生成 PNG 附件。 |
+| [desktop-mcp](../plugins/desktop-mcp/README.zh-CN.md) | [模拟器设备工具](https://github.com/pingdotgg/t3code/blob/v0.1.14/apps/server/src/mcp/toolkits/device/tools.ts) | 新增四种 macOS 桌面工具，列窗口、检查界面、截图、操作。需要系统授权。 |
 
 ### 原有功能增强
 
 | 插件 | 原版已有 | 插件增加 |
 |---|---|---|
-| [sidebar](../plugins/sidebar/) | [项目分组](https://github.com/pingdotgg/t3code/blob/v0.1.14/apps/web/src/sidebarProjectGrouping.ts) | 按设备 → Agent → 项目 → 会话浏览，可隐藏、恢复和按层级手动同步。 |
-| [code-hub](../plugins/code-hub/) | [PR、Issue 页面及关联数据](https://github.com/pingdotgg/t3code/blob/v0.1.14/apps/web/src/components/issue/IssuesPage.tsx) | 集中对照 PR 与 Issue，展示关闭引用、分支名等匹配依据。 |
-| [checklist](../plugins/checklist/) | [会话详情里的任务清单](https://github.com/pingdotgg/t3code/blob/v0.1.14/apps/web/src/components/chat/ThreadDetailsTasks.tsx) | 把步骤进度放在输入框旁，可展开、收起和关闭。 |
-| [session-sync](../plugins/session-sync/) | [外部会话导入](https://github.com/pingdotgg/t3code/blob/v0.1.14/apps/server/src/project/AgentSessionImporter.ts) | 连接时同步，页面可见时每两分钟刷新。单装侧边栏不会开启定时刷新。 |
-| [provider-panel](../plugins/provider-panel/) | [服务商设置](https://github.com/pingdotgg/t3code/blob/v0.1.14/apps/web/src/components/settings/ProviderSettingsPanel.tsx) | 列表内展开设置，已启用实例优先，改进模型刷新失败处理。 |
-| [usage-alerts](../plugins/usage-alerts/) | [用量与异常提示](https://github.com/pingdotgg/t3code/blob/v0.1.14/apps/web/src/components/usage/UsageLimitsPooled.tsx) | 从需要处理的提示直接进入对应服务实例的登录或设置页。 |
-| [session-recovery](../plugins/session-recovery/) | [会话分叉及占用检测](https://github.com/pingdotgg/t3code/blob/v0.1.14/apps/web/src/components/chat/useTimelineRewind.ts) | 在 Codex 占用错误处提供入口，从最近完成的运行分叉，不解除原会话的锁。 |
+| [sidebar](../plugins/sidebar/README.zh-CN.md) | [项目分组](https://github.com/pingdotgg/t3code/blob/v0.1.14/apps/web/src/sidebarProjectGrouping.ts) | 按设备 → Agent → 项目 → 会话浏览，可隐藏、恢复和按层级手动同步。 |
+| [code-hub](../plugins/code-hub/README.zh-CN.md) | [PR、Issue 页面及关联数据](https://github.com/pingdotgg/t3code/blob/v0.1.14/apps/web/src/components/issue/IssuesPage.tsx) | 集中对照 PR 与 Issue，展示关闭引用、分支名等匹配依据。 |
+| [checklist](../plugins/checklist/README.zh-CN.md) | [会话详情里的任务清单](https://github.com/pingdotgg/t3code/blob/v0.1.14/apps/web/src/components/chat/ThreadDetailsTasks.tsx) | 把步骤进度放在输入框旁，可展开、收起和关闭。 |
+| [session-sync](../plugins/session-sync/README.zh-CN.md) | [外部会话导入](https://github.com/pingdotgg/t3code/blob/v0.1.14/apps/server/src/project/AgentSessionImporter.ts) | 连接时同步，页面可见时每两分钟刷新。单装侧边栏不会开启定时刷新。 |
+| [provider-panel](../plugins/provider-panel/README.zh-CN.md) | [服务商设置](https://github.com/pingdotgg/t3code/blob/v0.1.14/apps/web/src/components/settings/ProviderSettingsPanel.tsx) | 列表内展开设置，已启用实例优先，改进模型刷新失败处理。 |
+| [usage-alerts](../plugins/usage-alerts/README.zh-CN.md) | [用量与异常提示](https://github.com/pingdotgg/t3code/blob/v0.1.14/apps/web/src/components/usage/UsageLimitsPooled.tsx) | 从需要处理的提示直接进入对应服务实例的登录或设置页。 |
+| [session-recovery](../plugins/session-recovery/README.zh-CN.md) | [会话分叉及占用检测](https://github.com/pingdotgg/t3code/blob/v0.1.14/apps/web/src/components/chat/useTimelineRewind.ts) | 在 Codex 占用错误处提供入口，从最近完成的运行分叉，不解除原会话的锁。 |
 
 **上游贡献**　侧边栏和自动同步共用[原版会话扫描器](https://github.com/pingdotgg/t3code/blob/v0.1.14/apps/server/src/project/AgentSessionScanner.ts)，并带入上游 [#49795](https://github.com/pingdotgg/t3code/pull/49795)，在 Codex 引用已归档的基础会话时保留历史。两个插件都把单份记录的导入消息上限从 200 提到 1,000。Codex 的[会话占用检测](https://github.com/pingdotgg/t3code/blob/v0.1.14/apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.ts#L8997)也来自上游。

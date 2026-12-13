@@ -144,7 +144,7 @@ const SMART_ROUTER_CAPABILITIES: OrchestrationV2ProviderCapabilities = {
 export const SmartRouterDriver: ProviderDriver<SmartRouterSettings> = {
   driverKind: SMART_ROUTER_DRIVER_KIND,
   metadata: {
-    displayName: "智能路由",
+    displayName: "Smart Router",
     supportsMultipleInstances: true,
     hasDefaultInstance: true,
   },
@@ -194,7 +194,7 @@ export const SmartRouterDriver: ProviderDriver<SmartRouterSettings> = {
         const raw: ServerProvider = {
           instanceId,
           driver: SMART_ROUTER_DRIVER_KIND,
-          ...(displayName ? { displayName } : { displayName: "智能路由" }),
+          ...(displayName ? { displayName } : { displayName: "Smart Router" }),
           ...(accentColor ? { accentColor } : {}),
           enabled,
           installed: true,
@@ -202,7 +202,7 @@ export const SmartRouterDriver: ProviderDriver<SmartRouterSettings> = {
           status: enabled ? "ready" : "disabled",
           auth: {
             status: "authenticated",
-            label: "四档路由",
+            label: "Four-tier routing",
           },
           checkedAt,
           models: SMART_ROUTER_MODELS,
@@ -260,7 +260,7 @@ export const SmartRouterDriver: ProviderDriver<SmartRouterSettings> = {
         instanceId,
         driverKind: SMART_ROUTER_DRIVER_KIND,
         continuationIdentity,
-        displayName: displayName ?? "智能路由",
+        displayName: displayName ?? "Smart Router",
         ...(accentColor ? { accentColor } : {}),
         enabled,
         snapshot,

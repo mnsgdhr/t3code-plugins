@@ -450,14 +450,14 @@ export function PivotGroupChatQuickCreate(props: PivotGroupChatQuickCreateProps)
       ...preset.config,
       mode: nextMode,
     });
-    setPresetNotice(gt`已载入配置「${preset.name}」`);
+    setPresetNotice(gt`Loaded preset “${preset.name}”`);
   };
 
   const handleOpenSavePreset = () => {
     const selected = presets.find((p) => p.id === selectedPresetId);
     const defaultNames = buildDistinctDisplayNames(effectiveMembers, providers);
     setPresetNameDraft(
-      selected?.name ?? `${defaultNames.slice(0, 2).join(" + ")} (${effectiveMembers.length}人)`,
+      selected?.name ?? `${defaultNames.slice(0, 2).join(" + ")} (${effectiveMembers.length})`,
     );
     setIsSavingPreset(true);
     setPresetNotice(null);
@@ -466,14 +466,14 @@ export function PivotGroupChatQuickCreate(props: PivotGroupChatQuickCreateProps)
   const handleConfirmSavePreset = () => {
     const saved = saveGroupChatPreset(presetNameDraft, buildSnapshot());
     if (!saved) {
-      setPresetNotice(gt`请输入配置名称并确保至少选择 2 个成员`);
+      setPresetNotice(gt`Name the preset and choose at least two members.`);
       return;
     }
     writeLastGroupChatConfig(saved.preset.config);
     setPresets(saved.presets);
     setSelectedPresetId(saved.preset.id);
     setIsSavingPreset(false);
-    setPresetNotice(gt`已保存配置「${saved.preset.name}」`);
+    setPresetNotice(gt`Saved preset “${saved.preset.name}”`);
   };
 
   const handleDeleteSelectedPreset = () => {
@@ -482,7 +482,7 @@ export function PivotGroupChatQuickCreate(props: PivotGroupChatQuickCreateProps)
     const next = deleteGroupChatPreset(selectedPresetId);
     setPresets(next);
     setSelectedPresetId("");
-    setPresetNotice(target ? gt`已删除配置「${target.name}」` : gt`已删除配置`);
+    setPresetNotice(target ? gt`Deleted preset “${target.name}”` : gt`Preset deleted`);
   };
 
   const addMember = () => {
@@ -547,11 +547,11 @@ export function PivotGroupChatQuickCreate(props: PivotGroupChatQuickCreateProps)
 
   const handleSubmit = async () => {
     if (effectiveMembers.length < 2) {
-      setErrorText(gt`至少需要选择 2 个参与讨论的 Agent。`);
+      setErrorText(gt`Choose at least two agents.`);
       return;
     }
     if (!effectiveSupervisor) {
-      setErrorText(gt`暂无可用监督员模型，请先在设置中配置并启用至少一个 Provider。`);
+      setErrorText(gt`Enable a provider in Settings to select a supervisor.`);
       return;
     }
     setErrorText(null);
@@ -595,7 +595,7 @@ export function PivotGroupChatQuickCreate(props: PivotGroupChatQuickCreateProps)
         <div className="flex flex-col gap-1.5 rounded-lg border border-border/80 bg-muted/40 px-3 py-2 text-xs">
           <div className="flex min-w-0 items-center gap-1.5">
             <span className="shrink-0 font-medium text-foreground">
-              <T>当前主会话：</T>
+              <T>Main thread</T>
             </span>
             <span className="min-w-0 flex-1 truncate text-muted-foreground">
               {props.sourceThreadTitle ?? props.sourceThreadId}
@@ -616,7 +616,7 @@ export function PivotGroupChatQuickCreate(props: PivotGroupChatQuickCreateProps)
               }}
               className="accent-primary"
             />
-            <T>携带最近对话上下文</T>
+            <T>Include recent context</T>
           </label>
         </div>
       ) : null}
@@ -624,18 +624,18 @@ export function PivotGroupChatQuickCreate(props: PivotGroupChatQuickCreateProps)
       <div className="space-y-1.5 rounded-lg border border-border/75 bg-muted/25 px-2.5 py-2">
         <div className="flex flex-wrap items-center gap-1.5">
           <select
-            aria-label={gt`载入已保存配置`}
+            aria-label={gt`Load preset`}
             value={selectedPresetId}
             disabled={presets.length === 0}
             onChange={(e) => handleLoadPreset(e.target.value)}
             className="h-7 min-w-0 flex-1 truncate rounded-md border border-border bg-background px-2 text-xs text-foreground disabled:cursor-not-allowed disabled:opacity-60"
           >
             <option value="">
-              {presets.length > 0 ? gt`载入已保存配置（${presets.length}）…` : gt`暂无已保存配置`}
+              {presets.length > 0 ? gt`Load preset (${presets.length})…` : gt`No saved presets`}
             </option>
             {presets.map((preset) => (
               <option key={preset.id} value={preset.id}>
-                {preset.name} ({preset.config.members.length}人)
+                {preset.name} ({preset.config.members.length})
               </option>
             ))}
           </select>
@@ -647,7 +647,7 @@ export function PivotGroupChatQuickCreate(props: PivotGroupChatQuickCreateProps)
             onClick={handleOpenSavePreset}
           >
             <SaveIcon className="size-3.5" />
-            <T>保存配置</T>
+            <T>Save settings</T>
           </Button>
           {selectedPresetId ? (
             <Tooltip>
@@ -657,7 +657,7 @@ export function PivotGroupChatQuickCreate(props: PivotGroupChatQuickCreateProps)
                     type="button"
                     size="icon-xs"
                     variant="ghost"
-                    aria-label={gt`删除已选配置`}
+                    aria-label={gt`Delete selected preset`}
                     onClick={handleDeleteSelectedPreset}
                   />
                 }
@@ -665,7 +665,7 @@ export function PivotGroupChatQuickCreate(props: PivotGroupChatQuickCreateProps)
                 <Trash2Icon className="size-3.5 text-muted-foreground" />
               </TooltipTrigger>
               <TooltipPopup>
-                <T>删除已选配置</T>
+                <T>Delete selected preset</T>
               </TooltipPopup>
             </Tooltip>
           ) : null}
@@ -685,11 +685,11 @@ export function PivotGroupChatQuickCreate(props: PivotGroupChatQuickCreateProps)
                   setIsSavingPreset(false);
                 }
               }}
-              placeholder={gt`输入配置名称（同名将覆盖更新）`}
+              placeholder={gt`Preset name (replaces any preset with this name)`}
               className="h-7 min-w-0 flex-1 rounded-md border border-border bg-background px-2 text-xs text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none"
             />
             <Button type="button" size="xs" onClick={handleConfirmSavePreset}>
-              <T>保存</T>
+              <T>Save</T>
             </Button>
             <Button
               type="button"
@@ -697,7 +697,7 @@ export function PivotGroupChatQuickCreate(props: PivotGroupChatQuickCreateProps)
               variant="ghost"
               onClick={() => setIsSavingPreset(false)}
             >
-              <T>取消</T>
+              <T>Cancel</T>
             </Button>
           </div>
         ) : null}
@@ -708,10 +708,10 @@ export function PivotGroupChatQuickCreate(props: PivotGroupChatQuickCreateProps)
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0 flex-1">
             <span className="block text-xs font-medium text-foreground">
-              <T>选择参与 Agent 与模型（2–6 个）</T>
+              <T>Agents and models (2–6)</T>
             </span>
             <span className="block text-2xs text-muted-foreground">
-              <T>各成员均以理性客观视角就事论事分析，无需预设身份，创建后即可直接发消息。</T>
+              <T>No role setup needed. Each agent independently reviews the question you send.</T>
             </span>
           </div>
           <div className="flex shrink-0 items-center gap-1">
@@ -724,7 +724,7 @@ export function PivotGroupChatQuickCreate(props: PivotGroupChatQuickCreateProps)
                       size="icon-xs"
                       variant="outline"
                       disabled={providers.length === 0 || refreshingInstanceIds.size > 0}
-                      aria-label={gt`刷新可用模型列表`}
+                      aria-label={gt`Refresh available models`}
                       onClick={() => void refreshProviderModels()}
                     />
                   }
@@ -732,7 +732,7 @@ export function PivotGroupChatQuickCreate(props: PivotGroupChatQuickCreateProps)
                   <RefreshCwIcon className="size-3" />
                 </TooltipTrigger>
                 <TooltipPopup>
-                  <T>刷新各 Agent 可用模型列表</T>
+                  <T>Refresh models for all agents</T>
                 </TooltipPopup>
               </Tooltip>
             ) : null}
@@ -744,14 +744,14 @@ export function PivotGroupChatQuickCreate(props: PivotGroupChatQuickCreateProps)
               onClick={addMember}
             >
               <PlusIcon className="size-3.5" />
-              <T>添加</T>
+              <T>Add</T>
             </Button>
           </div>
         </div>
 
         {providers.length === 0 ? (
           <div className="rounded-lg border border-warning/40 bg-warning/10 p-3 text-xs text-muted-foreground">
-            <T>当前环境暂无可用 Agent / Provider，请先在设置中启用至少一个 Provider。</T>
+            <T>Enable a provider in Settings to add agents in this environment.</T>
           </div>
         ) : (
           <div className="space-y-1.5">
@@ -774,9 +774,9 @@ export function PivotGroupChatQuickCreate(props: PivotGroupChatQuickCreateProps)
                       {
                         slug: resolvedModel,
                         name: isRefreshingRow
-                          ? gt`正在拉取模型列表…`
+                          ? gt`Loading models…`
                           : selectedProvider.auth.status === "unauthenticated"
-                            ? gt`未登录（需在设置中登录）`
+                            ? gt`Sign in through Settings`
                             : resolvedModel,
                       },
                     ];
@@ -789,7 +789,7 @@ export function PivotGroupChatQuickCreate(props: PivotGroupChatQuickCreateProps)
                     #{idx + 1}
                   </span>
                   <select
-                    aria-label={gt`Agent 提供商`}
+                    aria-label={gt`Agent provider`}
                     value={String(selectedProvider.instanceId)}
                     onChange={(e) => {
                       const p = providers.find(
@@ -805,12 +805,12 @@ export function PivotGroupChatQuickCreate(props: PivotGroupChatQuickCreateProps)
                     {providers.map((p) => (
                       <option key={String(p.instanceId)} value={String(p.instanceId)}>
                         {formatProviderLabel(p)}
-                        {!p.installed ? ` (${gt`未检测到`})` : ""}
+                        {!p.installed ? ` (${gt`Not detected`})` : ""}
                       </option>
                     ))}
                   </select>
                   <select
-                    aria-label={gt`Agent 模型`}
+                    aria-label={gt`Agent model`}
                     value={resolvedModel}
                     onChange={(e) => updateMemberModel(member.key, e.target.value)}
                     className="h-7 min-w-0 flex-1 truncate rounded-md border border-border bg-background px-2 text-xs text-foreground"
@@ -827,7 +827,7 @@ export function PivotGroupChatQuickCreate(props: PivotGroupChatQuickCreateProps)
                     variant="ghost"
                     className="shrink-0"
                     disabled={effectiveMembers.length <= 2}
-                    aria-label={gt`移除成员`}
+                    aria-label={gt`Remove member`}
                     onClick={() => removeMember(member.key)}
                   >
                     <Trash2Icon className="size-3.5 text-muted-foreground" />
@@ -845,8 +845,8 @@ export function PivotGroupChatQuickCreate(props: PivotGroupChatQuickCreateProps)
                   <span className="font-medium">{formatProviderLabel(provider)}：</span>
                   <span className="text-muted-foreground">
                     {provider.auth.status === "unauthenticated"
-                      ? gt`当前环境尚未登录，无法获取模型列表。请前往「设置 → Provider」完成该环境的登录。`
-                      : (provider.message ?? gt`暂时无法获取可用模型列表。`)}
+                      ? gt`Sign in under Settings → Providers for this environment to load its models.`
+                      : (provider.message ?? gt`Models are temporarily unavailable.`)}
                   </span>
                 </div>
               ))}
@@ -863,7 +863,7 @@ export function PivotGroupChatQuickCreate(props: PivotGroupChatQuickCreateProps)
                 void navigate({ to: "/settings/providers" });
               }}
             >
-              <T>前往设置登录</T>
+              <T>Sign in via Settings</T>
             </Button>
           </div>
         ) : null}
@@ -873,16 +873,16 @@ export function PivotGroupChatQuickCreate(props: PivotGroupChatQuickCreateProps)
         <div className="space-y-1.5 rounded-lg border border-border/80 bg-card/40 p-2.5">
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-medium text-foreground">
-              <T>中立监督员模型</T>
+              <T>Supervisor</T>
             </span>
             <span className="text-3xs text-muted-foreground">
-              <T>只判增量，用表格/图示总结</T>
+              <T>Tracks new evidence and summarizes findings</T>
             </span>
           </div>
           {effectiveSupervisor && supervisorProvider ? (
             <div className="flex items-center gap-2">
               <select
-                aria-label={gt`监督员提供商`}
+                aria-label={gt`Supervisor provider`}
                 value={String(effectiveSupervisor.instanceId)}
                 onChange={(e) => {
                   const p = providers.find((item) => String(item.instanceId) === e.target.value);
@@ -906,7 +906,7 @@ export function PivotGroupChatQuickCreate(props: PivotGroupChatQuickCreateProps)
                 ))}
               </select>
               <select
-                aria-label={gt`监督员模型`}
+                aria-label={gt`Supervisor model`}
                 value={effectiveSupervisor.model}
                 onChange={(e) => {
                   const nextSup = {
@@ -924,9 +924,9 @@ export function PivotGroupChatQuickCreate(props: PivotGroupChatQuickCreateProps)
                       {
                         slug: effectiveSupervisor.model,
                         name: refreshingInstanceIds.has(String(supervisorProvider.instanceId))
-                          ? gt`正在拉取模型列表…`
+                          ? gt`Loading models…`
                           : supervisorProvider.auth.status === "unauthenticated"
-                            ? gt`未登录（需在设置中登录）`
+                            ? gt`Sign in through Settings`
                             : effectiveSupervisor.model,
                       },
                     ]
@@ -942,7 +942,7 @@ export function PivotGroupChatQuickCreate(props: PivotGroupChatQuickCreateProps)
 
         <div className="space-y-1.5 rounded-lg border border-border/80 bg-card/40 p-2.5">
           <span className="block text-xs font-medium text-foreground">
-            <T>分析模式</T>
+            <T>Analysis mode</T>
           </span>
           <div className="flex gap-1.5">
             <button
@@ -959,10 +959,10 @@ export function PivotGroupChatQuickCreate(props: PivotGroupChatQuickCreateProps)
               } disabled:cursor-not-allowed disabled:opacity-45`}
             >
               <div>
-                <T>深度代码实证</T>
+                <T>Code review</T>
               </div>
               <div className="text-3xs opacity-75">
-                <T>只读 Plan 查文件举证</T>
+                <T>Read-only file checks</T>
               </div>
             </button>
             <button
@@ -978,10 +978,10 @@ export function PivotGroupChatQuickCreate(props: PivotGroupChatQuickCreateProps)
               }`}
             >
               <div>
-                <T>快速推演</T>
+                <T>Quick discussion</T>
               </div>
               <div className="text-3xs opacity-75">
-                <T>多模态直接讨论推理</T>
+                <T>Multimodal reasoning</T>
               </div>
             </button>
           </div>
@@ -995,10 +995,7 @@ export function PivotGroupChatQuickCreate(props: PivotGroupChatQuickCreateProps)
           className="flex w-full cursor-pointer items-center justify-between px-3 py-1.5 text-2xs font-medium text-muted-foreground hover:text-foreground"
         >
           <span>
-            <T>
-              高级设置（最多 <Var>{maxRounds}</Var> 轮 · 连续 <Var>{stagnantLimit}</Var>{" "}
-              轮无增量叫停）
-            </T>
+            <T>Advanced settings (up to <Var>{maxRounds}</Var> rounds · stop after <Var>{stagnantLimit}</Var>{" "} idle rounds)</T>
           </span>
           {showAdvanced ? (
             <ChevronDownIcon className="size-3.5" />
@@ -1016,17 +1013,15 @@ export function PivotGroupChatQuickCreate(props: PivotGroupChatQuickCreateProps)
           >
             <div className="space-y-1">
               <span className="block font-medium text-foreground">
-                <T>发言顺序机制</T>
+                <T>Speaking order</T>
               </span>
               <div className="rounded-md border border-border/70 bg-background/70 px-2 py-1.5 text-2xs leading-relaxed text-muted-foreground">
-                <T>
-                  第 1 轮全员盲答并发（互不可见）；第 2 轮起采用随机轮换（N → N-1 → … → 1 公平循环）
-                </T>
+                <T>Agents answer independently in round one. Later rounds rotate speakers in random order.</T>
               </div>
             </div>
             <div className="space-y-1">
               <span className="block font-medium text-foreground">
-                <T>最大轮次上限</T>
+                <T>Round limit</T>
               </span>
               <div className="flex flex-wrap gap-1">
                 {ROUND_PRESETS.map((n) => (
@@ -1050,7 +1045,7 @@ export function PivotGroupChatQuickCreate(props: PivotGroupChatQuickCreateProps)
             </div>
             <div className="space-y-1">
               <span className="block font-medium text-foreground">
-                <T>无增量叫停阈值</T>
+                <T>Stop if nothing changes</T>
               </span>
               <select
                 value={stagnantLimit}
@@ -1061,9 +1056,9 @@ export function PivotGroupChatQuickCreate(props: PivotGroupChatQuickCreateProps)
                 }}
                 className="h-7 w-full rounded-md border border-border bg-background px-2 text-xs"
               >
-                <option value={2}>{gt`连续 2 轮无新观点/实证即叫停（推荐）`}</option>
-                <option value={3}>{gt`连续 3 轮无增量叫停`}</option>
-                <option value={4}>{gt`连续 4 轮无增量叫停`}</option>
+                <option value={2}>{gt`2 idle rounds (recommended)`}</option>
+                <option value={3}>{gt`3 idle rounds`}</option>
+                <option value={4}>{gt`4 idle rounds`}</option>
               </select>
             </div>
           </div>
@@ -1082,7 +1077,7 @@ export function PivotGroupChatQuickCreate(props: PivotGroupChatQuickCreateProps)
       <div className="flex items-center justify-end gap-2 pt-1">
         {props.onCancel ? (
           <Button type="button" size="sm" variant="outline" onClick={props.onCancel}>
-            <T>取消</T>
+            <T>Cancel</T>
           </Button>
         ) : null}
         <Button
@@ -1092,7 +1087,7 @@ export function PivotGroupChatQuickCreate(props: PivotGroupChatQuickCreateProps)
           onClick={() => void handleSubmit()}
         >
           <UsersIcon className="size-3.5" />
-          {props.isSubmitting ? <T>创建中…</T> : <T>进入群聊</T>}
+          {props.isSubmitting ? <T>Creating…</T> : <T>Open group chat</T>}
         </Button>
       </div>
     </div>
@@ -1121,14 +1116,11 @@ export function PivotGroupChatCreateDialog(props: PivotGroupChatCreateDialogProp
               <DialogTitle>
                 <span className="flex items-center gap-2">
                   <UsersIcon className="size-4 text-pivot-accent" />
-                  <T>拉多 Agent 群聊</T>
+                  <T>Start a group chat</T>
                 </span>
               </DialogTitle>
               <DialogDescription>
-                <T>
-                  选好参与讨论的 Agent
-                  与模型即可进群，进群后直接发文字、图片、文件或画板绘图开始讨论。
-                </T>
+                <T>Choose agents and models, then start with a message, image, file or sketch.</T>
               </DialogDescription>
             </DialogHeader>
             <DialogPanel>

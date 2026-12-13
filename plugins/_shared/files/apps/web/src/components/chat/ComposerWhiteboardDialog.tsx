@@ -261,22 +261,22 @@ export function ComposerWhiteboardDialog({
     readonly label: string;
     readonly icon: React.ReactNode;
   }> = [
-    { id: "pen", label: gt`画笔`, icon: <PencilIcon className="size-3.5" /> },
-    { id: "arrow", label: gt`箭头`, icon: <ArrowUpRightIcon className="size-3.5" /> },
-    { id: "rect", label: gt`矩形`, icon: <SquareIcon className="size-3.5" /> },
-    { id: "ellipse", label: gt`圆形`, icon: <CircleIcon className="size-3.5" /> },
-    { id: "line", label: gt`直线`, icon: <MinusIcon className="size-3.5" /> },
-    { id: "text", label: gt`文字`, icon: <TypeIcon className="size-3.5" /> },
-    { id: "eraser", label: gt`橡皮擦`, icon: <EraserIcon className="size-3.5" /> },
+    { id: "pen", label: gt`Pen`, icon: <PencilIcon className="size-3.5" /> },
+    { id: "arrow", label: gt`Arrow`, icon: <ArrowUpRightIcon className="size-3.5" /> },
+    { id: "rect", label: gt`Rectangle`, icon: <SquareIcon className="size-3.5" /> },
+    { id: "ellipse", label: gt`Circle`, icon: <CircleIcon className="size-3.5" /> },
+    { id: "line", label: gt`Line`, icon: <MinusIcon className="size-3.5" /> },
+    { id: "text", label: gt`Text`, icon: <TypeIcon className="size-3.5" /> },
+    { id: "eraser", label: gt`Eraser`, icon: <EraserIcon className="size-3.5" /> },
   ];
 
   const colorLabels: Readonly<Record<string, string>> = {
-    ink: gt`黑色`,
-    blue: gt`蓝色`,
-    red: gt`红色`,
-    green: gt`绿色`,
-    amber: gt`橙色`,
-    purple: gt`紫色`,
+    ink: gt`Black`,
+    blue: gt`Blue`,
+    red: gt`Red`,
+    green: gt`Green`,
+    amber: gt`Orange`,
+    purple: gt`Purple`,
   };
 
   return (
@@ -306,10 +306,10 @@ export function ComposerWhiteboardDialog({
             </span>
             <div>
               <DialogTitle>
-                <T>示意图白板</T>
+                <T>Whiteboard</T>
               </DialogTitle>
               <p className="mt-0.5 text-2xs text-muted-foreground">
-                <T>随手画出界面草图、流程箭头或结构示意，完成后直接插入对话框发给 AI</T>
+                <T>Sketch a layout, flow or diagram and attach it to your message.</T>
               </p>
             </div>
           </div>
@@ -348,7 +348,7 @@ export function ComposerWhiteboardDialog({
           {/* Colors + Stroke Width + History */}
           <div className="flex flex-wrap items-center gap-2.5">
             {/* Colors */}
-            <div className="flex items-center gap-1.5" role="group" aria-label={gt`画笔颜色`}>
+            <div className="flex items-center gap-1.5" role="group" aria-label={gt`Pen color`}>
               {WHITEBOARD_COLORS.map((swatch) => (
                 <button
                   key={swatch.id}
@@ -373,12 +373,12 @@ export function ComposerWhiteboardDialog({
             <span className="h-4 w-px bg-border" aria-hidden="true" />
 
             {/* Stroke Width */}
-            <div className="flex items-center gap-1" role="group" aria-label={gt`线条粗细`}>
+            <div className="flex items-center gap-1" role="group" aria-label={gt`Line width`}>
               {WHITEBOARD_STROKE_WIDTHS.map((width) => (
                 <button
                   key={width}
                   type="button"
-                  aria-label={gt`线宽 ${{ px: width }}px`}
+                  aria-label={gt`Width ${{ px: width }}px`}
                   aria-pressed={strokeWidth === width}
                   onClick={() => setStrokeWidth(width)}
                   className={cn(
@@ -408,7 +408,7 @@ export function ComposerWhiteboardDialog({
                 size="icon-xs"
                 variant="ghost"
                 disabled={history.elements.length === 0}
-                aria-label={gt`撤销`}
+                aria-label={gt`Undo`}
                 onClick={() => setHistory(undoWhiteboardHistory)}
               >
                 <Undo2Icon className="size-3.5" />
@@ -418,7 +418,7 @@ export function ComposerWhiteboardDialog({
                 size="icon-xs"
                 variant="ghost"
                 disabled={history.redoStack.length === 0}
-                aria-label={gt`重做`}
+                aria-label={gt`Redo`}
                 onClick={() => setHistory(redoWhiteboardHistory)}
               >
                 <Redo2Icon className="size-3.5" />
@@ -435,7 +435,7 @@ export function ComposerWhiteboardDialog({
                 }}
               >
                 <Trash2Icon className="size-3.5" />
-                <T>清空</T>
+                <T>Clear</T>
               </Button>
             </div>
           </div>
@@ -466,7 +466,7 @@ export function ComposerWhiteboardDialog({
                 type="text"
                 data-testid="composer-whiteboard-text-input"
                 value={pendingText.value}
-                placeholder={gt`输入文字后按回车`}
+                placeholder={gt`Type and press Enter`}
                 style={{
                   left: `${Math.min(pendingText.position.x, Math.max(0, canvasSize.width - 210))}px`,
                   top: `${Math.min(pendingText.position.y, Math.max(0, canvasSize.height - 36))}px`,
@@ -502,7 +502,7 @@ export function ComposerWhiteboardDialog({
             {history.elements.length === 0 && draftElement === null && pendingText === null ? (
               <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
                 <span className="rounded-full border border-border bg-card/90 px-3.5 py-1.5 text-xs font-medium text-muted-foreground shadow-2xs">
-                  <T>按住鼠标左键在此绘制示意图</T>
+                  <T>Drag to draw here</T>
                 </span>
               </div>
             ) : null}
@@ -512,7 +512,7 @@ export function ComposerWhiteboardDialog({
         {/* Footer Actions */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/80 bg-card px-5 py-3">
           <span className="text-2xs text-muted-foreground">
-            <T>完成后会生成高清示意图插入当前对话框，可继续补充文字后发给 AI</T>
+            <T>Add the high-resolution image to your draft, then type a message before sending.</T>
           </span>
           <div className="flex items-center gap-2">
             <Button
@@ -525,7 +525,7 @@ export function ComposerWhiteboardDialog({
               }}
               onClick={() => handleOpenChange(false)}
             >
-              <T>取消</T>
+              <T>Cancel</T>
             </Button>
             <Button
               type="button"
@@ -536,7 +536,7 @@ export function ComposerWhiteboardDialog({
               onClick={handleFinish}
             >
               <CheckIcon className="size-3.5" />
-              {isExporting ? <T>正在生成图片…</T> : <T>完成并添加到对话框</T>}
+              {isExporting ? <T>Creating image…</T> : <T>Add to chat</T>}
             </Button>
           </div>
         </div>

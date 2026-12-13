@@ -104,7 +104,7 @@ export function MemorySkillsHubPage() {
 
   const projectId = activeProject ? String(activeProject.id) : null;
   const projectCwd = activeProject?.workspaceRoot ?? null;
-  const activeProjectName = activeProject?.title ?? gt`全局环境`;
+  const activeProjectName = activeProject?.title ?? gt`Global environment`;
 
   const skillsQuery = useEnvironmentQuery(
     targetEnvironmentId
@@ -234,7 +234,7 @@ export function MemorySkillsHubPage() {
     void runAction(
       "saveSkill",
       () => saveSkillCmd({ environmentId: targetEnvironmentId, input }),
-      gt`保存技能失败。`,
+      gt`Could not save skill.`,
     ).then((res) => {
       if (res !== null) skillsQuery.refresh();
     });
@@ -253,7 +253,7 @@ export function MemorySkillsHubPage() {
             projectCwd: skill.scope === "project" ? projectCwd : null,
           },
         }),
-      gt`删除技能失败。`,
+      gt`Could not delete skill.`,
     ).then((res) => {
       if (res !== null) skillsQuery.refresh();
     });
@@ -271,7 +271,7 @@ export function MemorySkillsHubPage() {
           environmentId: targetEnvironmentId,
           input: { id: skill.id, ...patch },
         }),
-      gt`更新技能状态失败。`,
+      gt`Could not update skill status.`,
     ).then((res) => {
       if (res !== null) skillsQuery.refresh();
     });
@@ -291,7 +291,7 @@ export function MemorySkillsHubPage() {
             locale,
           },
         }),
-      gt`导入外部技能失败。`,
+      gt`Could not import skills.`,
     ).then((res) => {
       if (res === null) return;
       setLastImportResult(res);
@@ -313,7 +313,7 @@ export function MemorySkillsHubPage() {
             force,
           },
         }),
-      gt`AI 生成技能标签与简介失败。`,
+      gt`Could not generate skill tags and descriptions.`,
     ).then((res) => {
       if (res === null) return;
       setLastEnrichResult(res);
@@ -337,7 +337,7 @@ export function MemorySkillsHubPage() {
             projectCwd: skill.scope === "project" ? projectCwd : null,
           },
         }),
-      gt`同步软链失败。`,
+      gt`Could not sync symlinks.`,
     ).then((res) => {
       if (res !== null) skillsQuery.refresh();
     });
@@ -348,7 +348,7 @@ export function MemorySkillsHubPage() {
     void runAction(
       "saveMemory",
       () => saveMemoryCmd({ environmentId: targetEnvironmentId, input }),
-      gt`保存记忆失败。`,
+      gt`Could not save memory.`,
     ).then((res) => {
       if (res !== null) memoriesQuery.refresh();
     });
@@ -366,7 +366,7 @@ export function MemorySkillsHubPage() {
           environmentId: targetEnvironmentId,
           input: { id, ...patch },
         }),
-      gt`更新记忆状态失败。`,
+      gt`Could not update memory status.`,
     ).then((res) => {
       if (res !== null) memoriesQuery.refresh();
     });
@@ -381,7 +381,7 @@ export function MemorySkillsHubPage() {
           environmentId: targetEnvironmentId,
           input: { id },
         }),
-      gt`删除记忆失败。`,
+      gt`Could not delete memory.`,
     ).then((res) => {
       if (res !== null) memoriesQuery.refresh();
     });
@@ -396,7 +396,7 @@ export function MemorySkillsHubPage() {
           environmentId: targetEnvironmentId,
           input: { projectId },
         }),
-      gt`AI 提炼项目记忆失败。`,
+      gt`Could not extract project memories.`,
     ).then((res) => {
       if (res === null) return;
       setLastExtractResult(res);
@@ -413,7 +413,7 @@ export function MemorySkillsHubPage() {
           environmentId: targetEnvironmentId,
           input: { projectId, projectCwd, direction },
         }),
-      gt`同步项目规则失败。`,
+      gt`Could not sync project rules.`,
     ).then((res) => {
       if (res !== null) refreshAll();
     });
@@ -428,7 +428,7 @@ export function MemorySkillsHubPage() {
           environmentId: targetEnvironmentId,
           input: { projectId, projectCwd, locale },
         }),
-      gt`导入外部 Agent 记忆失败。`,
+      gt`Could not import agent memories.`,
     ).then((res) => {
       if (res === null) return;
       setLastImportMemoriesResult(res);
@@ -453,7 +453,7 @@ export function MemorySkillsHubPage() {
             locale,
           },
         }),
-      gt`升格为 Skill 失败。`,
+      gt`Could not create skill from memory.`,
     ).then((res) => {
       if (res === null) return;
       setLastPromotedResult(res);
@@ -478,7 +478,7 @@ export function MemorySkillsHubPage() {
             locale,
           },
         }),
-      gt`跨项目回忆检索失败。`,
+      gt`Could not search project memories.`,
     ).then((res) => {
       if (res !== null) setRecallPreviewResult(res);
     });
@@ -493,7 +493,7 @@ export function MemorySkillsHubPage() {
           environmentId: targetEnvironmentId,
           input,
         }),
-      gt`更新经验审阅官配置失败。`,
+      gt`Could not update curator settings.`,
     ).then((res) => {
       if (res !== null) curatorStatusQuery.refresh();
     });
@@ -514,7 +514,7 @@ export function MemorySkillsHubPage() {
             trigger: "manual",
           },
         }),
-      gt`经验审阅官自动评估失败。`,
+      gt`Automatic review failed.`,
     ).then((res) => {
       if (res === null) return;
       memoriesQuery.refresh();
@@ -541,11 +541,11 @@ export function MemorySkillsHubPage() {
             >
               <ArrowLeftIcon className="size-3.5" />
               <span className="hidden sm:inline">
-                <T>返回对话</T>
+                <T>Back to chat</T>
               </span>
             </Button>
 
-            <WorkspaceBreadcrumb ariaLabel={gt`统一记忆与技能中心`}>
+            <WorkspaceBreadcrumb ariaLabel={gt`Memory and skills center`}>
               <WorkspaceBreadcrumbItem>
                 <span className="inline-flex items-center gap-1.5 text-xs font-medium text-foreground">
                   {activeProject ? (
@@ -561,7 +561,7 @@ export function MemorySkillsHubPage() {
                 <WorkspaceBreadcrumbText>
                   <span className="inline-flex items-center gap-1.5">
                     <BrainIcon className="size-3.5 text-pivot-accent" />
-                    <T>统一记忆与技能中心</T>
+                    <T>Memory and skills center</T>
                   </span>
                 </WorkspaceBreadcrumbText>
               </WorkspaceBreadcrumbItem>
@@ -582,7 +582,7 @@ export function MemorySkillsHubPage() {
                 )}
               >
                 <WrenchIcon className="size-3.5" />
-                <T>统一技能库</T>
+                <T>Skill library</T>
               </button>
               <button
                 type="button"
@@ -596,16 +596,13 @@ export function MemorySkillsHubPage() {
                 )}
               >
                 <BrainIcon className="size-3.5" />
-                <T>
-                  统一记忆库
-                  <Var>{pendingCount > 0 ? ` (${pendingCount})` : ""}</Var>
-                </T>
+                <T>Memory library <Var>{pendingCount > 0 ? ` (${pendingCount})` : ""}</Var></T>
               </button>
             </div>
 
             {selectableProjects.length > 1 ? (
               <select
-                aria-label={gt`选择关联项目`}
+                aria-label={gt`Choose project`}
                 value={projectId ?? ""}
                 onChange={(event) => {
                   setOverrideProjectId(event.target.value);
@@ -643,7 +640,7 @@ export function MemorySkillsHubPage() {
             onClick={() => setErrorMessage(null)}
             className="cursor-pointer font-medium hover:underline"
           >
-            <T>关闭</T>
+            <T>Close</T>
           </button>
         </div>
       ) : null}

@@ -63,8 +63,8 @@ export function SidebarGroupChatSection(props: SidebarGroupChatSectionProps) {
     void api.contextMenu
       .show(
         [
-          { id: "open", label: gt`打开群聊` },
-          { id: "delete", label: gt`删除群聊`, destructive: true },
+          { id: "open", label: gt`Open group chat` },
+          { id: "delete", label: gt`Delete group chat`, destructive: true },
         ],
         position,
         source,
@@ -79,7 +79,7 @@ export function SidebarGroupChatSection(props: SidebarGroupChatSectionProps) {
             (err: unknown) => {
               toastManager.add({
                 type: "error",
-                title: gt`删除群聊失败`,
+                title: gt`Could not delete group chat`,
                 description: err instanceof Error ? err.message : String(err),
               });
             },
@@ -104,7 +104,7 @@ export function SidebarGroupChatSection(props: SidebarGroupChatSectionProps) {
           )}
           <UsersIcon className="size-3.5 shrink-0 text-pivot-accent" />
           <span className="truncate">
-            <T>群聊讨论</T>
+            <T>Group discussion</T>
           </span>
           {props.chats.length > 0 ? (
             <span className="ml-0.5 rounded bg-sidebar-control-surface px-1 text-3xs text-sidebar-foreground/80">
@@ -118,7 +118,7 @@ export function SidebarGroupChatSection(props: SidebarGroupChatSectionProps) {
               <button
                 type="button"
                 data-testid="sidebar-group-chat-new"
-                aria-label={gt`发起新群聊`}
+                aria-label={gt`Start a new discussion`}
                 onClick={() => openGroupChat()}
                 className="inline-flex size-5 shrink-0 cursor-pointer items-center justify-center rounded text-sidebar-muted-foreground transition hover:bg-sidebar-row-hover hover:text-sidebar-foreground"
               >
@@ -127,7 +127,7 @@ export function SidebarGroupChatSection(props: SidebarGroupChatSectionProps) {
             }
           />
           <TooltipPopup>
-            <T>发起新群聊</T>
+            <T>Start a new discussion</T>
           </TooltipPopup>
         </Tooltip>
       </div>
@@ -139,7 +139,7 @@ export function SidebarGroupChatSection(props: SidebarGroupChatSectionProps) {
             onClick={() => openGroupChat()}
             className="mt-0.5 w-full cursor-pointer rounded-lg border border-dashed border-border/70 px-2.5 py-1.5 text-left text-2xs text-sidebar-muted-foreground transition hover:border-border hover:text-sidebar-foreground"
           >
-            <T>+ 拉多 Agent 开群聊讨论</T>
+            <T>+ Start a multi-agent discussion</T>
           </button>
         ) : (
           <div className="mt-0.5 space-y-0.5">

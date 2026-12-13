@@ -1,3 +1,9 @@
+# v0.1.3 · English and Simplified Chinese
+
+- Switch the plugin controls between English and Simplified Chinese in T3 Code’s language settings. The installer includes the translations for your selection.
+- Browse an [English gallery](docs/gallery.md) or [简体中文图集](docs/gallery.zh-CN.md). Both include nine screenshots and five demos. All 14 plugin guides have separate English and Chinese pages.
+- Use a fresh T3 Code v0.1.14 checkout for this release, or remove the previous selection with its original installer before upgrading. [Installation guide](INSTALL.md)
+
 # v0.1.2 · What each plugin adds
 
 - [Compare all 14 plugins with the upstream source](docs/upstream.md), including the shared Codex import fix from upstream.

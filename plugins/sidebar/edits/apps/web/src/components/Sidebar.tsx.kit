@@ -184,42 +184,42 @@ function updateBooleanRecordFlag(
       if (summary.status === "unavailable") {
         toastManager.add({
           type: "warning",
-          title: gt`无法同步「${{ target: targetLabel }}」`,
-          description: gt`设备离线或当前连接没有操作权限。`,
+          title: gt`Cannot sync ${{ target: targetLabel }}`,
+          description: gt`Device offline or missing permission.`,
         });
         return;
       }
       if (summary.status === "failed") {
         toastManager.add({
           type: "error",
-          title: gt`同步「${{ target: targetLabel }}」会话失败`,
+          title: gt`Could not sync sessions for ${{ target: targetLabel }}`,
         });
         return;
       }
       if (summary.importedCount > 0 && summary.updatedCount > 0) {
         toastManager.add({
           type: "info",
-          title: gt`已同步「${{ target: targetLabel }}」：新增 ${{ imported: summary.importedCount }} 条，更新 ${{ updated: summary.updatedCount }} 条会话`,
+          title: gt`Synced ${{ target: targetLabel }} · Added ${{ imported: summary.importedCount }} · Updated ${{ updated: summary.updatedCount }}`,
         });
         return;
       }
       if (summary.importedCount > 0) {
         toastManager.add({
           type: "info",
-          title: gt`已同步「${{ target: targetLabel }}」：新增 ${{ imported: summary.importedCount }} 条会话`,
+          title: gt`Synced ${{ target: targetLabel }} · Added ${{ imported: summary.importedCount }}`,
         });
         return;
       }
       if (summary.updatedCount > 0) {
         toastManager.add({
           type: "info",
-          title: gt`已同步「${{ target: targetLabel }}」：更新 ${{ updated: summary.updatedCount }} 条会话`,
+          title: gt`Synced ${{ target: targetLabel }} · Updated ${{ updated: summary.updatedCount }}`,
         });
         return;
       }
       toastManager.add({
         type: "info",
-        title: gt`「${{ target: targetLabel }}」会话已是最新`,
+        title: gt`Sessions for ${{ target: targetLabel }} are up to date`,
       });
     },
   );
@@ -377,11 +377,11 @@ function updateBooleanRecordFlag(
 @@ 1355 0 372 sidebar
               {
                 id: "sync-sessions",
-                label: gt`同步外部会话`,
+                label: gt`Sync external sessions`,
                 disabled: !canSyncProjectFolder(group) || isProjectFolderSyncing(group),
               },
 // @kit devlog
-              { id: "devlog", label: gt`项目开发日志` },
+              { id: "devlog", label: gt`Project timeline` },
 // @kit *
 @@ 1364 0 373 sidebar
               allMembersHiddenByProject
@@ -611,12 +611,12 @@ function updateBooleanRecordFlag(
             [
               {
                 id: "sync-sessions",
-                label: gt`同步「${{ device: node.label }}」的外部会话`,
+                label: gt`Sync external sessions for ${{ device: node.label }}`,
                 disabled: !node.connected || !hasProjects || isSyncing,
               },
               {
                 id: "new-thread",
-                label: gt`在「${{ device: node.label }}」新建会话`,
+                label: gt`New thread on ${{ device: node.label }}`,
                 disabled: !hasProjects,
               },
               isHidden
@@ -682,7 +682,7 @@ function updateBooleanRecordFlag(
                 ? [
                     {
                       id: "sync-sessions",
-                      label: gt`同步「${{ agent: node.label }}」的外部会话`,
+                      label: gt`Sync external sessions for ${{ agent: node.label }}`,
                       disabled: !isConnected || !deviceHasProjects || isSyncing,
                     },
                   ]
@@ -797,11 +797,11 @@ function updateBooleanRecordFlag(
               { id: "new-thread", label: gt`New thread` },
               {
                 id: "sync-sessions",
-                label: gt`同步外部会话`,
+                label: gt`Sync external sessions`,
                 disabled: !isConnected || node.project.isScratch || isSyncing,
               },
 // @kit devlog
-              { id: "devlog", label: gt`项目开发日志` },
+              { id: "devlog", label: gt`Project timeline` },
 // @kit *
               { id: "copy-path", label: gt`Copy path` },
               ...(node.group && canPinProject(node.group)
@@ -969,14 +969,14 @@ function updateBooleanRecordFlag(
                   aria-pressed={deviceTreeEnabled}
                   label={
                     deviceTreeEnabled
-                      ? gt`切换为标准会话列表`
-                      : gt`切换为「设备 → Agent → 项目 → 会话」树状视图`
+                      ? gt`Switch to standard thread list`
+                      : gt`Show device → agent → project → thread tree`
                   }
                   tooltip={
                     deviceTreeEnabled ? (
-                      <T>设备 → Agent → 项目 → 会话 树状视图（已开启，点击切换）</T>
+                      <T>Device tree enabled. Switch to list view.</T>
                     ) : (
-                      <T>切换为「设备 → Agent → 项目 → 会话」树状视图</T>
+                      <T>Show device → agent → project → thread tree</T>
                     )
                   }
                   onClick={() => setDeviceTreeEnabled((prev) => !prev)}

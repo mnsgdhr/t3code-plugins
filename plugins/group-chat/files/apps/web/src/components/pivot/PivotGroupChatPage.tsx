@@ -98,7 +98,7 @@ export function PivotGroupChatPage() {
     if (result._tag !== "Success") {
       throw new Error(
         errorDisplayMessage(squashAtomCommandFailure(result)) ??
-          gt`发起群聊失败，请检查模型配置或重试`,
+          gt`Could not start the chat. Check the models and try again.`,
       );
     }
     setForceCreateOpen(false);
@@ -122,15 +122,15 @@ export function PivotGroupChatPage() {
               type="button"
               size="icon-xs"
               variant="ghost"
-              aria-label={gt`返回会话`}
+              aria-label={gt`Back to thread`}
               onClick={() => navigateToMainApp()}
             >
               <ArrowLeftIcon className="size-4" />
             </Button>
-            <WorkspaceBreadcrumb ariaLabel={gt`群聊讨论`}>
+            <WorkspaceBreadcrumb ariaLabel={gt`Group discussion`}>
               <WorkspaceBreadcrumbItem>
                 <WorkspaceBreadcrumbText>
-                  <T>群聊讨论</T>
+                  <T>Group discussion</T>
                 </WorkspaceBreadcrumbText>
               </WorkspaceBreadcrumbItem>
               {activeChat ? (
@@ -147,12 +147,10 @@ export function PivotGroupChatPage() {
             {activeChat ? (
               <div className="hidden items-center gap-1.5 sm:flex">
                 <Badge variant="outline" size="sm">
-                  {activeChat.mode === "deep" ? <T>深度实证</T> : <T>快速推演</T>}
+                  {activeChat.mode === "deep" ? <T>Code review</T> : <T>Quick discussion</T>}
                 </Badge>
                 <Badge variant="secondary" size="sm">
-                  <T>
-                    第 <Var>{activeChat.currentRound}</Var>/<Var>{activeChat.maxRounds}</Var> 轮
-                  </T>
+                  <T>Round <Var>{activeChat.currentRound}</Var>/<Var>{activeChat.maxRounds}</Var></T>
                 </Badge>
               </div>
             ) : null}
@@ -160,7 +158,7 @@ export function PivotGroupChatPage() {
 
           <Button type="button" size="xs" variant="default" onClick={() => setDialogOpen(true)}>
             <PlusIcon className="size-3.5" />
-            <T>发起群聊</T>
+            <T>Start discussion</T>
           </Button>
         </div>
       </WorkspacePageHeader>

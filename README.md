@@ -1,8 +1,8 @@
-![t3code-plugins. Pick a feature. Ask your agent to install it.](docs/images/t3code-plugins.svg)
+![t3code-plugins. Pick a feature. Ask your agent to install it.](docs/images/en/t3code-plugins.svg)
 
 [简体中文](README.zh-CN.md) · [Install with an agent](INSTALL.md) · [Gallery](docs/gallery.md) · [What’s new vs upstream?](docs/upstream.md) · [Verification](docs/verification.md) · [Release notes](https://github.com/mnsgdhr/t3code-plugins/releases)
 
-**Independent, unofficial source plugins for T3 Code v0.1.14.** No affiliation with or endorsement by T3 Tools, Inc. Early preview for a local source checkout. Many plugin controls are in Chinese.
+**Independent, unofficial source plugins for T3 Code v0.1.14.** No affiliation with or endorsement by T3 Tools, Inc. Early preview for a local source checkout. Choose English or Simplified Chinese in T3 Code’s language settings.
 
 <a id="pick-a-plugin"></a>
 
@@ -13,7 +13,7 @@
 Give this to your coding agent. Replace `group-chat` with any plugin ID to install just that feature.
 
 ```text
-Install only group-chat from https://github.com/mnsgdhr/t3code-plugins at v0.1.2.
+Install only group-chat from https://github.com/mnsgdhr/t3code-plugins at v0.1.3.
 Read INSTALL.md, use a separate upstream v0.1.14 source checkout, preview
 the changes, install, verify and tell me how to start it and undo it.
 Leave my installed app, data, credentials and provider accounts alone.
@@ -30,7 +30,7 @@ Recorded in Chromium with sample data and scripted replies. [Browse stills witho
 How would three agents prevent duplicate payments? Give 2–6 agents the same problem, choose a supervisor and limit the number of rounds. Export the discussion as Markdown.
 
 <p align="center">
-  <img src="docs/images/group-chat.gif" alt="Switch models, set a six-round limit and inspect the example discussion.">
+  <img src="docs/images/en/group-chat.gif" alt="Switch models, set a six-round limit and inspect the example discussion.">
 </p>
 
 Switch models, set a six-round limit and inspect the example discussion.
@@ -38,7 +38,7 @@ Switch models, set a six-round limit and inspect the example discussion.
 <details>
 <summary>Screenshot · Three agents review webhook retries</summary>
 
-![Three agents review webhook retries](docs/images/group-chat.png)
+![Three agents review webhook retries](docs/images/en/group-chat.png)
 
 </details>
 
@@ -51,7 +51,7 @@ Switch models, set a six-round limit and inspect the example discussion.
 Keep a small model for routine edits and a stronger one for architecture reviews. The router picks a tier each turn. Set primary and backup models, reasoning effort and quota fallback.
 
 <p align="center">
-  <img src="docs/images/smart-router.gif" alt="Change a tier’s model and reasoning effort, then restore recommendations.">
+  <img src="docs/images/en/smart-router.gif" alt="Change a tier’s model and reasoning effort, then restore recommendations.">
 </p>
 
 Change a tier’s model and reasoning effort, then restore recommendations.
@@ -59,7 +59,7 @@ Change a tier’s model and reasoning effort, then restore recommendations.
 <details>
 <summary>Screenshot · Routing rules and automatic escalation</summary>
 
-![Routing rules and automatic escalation](docs/images/smart-router.png)
+![Routing rules and automatic escalation](docs/images/en/smart-router.png)
 
 </details>
 
@@ -72,7 +72,7 @@ Change a tier’s model and reasoning effort, then restore recommendations.
 T3 Code groups projects by repository or path. This view adds **Device → Agent → Project → Thread** so you can find a local review while a build runs on another machine.
 
 <p align="center">
-  <img src="docs/images/sidebar.gif" alt="Collapse a project, an agent and a machine, then reopen each level.">
+  <img src="docs/images/en/sidebar.gif" alt="Collapse a project, an agent and a machine, then reopen each level.">
 </p>
 
 Collapse a project, an agent and a machine, then reopen each level.
@@ -80,7 +80,7 @@ Collapse a project, an agent and a machine, then reopen each level.
 <details>
 <summary>Screenshot · Two machines with project and thread branches</summary>
 
-![Two machines with project and thread branches](docs/images/sidebar.png)
+![Two machines with project and thread branches](docs/images/en/sidebar.png)
 
 </details>
 
@@ -93,7 +93,7 @@ Collapse a project, an agent and a machine, then reopen each level.
 Follow a checkout feature from its first request to rollout. Group related conversations into requirement cards, inspect the steps and jump back to the source thread.
 
 <p align="center">
-  <img src="docs/images/devlog.gif" alt="Hover over three cards to inspect verification, retries and release steps.">
+  <img src="docs/images/en/devlog.gif" alt="Hover over three cards to inspect verification, retries and release steps.">
 </p>
 
 Hover over three cards to inspect verification, retries and release steps.
@@ -101,7 +101,7 @@ Hover over three cards to inspect verification, retries and release steps.
 <details>
 <summary>Screenshot · Six requirements on a checkout timeline</summary>
 
-![Six requirements on a checkout timeline](docs/images/devlog.png)
+![Six requirements on a checkout timeline](docs/images/en/devlog.png)
 
 </details>
 
@@ -114,7 +114,7 @@ Hover over three cards to inspect verification, retries and release steps.
 Find the fix for a recurring webhook failure across past threads. Review extracted notes, recall relevant context and turn a proven fix into a reusable skill.
 
 <p align="center">
-  <img src="docs/images/memory.gif" alt="Filter by Payments and project knowledge, then switch to Deploy.">
+  <img src="docs/images/en/memory.gif" alt="Filter by Payments and project knowledge, then switch to Deploy.">
 </p>
 
 Filter by Payments and project knowledge, then switch to Deploy.
@@ -122,7 +122,7 @@ Filter by Payments and project knowledge, then switch to Deploy.
 <details>
 <summary>Screenshot · A saved fix with the option to create a skill</summary>
 
-![A saved fix with the option to create a skill](docs/images/memory.png)
+![A saved fix with the option to create a skill](docs/images/en/memory.png)
 
 </details>
 
@@ -154,7 +154,7 @@ Filter by Payments and project knowledge, then switch to Deploy.
 With Node, Git and [Vite+](https://viteplus.dev/) installed, run these commands from a new directory. The installer itself uses only Node built-ins and Git.
 
 ```sh
-git clone --branch v0.1.2 --depth 1 https://github.com/mnsgdhr/t3code-plugins.git
+git clone --branch v0.1.3 --depth 1 https://github.com/mnsgdhr/t3code-plugins.git
 git clone --branch v0.1.14 --depth 1 -c core.autocrlf=false https://github.com/pingdotgg/t3code.git host
 node t3code-plugins/kit.mjs plan host sidebar
 node t3code-plugins/kit.mjs install host sidebar
@@ -169,6 +169,6 @@ These plugins modify the host source. They cannot be loaded into an installed de
 
 ## Help shape the next release
 
-If a plugin saved you time, **star t3code-plugins** so you can find it again. A useful [bug report](https://github.com/mnsgdhr/t3code-plugins/issues/new/choose) includes the plugin ID and a small example we can reproduce. [Contributions](CONTRIBUTING.md) and English UI translations are welcome.
+If a plugin saved you time, **star t3code-plugins** so you can find it again. A useful [bug report](https://github.com/mnsgdhr/t3code-plugins/issues/new/choose) includes the plugin ID and a small example we can reproduce. [Contributions](CONTRIBUTING.md) and feedback on translations are welcome.
 
 [MIT source license](LICENSE) · [Attribution](NOTICE.md) · [Security](SECURITY.md)

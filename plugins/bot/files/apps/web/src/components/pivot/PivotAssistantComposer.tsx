@@ -443,7 +443,7 @@ export function PivotAssistantComposer(props: {
     const validFiles = files.filter((file) => file.size <= MAX_ASSISTANT_ATTACHMENT_BYTES);
     if (oversized.length > 0) {
       setAttachmentError(
-        gt`附件「${{ name: oversized[0]?.name || "attachment" }}」超过 8 MB 大小限制，已跳过。`,
+        gt`Skipped ${{ name: oversized[0]?.name || "attachment" }} because it exceeds 8 MB.`,
       );
     } else {
       setAttachmentError(null);
@@ -491,7 +491,7 @@ export function PivotAssistantComposer(props: {
     environmentId: effectiveEnvironmentId,
     ownerKey: "pivot-assistant-bot",
     disabled: props.isBusy || environmentId === null,
-    label: gt`Pivot 个人助理`,
+    label: gt`Pivot Assistant`,
     presented: true,
     readDraft: () => {
       const snap = editorRef.current?.readSnapshot();
@@ -532,55 +532,55 @@ export function PivotAssistantComposer(props: {
           id: "slash-browser",
           kind: "slash",
           label: "/browser",
-          description: gt`打开网页读取内容并自动截图`,
-          insertText: gt`打开 http://localhost:5733/ 帮我读取页面内容并截图`,
+          description: gt`Read a page and capture a screenshot`,
+          insertText: gt`Open http://localhost:5733/, read the page and take a screenshot`,
           icon: <GlobeIcon className="size-3.5" />,
         },
         {
           id: "slash-computer",
           kind: "slash",
           label: "/computer",
-          description: gt`在 Mac 上启动或控制桌面软件（如计算器/访达）`,
-          insertText: gt`在 Mac 上打开计算器`,
+          description: gt`Open or control a Mac app like Calculator or Finder`,
+          insertText: gt`Open Calculator on my Mac`,
           icon: <MonitorIcon className="size-3.5" />,
         },
         {
           id: "slash-windows",
           kind: "slash",
           label: "/windows",
-          description: gt`查看当前 Mac 打开的桌面应用窗口`,
-          insertText: gt`查看当前 Mac 上打开了哪些桌面软件窗口`,
+          description: gt`List the open windows on this Mac`,
+          insertText: gt`List the windows open on this Mac`,
           icon: <MonitorIcon className="size-3.5" />,
         },
         {
           id: "slash-gmail",
           kind: "slash",
           label: "/gmail",
-          description: gt`检索或总结最近的未读 Gmail 邮件`,
-          insertText: gt`帮我总结今天未读的 Gmail 邮件`,
+          description: gt`Find or summarize unread Gmail messages`,
+          insertText: gt`Summarize my unread Gmail messages from today`,
           icon: <MailIcon className="size-3.5" />,
         },
         {
           id: "slash-calendar",
           kind: "slash",
           label: "/calendar",
-          description: gt`列出未来 7 天的 Google Calendar 日程`,
-          insertText: gt`列出我未来 7 天的 Google Calendar 日程`,
+          description: gt`Check the next seven days in Google Calendar`,
+          insertText: gt`List my Google Calendar events for the next seven days`,
           icon: <MailIcon className="size-3.5" />,
         },
         {
           id: "slash-devices",
           kind: "slash",
           label: "/devices",
-          description: gt`查看所有在线设备与项目并派发任务`,
-          insertText: gt`查看我有哪些已连接的设备与项目`,
+          description: gt`Find devices and projects to send tasks to`,
+          insertText: gt`Show my connected devices and projects`,
           icon: <LaptopIcon className="size-3.5" />,
         },
         {
           id: "slash-connectors",
           kind: "slash",
           label: "/connectors",
-          description: gt`前往 App 连接器中心管理 Google / Notion / Stripe`,
+          description: gt`Manage Google, Notion and Stripe connections`,
           insertText: "",
           immediateAction: "connectors",
           icon: <PlugZapIcon className="size-3.5" />,
@@ -589,7 +589,7 @@ export function PivotAssistantComposer(props: {
           id: "slash-clear",
           kind: "slash",
           label: "/clear",
-          description: gt`清空当前助理对话记录`,
+          description: gt`Clear this conversation`,
           insertText: "",
           immediateAction: "clear",
           icon: <Trash2Icon className="size-3.5" />,
@@ -609,8 +609,8 @@ export function PivotAssistantComposer(props: {
           kind: "mention",
           label: `@${dev.label}`,
           description: dev.connected
-            ? gt`在线设备 · ${{ count: dev.projects.length }} 个项目`
-            : gt`离线设备`,
+            ? gt`Online · Projects ${{ count: dev.projects.length }}`
+            : gt`Offline`,
           insertText: `@${dev.label} `,
           icon: <LaptopIcon className="size-3.5" />,
         });
@@ -620,7 +620,7 @@ export function PivotAssistantComposer(props: {
             kind: "mention",
             label: `@${dev.label}/${proj.title}`,
             description: proj.workspaceRoot,
-            insertText: gt`请让「${{ device: dev.label }}」在「${{ project: proj.title }}」项目中 `,
+            insertText: gt`Ask ${{ device: dev.label }} to work on ${{ project: proj.title }} and`,
             icon: <BotIcon className="size-3.5" />,
           });
         }
@@ -630,7 +630,7 @@ export function PivotAssistantComposer(props: {
           id: `mention-conn-${conn.id}`,
           kind: "mention",
           label: `@${conn.name}`,
-          description: conn.status === "connected" ? gt`已连接` : gt`未连接`,
+          description: conn.status === "connected" ? gt`Connected` : gt`Disconnected`,
           insertText: `${conn.name} `,
           icon: <PlugZapIcon className="size-3.5" />,
         });
@@ -886,11 +886,11 @@ export function PivotAssistantComposer(props: {
           >
             <div className="px-2.5 py-1 text-2xs font-medium text-muted-foreground">
               {activeTrigger?.kind === "slash" ? (
-                <T>快捷斜杠命令</T>
+                <T>Slash commands</T>
               ) : activeTrigger?.kind === "mention" ? (
-                <T>提及设备、项目或连接器</T>
+                <T>Mention a device, project or connector</T>
               ) : (
-                <T>调用已安装技能</T>
+                <T>Use an installed skill</T>
               )}
             </div>
             <div className="max-h-60 overflow-y-auto">
@@ -943,7 +943,7 @@ export function PivotAssistantComposer(props: {
                       onClick={() => setAttachmentError(null)}
                       className="cursor-pointer font-medium hover:underline"
                     >
-                      <T>关闭</T>
+                      <T>Close</T>
                     </button>
                   </div>
                 ) : null}
@@ -973,7 +973,7 @@ export function PivotAssistantComposer(props: {
                           <button
                             type="button"
                             onClick={() => removeAttachment(att.id)}
-                            aria-label={gt`移除 ${{ name: att.name }}`}
+                            aria-label={gt`Remove ${{ name: att.name }}`}
                             className="absolute top-1 right-1 flex size-4 cursor-pointer items-center justify-center rounded-full bg-background/85 text-foreground shadow-xs hover:bg-background"
                           >
                             <XIcon className="size-3" />
@@ -992,7 +992,7 @@ export function PivotAssistantComposer(props: {
                           <button
                             type="button"
                             onClick={() => removeAttachment(att.id)}
-                            aria-label={gt`移除 ${{ name: att.name }}`}
+                            aria-label={gt`Remove ${{ name: att.name }}`}
                             className="cursor-pointer text-muted-foreground hover:text-foreground"
                           >
                             <XIcon className="size-3" />
@@ -1006,7 +1006,7 @@ export function PivotAssistantComposer(props: {
                 <div className="px-3 pt-2.5 pb-1.5 sm:px-4 sm:pt-3">
                   <ComposerPromptEditorTiptap
                     draftKey="pivot-assistant-bot"
-                    ariaLabel={gt`给 Pivot 个人助理发送消息`}
+                    ariaLabel={gt`Message Pivot Assistant`}
                     suggestionListId={suggestionListId}
                     editorRef={editorRef}
                     richTextEnabled={clientSettings.composerRichTextEnabled}
@@ -1022,14 +1022,14 @@ export function PivotAssistantComposer(props: {
                     }}
                     onCommandKeyDown={onCommandKeyDown}
                     onPaste={handlePaste}
-                    placeholder={gt`告诉我你想做什么，例如：查未读邮件、用浏览器打开网页、或输入 / 命令、@ 设备/连接器...`}
+                    placeholder={gt`Ask about unread mail, open a page, type / for commands or @ to mention a device or connector…`}
                     disabled={props.isBusy || speechInput.freezesEditor}
                   />
                 </div>
 
                 {speechInput.preview ? (
                   <div
-                    aria-label={gt`实时语音转写`}
+                    aria-label={gt`Live transcription`}
                     className="mx-3 mb-2.5 flex max-h-28 flex-col-reverse overflow-y-auto rounded-lg border border-border/60 bg-muted/30 px-3 py-2 text-sm leading-relaxed break-words whitespace-pre-wrap sm:mx-4"
                   >
                     <div>
@@ -1148,7 +1148,7 @@ export function PivotAssistantComposer(props: {
                             type="submit"
                             size="icon-sm-pill"
                             data-testid="assistant-chat-send"
-                            aria-label={props.isBusy ? gt`处理中` : gt`发送指令`}
+                            aria-label={props.isBusy ? gt`Processing` : gt`Send request`}
                             disabled={props.isBusy || !hasSendableContent}
                           />
                         }
@@ -1160,7 +1160,7 @@ export function PivotAssistantComposer(props: {
                         )}
                       </TooltipTrigger>
                       <TooltipPopup side="top">
-                        {props.isBusy ? <T>正在处理…</T> : <T>发送指令 (Enter)</T>}
+                        {props.isBusy ? <T>Working…</T> : <T>Send request (Enter)</T>}
                       </TooltipPopup>
                     </Tooltip>
                   </div>

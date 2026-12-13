@@ -1,8 +1,8 @@
-![t3code-plugins · 14 个可按需安装的非官方源码插件](docs/images/t3code-plugins.svg)
+![t3code-plugins · 14 个可按需安装的非官方源码插件](docs/images/zh-CN/t3code-plugins.svg)
 
-[English](README.md) · [安装说明](INSTALL.md) · [截图与动图](docs/gallery.md) · [与原版的区别](docs/upstream.md#中文对照) · [验证结果](docs/verification.md) · [版本发布](https://github.com/mnsgdhr/t3code-plugins/releases)
+[English](README.md) · [安装说明](INSTALL.md) · [截图与动图](docs/gallery.zh-CN.md) · [与原版的区别](docs/upstream.md#中文对照) · [验证结果](docs/verification.md) · [版本发布](https://github.com/mnsgdhr/t3code-plugins/releases)
 
-**t3code-plugins 是适用于 T3 Code v0.1.14 的非官方源码插件合集**，独立维护，与 T3 Tools, Inc. 无隶属或背书关系。目前为源码预览版，需要本地开发环境。
+**t3code-plugins 是适用于 T3 Code v0.1.14 的非官方源码插件合集**，独立维护，与 T3 Tools, Inc. 无隶属或背书关系。目前为源码预览版，需要本地开发环境。可在 T3 Code 的语言设置中切换简体中文和英文。
 
 <a id="pick-a-plugin"></a>
 
@@ -13,23 +13,23 @@
 把下面这段话交给你的编程 Agent。只想装某一个功能，替换 `group-chat` 即可。
 
 ```text
-请从 https://github.com/mnsgdhr/t3code-plugins 的 v0.1.2 版本只安装 group-chat。
+请从 https://github.com/mnsgdhr/t3code-plugins 的 v0.1.3 版本只安装 group-chat。
 先读 INSTALL.md，在独立的上游 v0.1.14 源码副本里预览、安装并验证，
 最后告诉我怎么打开和卸载。不要动现有应用、真实数据、凭据或模型账号。
 ```
 
-以下为 Chromium 实录，使用示例数据和预先编写的群聊发言。也可浏览[静态图集](docs/gallery.md)。
+以下为 Chromium 实录，使用示例数据和预先编写的群聊发言。也可浏览[静态图集](docs/gallery.zh-CN.md)。
 
 <a id="group-chat"></a>
 
-## 01　[多 Agent 群聊](plugins/group-chat/)
+## 01　[多 Agent 群聊](plugins/group-chat/README.zh-CN.md)
 
 **新增功能** · `group-chat`
 
 同一条支付通知重复送达，怎样避免重复扣款？让 2–6 个 Agent 一起审查方案，指定监督员，限制讨论轮数，最后导出 Markdown 记录。
 
 <p align="center">
-  <img src="docs/images/group-chat.gif" alt="切换成员模型，设置最多 6 轮，再查看示例讨论的上下文。">
+  <img src="docs/images/zh-CN/group-chat.gif" alt="切换成员模型，设置最多 6 轮，再查看示例讨论的上下文。">
 </p>
 
 切换成员模型，设置最多 6 轮，再查看示例讨论的上下文。
@@ -37,20 +37,20 @@
 <details>
 <summary>静态截图 · 三个 Agent 讨论支付回调重试</summary>
 
-![三个 Agent 讨论支付回调重试](docs/images/group-chat.png)
+![三个智能体讨论支付回调重试](docs/images/zh-CN/group-chat.png)
 
 </details>
 
 <a id="smart-router"></a>
 
-## 02　[智能路由](plugins/smart-router/)
+## 02　[智能路由](plugins/smart-router/README.zh-CN.md)
 
 **新增功能** · `smart-router`
 
 小改动交给轻量模型，架构评审交给强推理模型。每轮按任务自动分档，可配置主备模型、思考强度和额度不足时的切换策略。
 
 <p align="center">
-  <img src="docs/images/smart-router.gif" alt="调整分档模型和思考强度，再恢复推荐配置。">
+  <img src="docs/images/zh-CN/smart-router.gif" alt="调整分档模型和思考强度，再恢复推荐配置。">
 </p>
 
 调整分档模型和思考强度，再恢复推荐配置。
@@ -58,20 +58,20 @@
 <details>
 <summary>静态截图 · 路由规则与返工自动升档</summary>
 
-![路由规则与返工自动升档](docs/images/smart-router.png)
+![智能路由规则和自动升档](docs/images/zh-CN/smart-router.png)
 
 </details>
 
 <a id="sidebar"></a>
 
-## 03　[结构化侧边栏](plugins/sidebar/)
+## 03　[结构化侧边栏](plugins/sidebar/README.zh-CN.md)
 
 **原版增强** · `sidebar`
 
 原版支持按仓库或路径分组。新增的 **设备 → Agent → 项目 → 会话** 四级树可以把本机的代码审查和远端的构建任务分开，支持隐藏与恢复分支。
 
 <p align="center">
-  <img src="docs/images/sidebar.gif" alt="依次收起项目、Agent 和设备，再逐层展开。">
+  <img src="docs/images/zh-CN/sidebar.gif" alt="依次收起项目、Agent 和设备，再逐层展开。">
 </p>
 
 依次收起项目、Agent 和设备，再逐层展开。
@@ -79,20 +79,20 @@
 <details>
 <summary>静态截图 · 两台设备上的项目与会话分支</summary>
 
-![两台设备上的项目与会话分支](docs/images/sidebar.png)
+![设备、项目和会话分支](docs/images/zh-CN/sidebar.png)
 
 </details>
 
 <a id="devlog"></a>
 
-## 04　[项目开发日志](plugins/devlog/)
+## 04　[项目开发日志](plugins/devlog/README.zh-CN.md)
 
 **新增功能** · `devlog`
 
 从最初的结账需求追到上线，把分散在多个会话里的改动整理成需求卡片。可合并重复需求、拆分迭代，或回到原会话查看决策。
 
 <p align="center">
-  <img src="docs/images/devlog.gif" alt="悬停查看回调验证、失败重试和上线三个节点的子任务。">
+  <img src="docs/images/zh-CN/devlog.gif" alt="悬停查看回调验证、失败重试和上线三个节点的子任务。">
 </p>
 
 悬停查看回调验证、失败重试和上线三个节点的子任务。
@@ -100,28 +100,28 @@
 <details>
 <summary>静态截图 · 结账项目的六个需求节点</summary>
 
-![结账项目的六个需求节点](docs/images/devlog.png)
+![结账项目的六个需求节点](docs/images/zh-CN/devlog.png)
 
 </details>
 
 <a id="memory"></a>
 
-## 05　[记忆与技能库](plugins/memory/)
+## 05　[记忆与技能库](plugins/memory/README.zh-CN.md)
 
 **新增功能** · `memory`
 
 上次怎样解决回调重复执行？从历史会话中提取经验，按项目、类别和标签查找，审核后可以将解决方案转为可复用的技能。
 
 <p align="center">
-  <img src="docs/images/memory.gif" alt="用 Payments 标签和项目知识交叉筛选，再切换到 Deploy 标签。">
+  <img src="docs/images/zh-CN/memory.gif" alt="用 「支付」标签和项目知识交叉筛选，再切换到 「部署」标签。">
 </p>
 
-用 Payments 标签和项目知识交叉筛选，再切换到 Deploy 标签。
+用 「支付」标签和项目知识交叉筛选，再切换到 「部署」标签。
 
 <details>
 <summary>静态截图 · 记忆详情与升格为技能的入口</summary>
 
-![记忆详情与升格为技能的入口](docs/images/memory.png)
+![记忆详情与升格为技能的入口](docs/images/zh-CN/memory.png)
 
 </details>
 
@@ -133,27 +133,27 @@
 
 | 插件 | 增加了什么 |
 |---|---|
-| [个人助理](plugins/bot/) · `bot` | 在同一对话里起草邮件、查看日历，或派发任务给已连接的设备。 |
-| [白板附件](plugins/whiteboard/) · `whiteboard` | 在输入框旁画流程或布局，直接作为 PNG 附件发送。 |
-| [桌面控制工具](plugins/desktop-mcp/) · `desktop-mcp` | 向 MCP 提供 macOS 窗口列表、界面检查、截图和操作四类工具。 |
+| [个人助理](plugins/bot/README.zh-CN.md) · `bot` | 在同一对话里起草邮件、查看日历，或派发任务给已连接的设备。 |
+| [白板附件](plugins/whiteboard/README.zh-CN.md) · `whiteboard` | 在输入框旁画流程或布局，直接作为 PNG 附件发送。 |
+| [桌面控制工具](plugins/desktop-mcp/README.zh-CN.md) · `desktop-mcp` | 向 MCP 提供 macOS 窗口列表、界面检查、截图和操作四类工具。 |
 
 ### 原版增强 · 6
 
 | 插件 | 增加了什么 |
 |---|---|
-| [PR 与 Issue 面板](plugins/code-hub/) · `code-hub` | 将原有的 PR 和 Issue 放在同一页，展示匹配关系和依据。 |
-| [实时步骤清单](plugins/checklist/) · `checklist` | 把会话详情里的任务清单放到输入框旁，跟踪当前步骤。 |
-| [外部会话自动同步](plugins/session-sync/) · `session-sync` | 在原有导入能力上增加连接时同步和页面可见时每两分钟刷新。 |
-| [模型服务管理](plugins/provider-panel/) · `provider-panel` | 在服务商列表内展开设置，已启用的实例排在前面。 |
-| [用量提醒](plugins/usage-alerts/) · `usage-alerts` | 从用量异常提示直接进入对应账号的登录或设置页。 |
-| [会话占用恢复](plugins/session-recovery/) · `session-recovery` | 在 Codex 占用错误处，从最近完成的运行分叉继续。 |
+| [PR 与 Issue 面板](plugins/code-hub/README.zh-CN.md) · `code-hub` | 将原有的 PR 和 Issue 放在同一页，展示匹配关系和依据。 |
+| [实时步骤清单](plugins/checklist/README.zh-CN.md) · `checklist` | 把会话详情里的任务清单放到输入框旁，跟踪当前步骤。 |
+| [外部会话自动同步](plugins/session-sync/README.zh-CN.md) · `session-sync` | 在原有导入能力上增加连接时同步和页面可见时每两分钟刷新。 |
+| [模型服务管理](plugins/provider-panel/README.zh-CN.md) · `provider-panel` | 在服务商列表内展开设置，已启用的实例排在前面。 |
+| [用量提醒](plugins/usage-alerts/README.zh-CN.md) · `usage-alerts` | 从用量异常提示直接进入对应账号的登录或设置页。 |
+| [会话占用恢复](plugins/session-recovery/README.zh-CN.md) · `session-recovery` | 在 Codex 占用错误处，从最近完成的运行分叉继续。 |
 
 ## 安装前须知
 
 - 可以在同一份源码里增装或卸载。部分插件共享组件、类型和 SQLite 迁移。卸载只还原源码，会保留已产生的数据。
 - 目前支持本地源码版 Web 和对应服务端。已安装的桌面二进制、在线托管版及手机原生客户端不能直接加载。
 - 自动同步会导入外部会话，记忆可能进入后续模型请求。Bot 和桌面 MCP 可以执行实际操作。请先阅读[权限说明](INSTALL.md)。
-- 截图来自带模拟数据的真实组件测试。当前界面中英文混合，欢迎贡献翻译。
+- 截图来自带模拟数据的真实组件测试。中英文页面分别使用对应语言的界面实录。
 
 觉得好用，可以点个 **Star**。如果遇到问题，请附上插件 ID 和最小复现步骤[提交反馈](https://github.com/mnsgdhr/t3code-plugins/issues/new/choose)。
 

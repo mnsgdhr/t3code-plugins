@@ -199,7 +199,7 @@ export function PivotConnectorsTab(props: PivotConnectorsTabProps) {
     {
       id: "google",
       name: gt`Google`,
-      description: gt`Gmail 邮件、Google Calendar 日程与云盘文档`,
+      description: gt`Gmail, Google Calendar and Drive files`,
       category: "mail_calendar",
       iconBgClass: "bg-white",
       icon: <GoogleBrandIcon />,
@@ -207,7 +207,7 @@ export function PivotConnectorsTab(props: PivotConnectorsTabProps) {
     {
       id: "notion",
       name: gt`Notion`,
-      description: gt`搜索、阅读和编辑页面与数据库工作区`,
+      description: gt`Search, read and edit pages and databases`,
       category: "docs",
       iconBgClass: "bg-white",
       icon: <NotionBrandIcon />,
@@ -215,7 +215,7 @@ export function PivotConnectorsTab(props: PivotConnectorsTabProps) {
     {
       id: "stripe",
       name: gt`Stripe`,
-      description: gt`查询收款流水、客户订阅与收入账单`,
+      description: gt`Look up payments, subscriptions and invoices`,
       category: "sales",
       iconBgClass: "bg-[#635BFF]",
       icon: <StripeBrandIcon />,
@@ -223,7 +223,7 @@ export function PivotConnectorsTab(props: PivotConnectorsTabProps) {
     {
       id: "github",
       name: gt`GitHub`,
-      description: gt`议题和 PR 中的提及、事件与代码仓库`,
+      description: gt`Explore repositories, events and mentions in issues and PRs`,
       category: "coding",
       iconBgClass: "bg-white",
       icon: <GitHubBrandIcon />,
@@ -231,11 +231,11 @@ export function PivotConnectorsTab(props: PivotConnectorsTabProps) {
   ];
 
   const categories: ReadonlyArray<{ readonly key: CategoryKey; readonly label: string }> = [
-    { key: "all", label: gt`全部` },
-    { key: "mail_calendar", label: gt`邮件与会议` },
-    { key: "docs", label: gt`文档与项目` },
-    { key: "sales", label: gt`销售与支付` },
-    { key: "coding", label: gt`编程` },
+    { key: "all", label: gt`All` },
+    { key: "mail_calendar", label: gt`Mail & meetings` },
+    { key: "docs", label: gt`Docs & projects` },
+    { key: "sales", label: gt`Sales & payments` },
+    { key: "coding", label: gt`Development` },
   ];
 
   const trimmedQuery = searchQuery.trim().toLowerCase();
@@ -287,7 +287,7 @@ export function PivotConnectorsTab(props: PivotConnectorsTabProps) {
 
   const handleSaveOAuthConfig = () => {
     if (!clientIdInput.trim() && !clientSecretInput.trim()) {
-      setInlineHint(gt`请先输入从 Google Cloud Console 复制的 Client ID。`);
+      setInlineHint(gt`Enter the client ID from Google Cloud Console.`);
       clientIdInputRef.current?.focus();
       return;
     }
@@ -305,7 +305,7 @@ export function PivotConnectorsTab(props: PivotConnectorsTabProps) {
   const handleStartOAuthClick = () => {
     if (!google?.hasClientId && !clientIdInput.trim()) {
       setInlineHint(
-        gt`请先完成下方第 2 步并粘贴 Google OAuth Client ID（或切换为右侧 30 秒临时 Access Token）。`,
+        gt`Complete step 2 and paste your Google OAuth client ID, or use a temporary access token.`,
       );
       setGuideOverride(true);
       clientIdInputRef.current?.focus();
@@ -331,7 +331,7 @@ export function PivotConnectorsTab(props: PivotConnectorsTabProps) {
 
   const handleConnectToken = () => {
     if (!accessTokenInput.trim()) {
-      setInlineHint(gt`请先粘贴从 OAuth Playground 获取的 ya29... Access Token。`);
+      setInlineHint(gt`Paste the ya29 access token from OAuth Playground.`);
       accessTokenInputRef.current?.focus();
       return;
     }
@@ -343,7 +343,7 @@ export function PivotConnectorsTab(props: PivotConnectorsTabProps) {
   const handleSaveComposioKeyClick = () => {
     const trimmed = composioKeyInput.trim();
     if (!trimmed) {
-      setComposioInlineHint(gt`请先从 app.composio.dev/settings 复制并粘贴你的 Composio API Key。`);
+      setComposioInlineHint(gt`Paste your API key from app.composio.dev/settings.`);
       composioKeyInputRef.current?.focus();
       return;
     }
@@ -354,7 +354,7 @@ export function PivotConnectorsTab(props: PivotConnectorsTabProps) {
 
   const handleComposioConnectClick = (app: PivotComposioAppSlug) => {
     if (!composio?.configured) {
-      setComposioInlineHint(gt`请先填写并保存 Composio API Key，即可直接一键登录。`);
+      setComposioInlineHint(gt`Save your Composio API key before signing in.`);
       composioKeyInputRef.current?.focus();
       return;
     }
@@ -368,15 +368,15 @@ export function PivotConnectorsTab(props: PivotConnectorsTabProps) {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-lg font-semibold text-foreground">
-            <T>向 Pivot 助理添加应用</T>
+            <T>Add apps to Pivot Assistant</T>
           </h1>
           <p className="mt-0.5 text-xs text-muted-foreground">
-            <T>选择你要接入的应用，点击「添加」将自动进入 Bots 对话并分步引导你完成连接与使用。</T>
+            <T>Select Add to open a guided setup in the assistant conversation.</T>
           </p>
         </div>
         <Button type="button" size="sm" variant="outline" onClick={props.onOpenChatTab}>
           <BotIcon className="size-3.5" />
-          <T>回到 Bots 对话</T>
+          <T>Back to chat</T>
         </Button>
       </div>
 
@@ -389,7 +389,7 @@ export function PivotConnectorsTab(props: PivotConnectorsTabProps) {
             data-testid="connectors-search-input"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder={gt`搜索应用`}
+            placeholder={gt`Search apps`}
             className="w-full bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground"
           />
         </div>
@@ -401,7 +401,7 @@ export function PivotConnectorsTab(props: PivotConnectorsTabProps) {
           onClick={() => setAdvancedOpen(true)}
         >
           <Settings2Icon className="size-3.5" />
-          <T>管理凭据与高级设置</T>
+          <T>Credentials and advanced settings</T>
         </Button>
       </div>
 
@@ -430,15 +430,13 @@ export function PivotConnectorsTab(props: PivotConnectorsTabProps) {
 
       {/* Count Line */}
       <div className="text-xs font-medium text-muted-foreground">
-        <T>
-          应用 <Var>{filteredApps.length}</Var>
-        </T>
+        <T>Apps <Var>{filteredApps.length}</Var></T>
       </div>
 
       {/* ORCA 2-Column App Grid */}
       {filteredApps.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-border bg-card/50 p-8 text-center text-xs text-muted-foreground">
-          <T>没有匹配的应用，试试清空搜索词或切换为「全部」。</T>
+          <T>No matching apps. Clear the search or select All.</T>
         </div>
       ) : (
         <div className="grid gap-3.5 md:grid-cols-2">
@@ -468,7 +466,7 @@ export function PivotConnectorsTab(props: PivotConnectorsTabProps) {
                       {connected ? (
                         <Badge variant="success">
                           <CheckCircle2Icon className="size-3" />
-                          <T>已连接</T>
+                          <T>Connected</T>
                         </Badge>
                       ) : null}
                     </div>
@@ -487,7 +485,7 @@ export function PivotConnectorsTab(props: PivotConnectorsTabProps) {
                         setAdvancedOpen(true);
                       }}
                     >
-                      <T>管理</T>
+                      <T>Manage</T>
                     </Button>
                   ) : null}
                   <Button
@@ -501,7 +499,7 @@ export function PivotConnectorsTab(props: PivotConnectorsTabProps) {
                       props.onGuideAppInBot(app.id);
                     }}
                   >
-                    {connected ? <T>使用指引</T> : <T>添加</T>}
+                    {connected ? <T>How to use</T> : <T>Add</T>}
                   </Button>
                 </div>
               </div>
@@ -515,7 +513,7 @@ export function PivotConnectorsTab(props: PivotConnectorsTabProps) {
         <DialogPopup className="max-w-4xl">
           <DialogHeader>
             <DialogTitle>
-              <T>凭据与高级连接器设置</T>
+              <T>Credentials and advanced connector settings</T>
             </DialogTitle>
           </DialogHeader>
           <DialogPanel className="max-h-[78vh] overflow-y-auto">
@@ -529,16 +527,16 @@ export function PivotConnectorsTab(props: PivotConnectorsTabProps) {
                   <div className="flex items-center gap-2">
                     <ZapIcon className="size-4 text-pivot-accent" />
                     <span className="text-sm font-semibold text-foreground">
-                      <T>Composio 一键连接通道（免建 GCP 项目）</T>
+                      <T>Connect with Composio without a Google Cloud project</T>
                     </span>
                     {composio?.configured ? (
                       <Badge variant="success">
                         <CheckCircle2Icon className="size-3" />
-                        <T>Key 已配置</T>
+                        <T>Key saved</T>
                       </Badge>
                     ) : (
                       <Badge variant="outline">
-                        <T>未配置 Key</T>
+                        <T>No key</T>
                       </Badge>
                     )}
                   </div>
@@ -552,7 +550,7 @@ export function PivotConnectorsTab(props: PivotConnectorsTabProps) {
                         onClick={props.onSyncComposio}
                       >
                         <RefreshCwIcon className="size-3" />
-                        <T>刷新状态</T>
+                        <T>Refresh status</T>
                       </Button>
                     ) : null}
                     <a
@@ -561,7 +559,7 @@ export function PivotConnectorsTab(props: PivotConnectorsTabProps) {
                       rel="noreferrer"
                       className="inline-flex items-center gap-1 text-xs font-medium text-pivot-accent hover:underline"
                     >
-                      <T>获取免费 Key</T>
+                      <T>Get a free key</T>
                       <ExternalLinkIcon className="size-3" />
                     </a>
                   </div>
@@ -580,8 +578,8 @@ export function PivotConnectorsTab(props: PivotConnectorsTabProps) {
                       }}
                       placeholder={
                         composio?.apiKeyMasked
-                          ? gt`已保存：${{ id: composio.apiKeyMasked }}（输入新 Key 可替换）`
-                          : gt`粘贴 Composio API Key (ak_...)`
+                          ? gt`Saved · ${{ id: composio.apiKeyMasked }} (enter a new key to replace it)`
+                          : gt`Paste Composio API key (ak_...)`
                       }
                       className="min-w-60 flex-1"
                     />
@@ -593,7 +591,7 @@ export function PivotConnectorsTab(props: PivotConnectorsTabProps) {
                       onClick={handleSaveComposioKeyClick}
                     >
                       <KeyRoundIcon className="size-3.5" />
-                      <T>保存并验证 Key</T>
+                      <T>Save and verify key</T>
                     </Button>
                   </div>
 
@@ -622,8 +620,8 @@ export function PivotConnectorsTab(props: PivotConnectorsTabProps) {
                             <div className="truncate font-medium text-foreground">{item.label}</div>
                             <div className="truncate text-2xs text-muted-foreground">
                               {connected
-                                ? (item.accountLabel ?? gt`已授权连接`)
-                                : gt`点击右侧一键授权`}
+                                ? (item.accountLabel ?? gt`Authorized`)
+                                : gt`Select Connect to authorize`}
                             </div>
                           </div>
                           {connected ? (
@@ -634,7 +632,7 @@ export function PivotConnectorsTab(props: PivotConnectorsTabProps) {
                               disabled={props.isBusy}
                               onClick={() => props.onDisconnectComposio(item.app)}
                             >
-                              <T>断开</T>
+                              <T>Disconnect</T>
                             </Button>
                           ) : (
                             <Button
@@ -644,7 +642,7 @@ export function PivotConnectorsTab(props: PivotConnectorsTabProps) {
                               disabled={props.isBusy}
                               onClick={() => handleComposioConnectClick(item.app)}
                             >
-                              <T>连接</T>
+                              <T>Connect</T>
                             </Button>
                           )}
                         </div>
@@ -667,23 +665,23 @@ export function PivotConnectorsTab(props: PivotConnectorsTabProps) {
                     <div>
                       <div className="flex items-center gap-2">
                         <span className="text-sm font-semibold text-foreground">
-                          <T>Google Workspace（自建 OAuth / Token）</T>
+                          <T>Google Workspace (OAuth or token)</T>
                         </span>
                         {google?.connected ? (
                           <Badge variant="success">
                             <CheckCircle2Icon className="size-3" />
-                            <T>已连接</T>
+                            <T>Connected</T>
                           </Badge>
                         ) : (
                           <Badge variant="outline">
-                            <T>未连接</T>
+                            <T>Disconnected</T>
                           </Badge>
                         )}
                       </div>
                       {google?.connected ? (
                         <div className="text-2xs text-muted-foreground">
                           {google.accountName ? `${google.accountName} · ` : ""}
-                          {google.accountEmail ?? gt`Google 用户`}
+                          {google.accountEmail ?? gt`Google user`}
                         </div>
                       ) : null}
                     </div>
@@ -699,7 +697,7 @@ export function PivotConnectorsTab(props: PivotConnectorsTabProps) {
                         onClick={props.onTestGoogle}
                       >
                         <RefreshCwIcon className="size-3" />
-                        <T>测试拉取</T>
+                        <T>Test access</T>
                       </Button>
                       <Button
                         type="button"
@@ -709,7 +707,7 @@ export function PivotConnectorsTab(props: PivotConnectorsTabProps) {
                         onClick={props.onDisconnectGoogle}
                       >
                         <UnplugIcon className="size-3" />
-                        <T>断开连接</T>
+                        <T>Disconnect account</T>
                       </Button>
                     </div>
                   ) : null}
@@ -719,7 +717,7 @@ export function PivotConnectorsTab(props: PivotConnectorsTabProps) {
                 <div className="mt-3 grid gap-2 sm:grid-cols-4">
                   {(
                     [
-                      { key: "gmail", label: gt`Gmail 邮件`, icon: MailIcon },
+                      { key: "gmail", label: gt`Gmail`, icon: MailIcon },
                       { key: "calendar", label: gt`Google Calendar`, icon: CalendarIcon },
                       { key: "drive", label: gt`Google Drive`, icon: FileTextIcon },
                     ] as const
@@ -743,7 +741,7 @@ export function PivotConnectorsTab(props: PivotConnectorsTabProps) {
                           <Icon className="size-3.5" />
                           {item.label}
                         </span>
-                        <span>{on ? <T>开启</T> : <T>关闭</T>}</span>
+                        <span>{on ? <T>Enable</T> : <T>Close</T>}</span>
                       </button>
                     );
                   })}
@@ -760,9 +758,9 @@ export function PivotConnectorsTab(props: PivotConnectorsTabProps) {
                   >
                     <span className="flex items-center gap-1.5">
                       <ShieldCheckIcon className="size-3.5" />
-                      <T>写入确认</T>
+                      <T>Confirm writes</T>
                     </span>
-                    <span>{requireWriteApproval ? <T>已开启</T> : <T>自动</T>}</span>
+                    <span>{requireWriteApproval ? <T>Enabled</T> : <T>Automatic</T>}</span>
                   </button>
                 </div>
 
@@ -780,7 +778,7 @@ export function PivotConnectorsTab(props: PivotConnectorsTabProps) {
                             : "text-muted-foreground hover:text-foreground",
                         )}
                       >
-                        <T>OAuth 2.0 授权</T>
+                        <T>OAuth 2.0 sign-in</T>
                       </button>
                       <button
                         type="button"
@@ -792,7 +790,7 @@ export function PivotConnectorsTab(props: PivotConnectorsTabProps) {
                             : "text-muted-foreground hover:text-foreground",
                         )}
                       >
-                        <T>Access Token 快速接入</T>
+                        <T>Use an access token</T>
                       </button>
                     </div>
                     <button
@@ -803,7 +801,7 @@ export function PivotConnectorsTab(props: PivotConnectorsTabProps) {
                       <ChevronDownIcon
                         className={cn("size-3.5 transition-transform", showGuide && "rotate-180")}
                       />
-                      {showGuide ? <T>收起配置说明</T> : <T>展开配置说明</T>}
+                      {showGuide ? <T>Hide instructions</T> : <T>Show instructions</T>}
                     </button>
                   </div>
 
@@ -812,7 +810,7 @@ export function PivotConnectorsTab(props: PivotConnectorsTabProps) {
                       {showGuide ? (
                         <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border/80 bg-card px-2.5 py-1.5 text-2xs">
                           <span className="font-medium text-muted-foreground">
-                            <T>OAuth 回调地址：</T>
+                            <T>OAuth callback URL</T>
                           </span>
                           <div className="flex items-center gap-2">
                             <code className="text-foreground select-all">{redirectUri}</code>
@@ -822,7 +820,7 @@ export function PivotConnectorsTab(props: PivotConnectorsTabProps) {
                               className="inline-flex cursor-pointer items-center gap-1 rounded border border-border px-1.5 py-0.5 text-foreground hover:bg-muted"
                             >
                               <CopyIcon className="size-3" />
-                              {copiedUri ? <T>已复制</T> : <T>复制</T>}
+                              {copiedUri ? <T>Copied</T> : <T>Copy</T>}
                             </button>
                           </div>
                         </div>
@@ -840,7 +838,7 @@ export function PivotConnectorsTab(props: PivotConnectorsTabProps) {
                           }}
                           placeholder={
                             google?.hasClientId
-                              ? gt`已保存 Client ID：${{ id: google.clientIdMasked ?? "" }}`
+                              ? gt`Saved client ID · ${{ id: google.clientIdMasked ?? "" }}`
                               : gt`Google OAuth Client ID`
                           }
                         />
@@ -854,7 +852,7 @@ export function PivotConnectorsTab(props: PivotConnectorsTabProps) {
                           }}
                           placeholder={
                             google?.hasClientSecret
-                              ? gt`已保存 Client Secret（留空不变）`
+                              ? gt`Client secret saved. Leave blank to keep it.`
                               : gt`Google OAuth Client Secret`
                           }
                         />
@@ -868,7 +866,7 @@ export function PivotConnectorsTab(props: PivotConnectorsTabProps) {
                           disabled={props.isBusy}
                           onClick={handleSaveOAuthConfig}
                         >
-                          <T>保存配置</T>
+                          <T>Save settings</T>
                         </Button>
                         <Button
                           type="button"
@@ -876,7 +874,7 @@ export function PivotConnectorsTab(props: PivotConnectorsTabProps) {
                           disabled={props.isBusy}
                           onClick={handleStartOAuthClick}
                         >
-                          {google?.connected ? <T>重新授权 Google</T> : <T>授权连接 Google</T>}
+                          {google?.connected ? <T>Reconnect Google</T> : <T>Connect Google</T>}
                         </Button>
                       </div>
                     </div>
@@ -891,7 +889,7 @@ export function PivotConnectorsTab(props: PivotConnectorsTabProps) {
                           setAccessTokenInput(e.target.value);
                           if (inlineHint) setInlineHint(null);
                         }}
-                        placeholder={gt`粘贴 ya29.... Access Token`}
+                        placeholder={gt`Paste a ya29 access token`}
                         className="min-w-60 flex-1"
                       />
                       <Button
@@ -900,7 +898,7 @@ export function PivotConnectorsTab(props: PivotConnectorsTabProps) {
                         disabled={props.isBusy}
                         onClick={handleConnectToken}
                       >
-                        <T>验证并连接</T>
+                        <T>Verify and connect</T>
                       </Button>
                     </div>
                   )}
@@ -921,12 +919,7 @@ export function PivotConnectorsTab(props: PivotConnectorsTabProps) {
                   {props.testResult ? (
                     <div className="rounded-lg border border-border bg-card p-2.5 text-2xs text-muted-foreground">
                       {props.testResult.ok ? (
-                        <T>
-                          测试成功（<Var>{props.testResult.accountEmail ?? "Google"}</Var>）：已拉取{" "}
-                          <Var>{props.testResult.emails.length}</Var> 封邮件、
-                          <Var>{props.testResult.events.length}</Var> 项日程、
-                          <Var>{props.testResult.files.length}</Var> 个云盘文件。
-                        </T>
+                        <T>Test passed (<Var>{props.testResult.accountEmail ?? "Google"}</Var>) · Email{" "} <Var>{props.testResult.emails.length}</Var> · Events <Var>{props.testResult.events.length}</Var> · Drive files <Var>{props.testResult.files.length}</Var></T>
                       ) : (
                         <span>{props.testResult.error}</span>
                       )}

@@ -1,0 +1,16 @@
+@@ 30 0 1 smart-router
+import { routerMessagesAtom, localizeRouter } from "./routerMessages";
+@@ 32 1 2 smart-router
+const rawServer = createServerEnvironmentAtoms(connectionAtomRuntime, {
+@@ 40 0 3 smart-router
+export const serverEnvironment = {
+  ...rawServer,
+  providersValueAtom: Atom.family((environmentId: EnvironmentId) =>
+    Atom.make((get) => {
+      const providers = get(rawServer.providersValueAtom(environmentId));
+      return providers && localizeRouter(providers, get(routerMessagesAtom));
+    }),
+  ),
+};
+@@ 123 1 4 smart-router
+    localizeRouter(get(primaryServerConfigAtom)?.providers ?? EMPTY_SERVER_PROVIDERS, get(routerMessagesAtom)),

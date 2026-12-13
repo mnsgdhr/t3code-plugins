@@ -1,0 +1,33 @@
+[中文首页](../../README.zh-CN.md) · [English](README.md)
+
+# 多 Agent 群聊
+
+让 2–6 个 Agent 对同一问题给出意见，监督员跟踪新增证据，汇总 Markdown 报告。
+
+**新增功能**　[演示动图](../../docs/images/zh-CN/group-chat.gif)
+
+![三个智能体讨论支付回调重试](../../docs/images/zh-CN/group-chat.png)
+
+## 原版对照
+
+原版已有子任务委派。让 2–6 个 Agent 在同一讨论里按轮次发言，监督员汇总，支持导出 Markdown。 [全部对照](../../docs/upstream.md#中文对照)
+
+## 试一试
+
+在会话顶部点「拉群讨论」，勾选是否携带最近上下文，选择成员和监督员。先用两轮排查重复导入，试试快速推演或只读查代码。可以中途插话、暂停、恢复、停止并导出记录，也可以保存配置。
+
+## 权限与限制
+
+每位成员和监督员都可能消耗额度，参与者可能收到上下文和附件。
+
+## 让 Agent 安装
+
+> 请按 mnsgdhr/t3code-plugins v0.1.3 的 [安装说明](../../INSTALL.md#中文安装说明)，在独立的 T3 Code v0.1.14 源码副本里只安装 `group-chat`。展示改动和验证结果。保留现有账号、真实数据和系统权限。
+
+```sh
+node kit.mjs plan ../host group-chat
+node kit.mjs install ../host group-chat
+node kit.mjs remove ../host group-chat
+```
+
+最后一行仅在卸载时执行。增删插件后请重启开发应用。

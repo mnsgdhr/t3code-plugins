@@ -10,7 +10,7 @@ import { useRightPanelStore } from "../../rightPanelStore";
             <button
               type="button"
               data-testid="chat-header-group-chat-btn"
-              aria-label={gt`发起多 Agent 群聊讨论当前问题`}
+              aria-label={gt`Discuss this with multiple agents`}
               onClick={() => {
                 if (activeThreadRef) {
                   useRightPanelStore.getState().openGroupChat(activeThreadRef, {
@@ -40,13 +40,13 @@ import { useRightPanelStore } from "../../rightPanelStore";
           }
           label={
             <>
-              <T>拉多 Agent 群聊讨论当前会话遇到的问题</T>
+              <T>Start a group discussion about this thread</T>
             </>
           }
         >
           <UsersIcon aria-hidden className="size-3.5 text-pivot-accent" />
           <span className="hidden sm:inline">
-            <T>拉群讨论</T>
+            <T>Group chat</T>
           </span>
         </SharedTooltipTrigger>
       ) : null}

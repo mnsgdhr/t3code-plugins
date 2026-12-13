@@ -123,15 +123,15 @@ function scrollLinkedElement(attribute: "data-hub-pr-key" | "data-hub-issue-key"
 function reasonBadgeLabel(reason: PrIssueLinkReason, gt: ReturnType<typeof useGT>): string {
   switch (reason) {
     case "tracker":
-      return gt`系统关联`;
+      return gt`Linked by tracker`;
     case "closes":
-      return gt`修复关闭`;
+      return gt`Closing reference`;
     case "key":
-      return gt`编号匹配`;
+      return gt`Matching ID`;
     case "mentions":
-      return gt`提及`;
+      return gt`Mention`;
     case "branch":
-      return gt`分支命名`;
+      return gt`Branch name`;
   }
 }
 
@@ -415,16 +415,16 @@ export function PivotPrIssueHubPage() {
     }
   };
 
-  const selectedProjectLabel = selectedProject ? selectedProject.title : gt`全部项目`;
+  const selectedProjectLabel = selectedProject ? selectedProject.title : gt`All projects`;
 
   return (
     <SidebarInset className="flex min-h-0 flex-1 flex-col overflow-hidden">
       <WorkspacePageHeader electron={isElectron} className="shrink-0">
-        <WorkspaceBreadcrumb ariaLabel={gt`PR 与 Issues`}>
+        <WorkspaceBreadcrumb ariaLabel={gt`PRs & Issues`}>
           <WorkspaceBreadcrumbItem>
             <PullRequestGlyph.pullRequest aria-hidden className="size-4 text-muted-foreground" />
             <span>
-              <T>PR 与 Issues</T>
+              <T>PRs & Issues</T>
             </span>
           </WorkspaceBreadcrumbItem>
         </WorkspaceBreadcrumb>
@@ -442,20 +442,18 @@ export function PivotPrIssueHubPage() {
           </Badge>
           <Badge variant={linkGraph.totalLinkedPairs > 0 ? "info" : "outline"}>
             <Link2Icon className="size-3" />
-            <T>
-              已关联 <Var>{linkGraph.totalLinkedPairs}</Var> 对
-            </T>
+            <T>Linked pairs · <Var>{linkGraph.totalLinkedPairs}</Var></T>
           </Badge>
           <Button
             type="button"
             size="xs"
             variant="outline"
             data-testid="hub-refresh-btn"
-            aria-label={gt`刷新 PR 与 Issues`}
+            aria-label={gt`Refresh PRs and issues`}
             onClick={handleRefresh}
           >
             <RefreshIcon size="sm" refreshing={isRefreshing} />
-            <T>刷新</T>
+            <T>Refresh</T>
           </Button>
         </div>
       </WorkspacePageHeader>
@@ -468,16 +466,16 @@ export function PivotPrIssueHubPage() {
             data-testid="hub-search-input"
             value={searchQuery}
             onChange={(event) => setSearchQuery(event.target.value)}
-            placeholder={gt`搜索 PR 或 Issue 标题、编号、分支、作者...`}
+            placeholder={gt`Search titles, IDs, branches or authors…`}
           />
         </div>
 
         <div className="flex items-center gap-1 rounded-lg border border-border bg-background p-0.5">
           {(
             [
-              { value: "open", label: gt`开放中` },
-              { value: "closed", label: gt`已关闭` },
-              { value: "all", label: gt`全部` },
+              { value: "open", label: gt`Open` },
+              { value: "closed", label: gt`Closed` },
+              { value: "all", label: gt`All` },
             ] as const
           ).map((item) => (
             <Button
@@ -512,7 +510,7 @@ export function PivotPrIssueHubPage() {
               <MenuItem onClick={() => setSelectedProjectKey("all")}>
                 <span className="flex w-full items-center justify-between gap-2">
                   <span>
-                    <T>全部项目</T>
+                    <T>All projects</T>
                   </span>
                   {selectedProjectKey === "all" ? <CheckIcon className="size-3.5" /> : null}
                 </span>
@@ -540,7 +538,7 @@ export function PivotPrIssueHubPage() {
           onClick={() => setOnlyLinked((prev) => !prev)}
         >
           <Link2Icon className="size-3.5" />
-          <T>仅看已关联</T>
+          <T>Linked only</T>
         </Button>
       </div>
 
@@ -569,16 +567,16 @@ export function PivotPrIssueHubPage() {
             <div className="min-h-0 flex-1 space-y-2 overflow-y-auto p-3">
               {!pullRequestsSupported && displayPrs.length === 0 ? (
                 <div className="rounded-xl border border-dashed border-border p-6 text-center text-xs text-muted-foreground">
-                  <T>当前工作区未检测到支持 Pull Request 的源码托管环境。</T>
+                  <T>No connected host supports pull requests in this workspace.</T>
                 </div>
               ) : displayPrs.length === 0 ? (
                 <div className="rounded-xl border border-dashed border-border p-6 text-center text-xs text-muted-foreground">
                   {prList.isPending ? (
-                    <T>正在加载 Pull Requests...</T>
+                    <T>Loading pull requests…</T>
                   ) : onlyLinked ? (
-                    <T>当前筛选下暂无已关联 Issue 的 PR，可关闭「仅看已关联」查看全部。</T>
+                    <T>No linked pull requests match. Turn off Linked only to see all results.</T>
                   ) : (
-                    <T>暂无匹配的 Pull Request。</T>
+                    <T>No matching pull requests.</T>
                   )}
                 </div>
               ) : (
@@ -648,7 +646,7 @@ export function PivotPrIssueHubPage() {
                         <div className="mt-2 flex flex-wrap items-center gap-1.5 border-t border-border/50 pt-2">
                           <span className="inline-flex items-center gap-1 text-2xs text-pivot-accent">
                             <Link2Icon className="size-3" />
-                            <T>关联 Issue：</T>
+                            <T>Linked issues</T>
                           </span>
                           {linkedIssues.map((match) => (
                             <Button
@@ -696,16 +694,16 @@ export function PivotPrIssueHubPage() {
             <div className="min-h-0 flex-1 space-y-2 overflow-y-auto p-3">
               {!issuesSupported && displayIssues.length === 0 ? (
                 <div className="rounded-xl border border-dashed border-border p-6 text-center text-xs text-muted-foreground">
-                  <T>当前工作区未检测到支持 Issue 追踪器的环境。</T>
+                  <T>No issue tracker is connected to this workspace.</T>
                 </div>
               ) : displayIssues.length === 0 ? (
                 <div className="rounded-xl border border-dashed border-border p-6 text-center text-xs text-muted-foreground">
                   {issueList.isPending ? (
-                    <T>正在加载 Issues...</T>
+                    <T>Loading issues…</T>
                   ) : onlyLinked ? (
-                    <T>当前筛选下暂无已关联 PR 的 Issue，可关闭「仅看已关联」查看全部。</T>
+                    <T>No linked issues match. Turn off Linked only to see all results.</T>
                   ) : (
-                    <T>暂无匹配的 Issue。</T>
+                    <T>No matching issues.</T>
                   )}
                 </div>
               ) : (
@@ -777,7 +775,7 @@ export function PivotPrIssueHubPage() {
                         <div className="mt-2 flex flex-wrap items-center gap-1.5 border-t border-border/50 pt-2">
                           <span className="inline-flex items-center gap-1 text-2xs text-pivot-accent">
                             <Link2Icon className="size-3" />
-                            <T>关联 PR：</T>
+                            <T>Linked PRs</T>
                           </span>
                           {linkedPrs.map((match) => (
                             <Button
@@ -847,7 +845,7 @@ export function PivotPrIssueHubPage() {
                 size="icon-xs"
                 variant="ghost"
                 data-testid="hub-detail-close"
-                aria-label={gt`关闭详情`}
+                aria-label={gt`Close details`}
                 onClick={() => setActiveDetail(null)}
               >
                 <XIcon className="size-3.5" />

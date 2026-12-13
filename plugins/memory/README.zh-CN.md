@@ -1,0 +1,33 @@
+[中文首页](../../README.zh-CN.md) · [English](README.md)
+
+# 记忆与技能库
+
+审核自动提取的经验，按项目召回上下文，把有用的记录提升为技能。
+
+**新增功能**　[演示动图](../../docs/images/zh-CN/memory.gif)
+
+![记忆详情与升格为技能的入口](../../docs/images/zh-CN/memory.png)
+
+## 原版对照
+
+原版已有服务商提供的技能。自动提取、审核和召回项目经验，把选中的记录转成技能。 [全部对照](../../docs/upstream.md#中文对照)
+
+## 试一试
+
+从记忆与技能入口审核候选记录。输入一条提示预览召回，再启用、编辑或删除。还可导入技能并单独开关。完成的任务可触发提取，生效的上下文会参与后续会话。
+
+## 权限与限制
+
+可读取本机记忆并将内容注入模型请求。同步操作可写项目规则文件或技能链接，避免导入敏感内容。
+
+## 让 Agent 安装
+
+> 请按 mnsgdhr/t3code-plugins v0.1.3 的 [安装说明](../../INSTALL.md#中文安装说明)，在独立的 T3 Code v0.1.14 源码副本里只安装 `memory`。展示改动和验证结果。保留现有账号、真实数据和系统权限。
+
+```sh
+node kit.mjs plan ../host memory
+node kit.mjs install ../host memory
+node kit.mjs remove ../host memory
+```
+
+最后一行仅在卸载时执行。增删插件后请重启开发应用。

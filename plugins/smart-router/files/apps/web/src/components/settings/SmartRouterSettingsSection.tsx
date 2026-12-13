@@ -108,7 +108,7 @@ function SettingsRouteRow({
       </span>
 
       <select
-        aria-label={gt`${{ role: roleLabel }} 提供方`}
+        aria-label={gt`${{ role: roleLabel }} provider`}
         disabled={disabled}
         value={instanceId}
         onChange={(event) => {
@@ -132,13 +132,13 @@ function SettingsRouteRow({
         }}
         className="col-span-3 h-8 rounded-lg border border-border bg-background px-2 text-xs text-foreground outline-none focus:border-pivot-accent"
       >
-        <option value="">{gt`未设置`}</option>
+        <option value="">{gt`Not set`}</option>
         {providers.map((provider) => {
           const status = !provider.installed
-            ? gt`未装`
+            ? gt`Not installed`
             : provider.status === "ready"
-              ? gt`就绪`
-              : gt`待登`;
+              ? gt`Ready`
+              : gt`Sign in`;
           return (
             <option key={String(provider.instanceId)} value={String(provider.instanceId)}>
               {formatProviderLabel(provider)} ({status})
@@ -151,7 +151,7 @@ function SettingsRouteRow({
         <>
           {models.length > 0 ? (
             <select
-              aria-label={gt`${{ role: roleLabel }} 模型`}
+              aria-label={gt`${{ role: roleLabel }} model`}
               disabled={disabled}
               value={model}
               onChange={(event) => {
@@ -169,7 +169,7 @@ function SettingsRouteRow({
               }}
               className="col-span-4 h-8 rounded-lg border border-border bg-background px-2 font-mono text-xs text-foreground outline-none focus:border-pivot-accent"
             >
-              <option value="">{gt`默认模型`}</option>
+              <option value="">{gt`Default model`}</option>
               {models.map((item) => (
                 <option key={item.slug} value={item.slug}>
                   {item.slug}
@@ -188,23 +188,23 @@ function SettingsRouteRow({
                   reasoningEffort: effectiveEffort || null,
                 })
               }
-              placeholder={gt`默认模型`}
+              placeholder={gt`Default model`}
               className="col-span-4 h-8 rounded-lg border border-border bg-background px-2.5 font-mono text-xs text-foreground outline-none placeholder:text-muted-foreground focus:border-pivot-accent"
             />
           )}
 
           {reasoningInfo.kind === "unsupported" ? (
             <select
-              aria-label={gt`${{ role: roleLabel }} 思考强度`}
+              aria-label={gt`${{ role: roleLabel }} reasoning effort`}
               disabled
               value=""
               className="col-span-3 h-8 rounded-lg border border-border/60 bg-muted/40 px-2 text-xs text-muted-foreground outline-none"
             >
-              <option value="">{gt`无强度档位`}</option>
+              <option value="">{gt`No effort setting`}</option>
             </select>
           ) : reasoningInfo.kind === "native" ? (
             <select
-              aria-label={gt`${{ role: roleLabel }} 思考强度`}
+              aria-label={gt`${{ role: roleLabel }} reasoning effort`}
               disabled={disabled}
               value={effectiveEffort}
               onChange={(event) =>
@@ -216,15 +216,20 @@ function SettingsRouteRow({
               }
               className="col-span-3 h-8 rounded-lg border border-border bg-background px-2 text-xs text-foreground outline-none focus:border-pivot-accent"
             >
-              {reasoningInfo.options.map((opt) => (
-                <option key={opt.id} value={opt.id}>
-                  {opt.isDefault ? gt`${{ label: opt.label }} (默认)` : opt.label}
-                </option>
-              ))}
+              {reasoningInfo.options.map((opt) => {
+                const label = opt.label === opt.id
+                  ? formatClientReasoningEffort(opt.id, m, { short: true })
+                  : opt.label;
+                return (
+                  <option key={opt.id} value={opt.id}>
+                    {opt.isDefault ? gt`${{ label }} (default)` : label}
+                  </option>
+                );
+              })}
             </select>
           ) : (
             <select
-              aria-label={gt`${{ role: roleLabel }} 思考强度`}
+              aria-label={gt`${{ role: roleLabel }} reasoning effort`}
               disabled={disabled}
               value={effectiveEffort}
               onChange={(event) =>
@@ -246,7 +251,7 @@ function SettingsRouteRow({
         </>
       ) : (
         <span className="col-span-7 text-xs text-muted-foreground">
-          <T>仅使用另一候选</T>
+          <T>Use the other candidate only</T>
         </span>
       )}
     </div>
@@ -303,13 +308,10 @@ function SmartRouterPolicyEditor({
         <label className="flex cursor-pointer items-center justify-between gap-3">
           <div>
             <div className="font-medium text-foreground">
-              <T>启用四档智能分档路由</T>
+              <T>Enable four-tier routing</T>
             </div>
             <p className="mt-0.5 text-2xs text-muted-foreground">
-              <T>
-                在聊天模型选择器中选择「智能路由 ·
-                自动分档」时，按任务复杂度与工作量自动匹配驱动、模型与思考强度。
-              </T>
+              <T>Select Smart Router in chat to choose a provider, model and reasoning effort based on task complexity and workload.</T>
             </p>
           </div>
           <input
@@ -327,10 +329,10 @@ function SmartRouterPolicyEditor({
         <label className="flex cursor-pointer items-center justify-between gap-3 border-t border-border/60 pt-2.5">
           <div>
             <div className="font-medium text-foreground">
-              <T>纠偏 / 返工自动升档</T>
+              <T>Escalate on rework</T>
             </div>
             <p className="mt-0.5 text-2xs text-muted-foreground">
-              <T>经济轻量/高速档节点被打回返工时，自动升级到更高档位与更强思考强度。</T>
+              <T>Move rejected economy and batch tasks to a higher tier with stronger reasoning.</T>
             </p>
           </div>
           <input
@@ -348,13 +350,10 @@ function SmartRouterPolicyEditor({
         <label className="flex cursor-pointer items-center justify-between gap-3 border-t border-border/60 pt-2.5">
           <div>
             <div className="font-medium text-foreground">
-              <T>主备协同分摊（Codex 主力 + 非 Codex 辅助）</T>
+              <T>Share work with a backup model</T>
             </div>
             <p className="mt-0.5 text-2xs text-muted-foreground">
-              <T>
-                高速与经济档优先让 Pi / DeepSeek 等辅助候选协同分摊，辅助未就绪时自动回落到 Codex
-                主力。
-              </T>
+              <T>For fast and economy tasks, prefer an available backup such as Pi or DeepSeek. Fall back to Codex when needed.</T>
             </p>
           </div>
           <input
@@ -390,7 +389,7 @@ function SmartRouterPolicyEditor({
             </div>
 
             <SettingsRouteRow
-              roleLabel={gt`主力（Codex优先）`}
+              roleLabel={gt`Primary`}
               tier={tier}
               target={draft.tiers[tier].primary}
               providers={providers}
@@ -398,7 +397,7 @@ function SmartRouterPolicyEditor({
               onChange={(next) => updateSlot(tier, "primary", next)}
             />
             <SettingsRouteRow
-              roleLabel={gt`辅助（非Codex）`}
+              roleLabel={gt`Backup`}
               tier={tier}
               target={draft.tiers[tier].auxiliary}
               providers={providers}
@@ -420,13 +419,13 @@ function SmartRouterPolicyEditor({
             }}
           >
             <RotateCcwIcon className="size-3.5" />
-            <T>按本机已装 Agent 恢复推荐</T>
+            <T>Restore recommendations</T>
           </Button>
 
           <div className="flex items-center gap-2">
             {savedNotice && !isDirty ? (
               <span className="text-xs font-medium text-success">
-                <T>已保存</T>
+                <T>Settings saved</T>
               </span>
             ) : null}
             <Button
@@ -439,7 +438,7 @@ function SmartRouterPolicyEditor({
               }}
             >
               <SaveIcon className="size-3.5" />
-              <T>保存智能路由配置</T>
+              <T>Save routing rules</T>
             </Button>
           </div>
         </div>
@@ -471,12 +470,9 @@ export function SmartRouterSettingsSection({
   const classifierConfig = readClassifierFromInstanceConfig(instance.config);
 
   return (
-    <SettingsSection title={gt`智能路由 · 四档规则与评估闭环`}>
+    <SettingsSection title={gt`Smart Router · Rules and evaluation`}>
       <p className="mb-3 text-xs leading-relaxed text-muted-foreground">
-        <T>
-          配置四档模型与原生思考强度、管理内置托管本地判档模型（Qwen3-4B /
-          8B），并查看性能与花费评估及影子 A/B 对比。
-        </T>
+        <T>Set models and reasoning effort for four tiers, manage local Qwen models and compare cost and performance.</T>
       </p>
 
       <div
@@ -485,9 +481,9 @@ export function SmartRouterSettingsSection({
       >
         {(
           [
-            { id: "rules", label: gt`档位与模型规则`, icon: RouteIcon },
-            { id: "classifier", label: gt`本地判档引擎`, icon: CpuIcon },
-            { id: "eval", label: gt`效果评估与自训练`, icon: BarChart3Icon },
+            { id: "rules", label: gt`Routing rules`, icon: RouteIcon },
+            { id: "classifier", label: gt`Local classifier`, icon: CpuIcon },
+            { id: "eval", label: gt`Evaluation and training`, icon: BarChart3Icon },
           ] as const
         ).map((tab) => {
           const Icon = tab.icon;
@@ -516,9 +512,7 @@ export function SmartRouterSettingsSection({
         <>
           <div className="mb-3 flex items-center gap-2 rounded-lg border border-pivot-accent/25 bg-pivot-accent/8 px-3 py-2 text-xs text-foreground">
             <RouteIcon className="size-3.5 shrink-0 text-pivot-accent" />
-            <T>
-              该配置同时作用于「普通对话模型选择器」与「Pivot 项目流程看板」的默认智能分档路由。
-            </T>
+            <T>These rules determine the default tier when you select Smart Router in a chat.</T>
           </div>
           <SmartRouterPolicyEditor
             key={environmentId}

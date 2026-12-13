@@ -53,7 +53,7 @@ function EntryInlineEditor({
     <div className="mt-3 space-y-2.5 rounded-xl border border-border bg-muted/40 p-3">
       <div>
         <label className="block text-3xs font-medium text-muted-foreground">
-          <T>需求标题</T>
+          <T>Request title</T>
         </label>
         <input
           type="text"
@@ -64,7 +64,7 @@ function EntryInlineEditor({
       </div>
       <div>
         <label className="block text-3xs font-medium text-muted-foreground">
-          <T>需求概要</T>
+          <T>Request summary</T>
         </label>
         <textarea
           rows={3}
@@ -75,21 +75,21 @@ function EntryInlineEditor({
       </div>
       <div>
         <label className="block text-3xs font-medium text-muted-foreground">
-          <T>当前状态</T>
+          <T>Current status</T>
         </label>
         <select
-          aria-label={gt`需求状态`}
+          aria-label={gt`Request status`}
           value={status}
           onChange={(event) => setStatus(event.target.value as PivotDevlogEntryStatus)}
           className="mt-1 h-8 w-full rounded-lg border border-border bg-background px-2 text-xs text-foreground outline-none focus:border-pivot-accent"
         >
-          <option value="in_progress">{gt`进行中`}</option>
-          <option value="completed">{gt`已完成`}</option>
+          <option value="in_progress">{gt`In progress`}</option>
+          <option value="completed">{gt`Done`}</option>
         </select>
       </div>
       <div className="flex items-center justify-end gap-1.5">
         <Button type="button" size="xs" variant="ghost" onClick={onCancel}>
-          <T>取消</T>
+          <T>Cancel</T>
         </Button>
         <Button
           type="button"
@@ -105,7 +105,7 @@ function EntryInlineEditor({
           }
         >
           <SaveIcon className="size-3" />
-          <T>保存修改</T>
+          <T>Save changes</T>
         </Button>
       </div>
     </div>
@@ -180,7 +180,7 @@ export function ProjectDevlogDetailDrawer({
               ) : (
                 <CheckCircle2Icon className="size-2.5" />
               )}
-              {isInProgress ? <T>进行中</T> : <T>已完成</T>}
+              {isInProgress ? <T>In progress</T> : <T>Done</T>}
             </span>
             <span className="text-3xs text-muted-foreground tabular-nums">
               {formatShortTimestamp(entry.firstRequestedAt)}
@@ -197,7 +197,7 @@ export function ProjectDevlogDetailDrawer({
               type="button"
               size="icon-xs"
               variant="ghost"
-              aria-label={gt`编辑需求`}
+              aria-label={gt`Edit request`}
               onClick={() => setEditing((prev) => !prev)}
             >
               <PencilIcon className="size-3.5" />
@@ -207,7 +207,7 @@ export function ProjectDevlogDetailDrawer({
             type="button"
             size="icon-xs"
             variant="ghost"
-            aria-label={gt`关闭详情`}
+            aria-label={gt`Close details`}
             onClick={onClose}
           >
             <XIcon className="size-3.5" />
@@ -231,7 +231,7 @@ export function ProjectDevlogDetailDrawer({
         ) : (
           <div className="rounded-xl border border-border/80 bg-muted/35 p-3">
             <div className="text-3xs font-semibold tracking-wide text-muted-foreground uppercase">
-              <T>需求概述</T>
+              <T>Overview</T>
             </div>
             <p className="mt-1 text-xs leading-relaxed text-foreground/90">{entry.summary}</p>
           </div>
@@ -242,20 +242,15 @@ export function ProjectDevlogDetailDrawer({
           <div className="flex items-center justify-between gap-2 text-xs font-semibold text-foreground">
             <span className="inline-flex items-center gap-1.5">
               <ListChecksIcon className="size-3.5 text-pivot-accent" />
-              <T>
-                子需求总结（<Var>{subRequirements.length}</Var> 项）
-              </T>
+              <T>Related steps (<Var>{subRequirements.length}</Var>)</T>
             </span>
             <span className="text-3xs font-normal text-muted-foreground">
-              <T>
-                共 <Var>{entry.iterations.length}</Var> 轮对话 · 关联{" "}
-                <Var>{entry.threadIds.length}</Var> 个会话
-              </T>
+              <T>Turns <Var>{entry.iterations.length}</Var> ·{" "} Threads <Var>{entry.threadIds.length}</Var></T>
             </span>
           </div>
 
           <p className="mt-1 text-3xs text-muted-foreground">
-            <T>点击任意子需求，展开查看对应的具体对话记录</T>
+            <T>Select a step to see its conversation history.</T>
           </p>
 
           <ol className="mt-2.5 space-y-2" data-testid="devlog-subrequirements-list">
@@ -293,9 +288,7 @@ export function ProjectDevlogDetailDrawer({
                         </span>
                         <span className="inline-flex shrink-0 items-center gap-1 text-3xs text-muted-foreground tabular-nums">
                           <span>
-                            <T>
-                              <Var>{sub.iterations.length}</Var> 轮对话
-                            </T>
+                            <T>Turns <Var>{sub.iterations.length}</Var></T>
                           </span>
                           {isExpanded ? (
                             <ChevronDownIcon className="size-3.5 text-pivot-accent" />
@@ -329,7 +322,7 @@ export function ProjectDevlogDetailDrawer({
                     >
                       <div className="mb-2 flex items-center gap-1.5 text-3xs font-semibold text-muted-foreground">
                         <MessageSquareTextIcon className="size-3 text-info" />
-                        <T>具体对话记录</T>
+                        <T>Conversation history</T>
                       </div>
                       <ol className="space-y-2">
                         {sub.iterations.map((iter, iterIdx) => (
@@ -340,10 +333,7 @@ export function ProjectDevlogDetailDrawer({
                             <div className="flex items-center justify-between gap-2">
                               <span className="inline-flex items-center gap-1 text-3xs font-medium text-muted-foreground tabular-nums">
                                 <ClockIcon className="size-2.5" />
-                                <T>
-                                  对话 <Var>{iterIdx + 1}</Var> ·{" "}
-                                  <Var>{formatShortTimestamp(iter.createdAt)}</Var>
-                                </T>
+                                <T>Turn <Var>{iterIdx + 1}</Var> ·{" "} <Var>{formatShortTimestamp(iter.createdAt)}</Var></T>
                               </span>
                               <div className="flex items-center gap-1">
                                 {canEdit && entry.iterations.length > 1 ? (
@@ -354,7 +344,7 @@ export function ProjectDevlogDetailDrawer({
                                     className="inline-flex cursor-pointer items-center gap-0.5 rounded-md px-1.5 py-0.5 text-3xs font-medium text-muted-foreground transition hover:bg-accent hover:text-foreground disabled:opacity-50"
                                   >
                                     <SplitIcon className="size-2.5" />
-                                    <T>拆分</T>
+                                    <T>Split</T>
                                   </button>
                                 ) : null}
                                 <button
@@ -363,7 +353,7 @@ export function ProjectDevlogDetailDrawer({
                                   className="inline-flex cursor-pointer items-center gap-0.5 rounded-md border border-border bg-background px-1.5 py-0.5 text-3xs font-medium text-foreground transition hover:bg-accent"
                                 >
                                   <ExternalLinkIcon className="size-2.5" />
-                                  <T>打开对话</T>
+                                  <T>Open conversation</T>
                                 </button>
                               </div>
                             </div>
@@ -391,16 +381,16 @@ export function ProjectDevlogDetailDrawer({
           <div className="rounded-xl border border-border/75 bg-muted/30 p-3">
             <div className="flex items-center gap-1.5 text-2xs font-semibold text-foreground">
               <MergeIcon className="size-3.5 text-muted-foreground" />
-              <T>手动合并到其他需求</T>
+              <T>Merge into another request</T>
             </div>
             <div className="mt-2 flex items-center gap-2">
               <select
-                aria-label={gt`选择合并目标需求`}
+                aria-label={gt`Choose a merge target`}
                 value={mergeTargetId}
                 onChange={(event) => setMergeTargetId(event.target.value)}
                 className="h-8 min-w-0 flex-1 rounded-lg border border-border bg-background px-2 text-xs text-foreground outline-none focus:border-pivot-accent"
               >
-                <option value="">{gt`选择目标需求…`}</option>
+                <option value="">{gt`Choose a request…`}</option>
                 {mergeCandidates.map((candidate) => (
                   <option key={candidate.id} value={candidate.id}>
                     #{candidate.ordinal} {candidate.title}
@@ -418,7 +408,7 @@ export function ProjectDevlogDetailDrawer({
                   setMergeTargetId("");
                 }}
               >
-                <T>合并</T>
+                <T>Merge</T>
               </Button>
             </div>
           </div>

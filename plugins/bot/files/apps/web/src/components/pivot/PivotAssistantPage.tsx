@@ -140,8 +140,8 @@ export function PivotAssistantPage() {
       setErrorMessage(null);
       setNoticeMessage(
         payload.connectorId === "composio"
-          ? gt`已完成 Composio 应用授权并同步连接状态（${{ app: payload.app ?? "App" }}）。`
-          : gt`已成功连接 Google 账号：${{ email: payload.email ?? "Google" }}`,
+          ? gt`Composio authorized and connections synced (${{ app: payload.app ?? "App" }}).`
+          : gt`Google account connected · ${{ email: payload.email ?? "Google" }}`,
       );
     } else if (payload.error) {
       setErrorMessage(payload.error);
@@ -174,10 +174,10 @@ export function PivotAssistantPage() {
   const handleGuideAppInBot = (appId: PivotCuratedConnectorAppId) => {
     setActiveTab("chat");
     const promptByApp: Record<PivotCuratedConnectorAppId, string> = {
-      google: gt`帮我添加并配置 Google Workspace（Gmail / Calendar / Drive）连接器，给我分步操作指引`,
-      notion: gt`帮我添加并配置 Notion 应用连接器，给我分步操作指引`,
-      stripe: gt`帮我添加并配置 Stripe 应用连接器，给我分步操作指引`,
-      github: gt`帮我添加并配置 GitHub 应用连接器，给我分步操作指引`,
+      google: gt`Walk me through connecting Google Workspace for Gmail, Calendar and Drive`,
+      notion: gt`Walk me through connecting Notion`,
+      stripe: gt`Walk me through connecting Stripe`,
+      github: gt`Walk me through connecting GitHub`,
     };
     handleSendMessage(promptByApp[appId]);
   };
@@ -202,7 +202,7 @@ export function PivotAssistantPage() {
             origin,
           },
         }),
-      gt`发送助理指令失败，请稍后重试。`,
+      gt`Could not send the request. Try again later.`,
     ).then((value) => {
       if (value && mountedRef.current && activeEnvRef.current === targetEnvId) {
         refreshAll();
@@ -224,7 +224,7 @@ export function PivotAssistantPage() {
           environmentId: targetEnvId,
           input: { messageId, actionId, decision, origin },
         }),
-      gt`执行确认操作失败。`,
+      gt`Could not complete the approved action.`,
     ).then((value) => {
       if (value && mountedRef.current && activeEnvRef.current === targetEnvId) {
         refreshAll();
@@ -242,7 +242,7 @@ export function PivotAssistantPage() {
           environmentId: targetEnvId,
           input: { origin },
         }),
-      gt`清空对话记录失败。`,
+      gt`Could not clear the conversation.`,
     ).then((value) => {
       if (value && mountedRef.current && activeEnvRef.current === targetEnvId) {
         refreshAll();
@@ -261,10 +261,10 @@ export function PivotAssistantPage() {
           environmentId: targetEnvId,
           input: { ...input, origin },
         }),
-      gt`保存 Google 连接器配置失败。`,
+      gt`Could not save Google connector settings.`,
     ).then((value) => {
       if (value && mountedRef.current && activeEnvRef.current === targetEnvId) {
-        setNoticeMessage(gt`已保存 Google 连接器配置。`);
+        setNoticeMessage(gt`Google connector settings saved.`);
         refreshAll();
       }
     });
@@ -296,18 +296,18 @@ export function PivotAssistantPage() {
           input: { origin },
         });
       },
-      gt`发起 Google OAuth 授权失败，请检查是否已填写有效的 Client ID。`,
+      gt`Could not start Google OAuth. Check your client ID.`,
     ).then((value) => {
       if (!value || !mountedRef.current || activeEnvRef.current !== targetEnvId) return;
       if (typeof window !== "undefined") {
         const popup = window.open(value.authUrl, "pivot-google-oauth", "width=540,height=720");
         if (!popup) {
-          setErrorMessage(gt`浏览器拦截了 Google 授权弹窗，请允许当前站点弹出窗口后重试。`);
+          setErrorMessage(gt`Allow pop-ups on this site and retry Google authorization.`);
           refreshAll();
           return;
         }
       }
-      setNoticeMessage(gt`已在弹窗中打开 Google 授权页，完成授权后将自动回传连接状态。`);
+      setNoticeMessage(gt`Complete Google authorization in the new window. Connection status will update automatically.`);
       refreshAll();
     });
   };
@@ -326,11 +326,11 @@ export function PivotAssistantPage() {
           environmentId: targetEnvId,
           input: { accessToken, enabledServices, origin },
         }),
-      gt`Access Token 校验失败，请确认令牌有效且未过期。`,
+      gt`Check that your access token is valid and has not expired.`,
     ).then((value) => {
       if (value && mountedRef.current && activeEnvRef.current === targetEnvId) {
         setNoticeMessage(
-          gt`已通过 Access Token 连接 Google 账号：${{ email: value.accountEmail ?? "Google" }}`,
+          gt`Google account connected with an access token · ${{ email: value.accountEmail ?? "Google" }}`,
         );
         refreshAll();
       }
@@ -347,7 +347,7 @@ export function PivotAssistantPage() {
           environmentId: targetEnvId,
           input: {},
         }),
-      gt`测试 Google 连接失败。`,
+      gt`Google connection test failed.`,
     ).then((value) => {
       if (value && mountedRef.current && activeEnvRef.current === targetEnvId) {
         setTestResult(value);
@@ -367,10 +367,10 @@ export function PivotAssistantPage() {
           environmentId: targetEnvId,
           input: { origin },
         }),
-      gt`断开连接失败。`,
+      gt`Could not disconnect.`,
     ).then((value) => {
       if (value && mountedRef.current && activeEnvRef.current === targetEnvId) {
-        setNoticeMessage(gt`已断开 Google Workspace 连接。`);
+        setNoticeMessage(gt`Google Workspace disconnected.`);
         refreshAll();
       }
     });
@@ -387,10 +387,10 @@ export function PivotAssistantPage() {
           environmentId: targetEnvId,
           input: { apiKey, origin },
         }),
-      gt`Composio API Key 校验失败，请检查 Key 是否正确。`,
+      gt`Check your Composio API key.`,
     ).then((value) => {
       if (value && mountedRef.current && activeEnvRef.current === targetEnvId) {
-        setNoticeMessage(gt`Composio API Key 校验通过并已保存，现在可以一键连接下方任意应用。`);
+        setNoticeMessage(gt`Composio API key verified and saved. Choose an app to connect.`);
         refreshAll();
       }
     });
@@ -407,19 +407,19 @@ export function PivotAssistantPage() {
           environmentId: targetEnvId,
           input: { app, origin },
         }),
-      gt`发起 Composio 应用授权失败，请确认已配置有效的 Composio API Key。`,
+      gt`Could not start authorization. Check your Composio API key.`,
     ).then((value) => {
       if (!value || !mountedRef.current || activeEnvRef.current !== targetEnvId) return;
       if (typeof window !== "undefined") {
         const popup = window.open(value.authUrl, `pivot-composio-${app}`, "width=560,height=740");
         if (!popup) {
-          setErrorMessage(gt`浏览器拦截了 ${{ app }} 授权弹窗，请允许当前站点弹出窗口后重试。`);
+          setErrorMessage(gt`Allow pop-ups on this site and retry authorization for ${{ app }}.`);
           refreshAll();
           return;
         }
       }
       setNoticeMessage(
-        gt`已在弹窗中打开 ${{ app }} 的 Composio 授权登录页，完成后将自动同步状态。`,
+        gt`Finish signing in to ${{ app }} in the Composio window. Status will update automatically.`,
       );
       refreshAll();
     });
@@ -435,10 +435,10 @@ export function PivotAssistantPage() {
           environmentId: targetEnvId,
           input: { origin },
         }),
-      gt`同步 Composio 状态失败。`,
+      gt`Could not sync Composio status.`,
     ).then((value) => {
       if (value && mountedRef.current && activeEnvRef.current === targetEnvId) {
-        setNoticeMessage(gt`已刷新 Composio 应用连接状态。`);
+        setNoticeMessage(gt`Composio connections refreshed.`);
         refreshAll();
       }
     });
@@ -458,11 +458,11 @@ export function PivotAssistantPage() {
             origin,
           },
         }),
-      gt`断开 Composio 连接失败。`,
+      gt`Could not disconnect Composio.`,
     ).then((value) => {
       if (value && mountedRef.current && activeEnvRef.current === targetEnvId) {
         setNoticeMessage(
-          app ? gt`已断开 ${{ app }} 的 Composio 连接。` : gt`已重置 Composio 连接器配置。`,
+          app ? gt`Disconnected ${{ app }} from Composio.` : gt`Composio settings reset.`,
         );
         refreshAll();
       }
@@ -483,16 +483,16 @@ export function PivotAssistantPage() {
             >
               <ArrowLeftIcon className="size-3.5" />
               <span className="hidden sm:inline">
-                <T>返回对话</T>
+                <T>Back to chat</T>
               </span>
             </Button>
 
-            <WorkspaceBreadcrumb ariaLabel={gt`个人助理与 App 连接器`}>
+            <WorkspaceBreadcrumb ariaLabel={gt`Assistant and connectors`}>
               <WorkspaceBreadcrumbItem current>
                 <WorkspaceBreadcrumbText>
                   <span className="inline-flex items-center gap-1.5">
                     <BotIcon className="size-3.5 text-pivot-accent" />
-                    <T>个人助理与 App 连接器</T>
+                    <T>Assistant and connectors</T>
                   </span>
                 </WorkspaceBreadcrumbText>
               </WorkspaceBreadcrumbItem>
@@ -501,7 +501,7 @@ export function PivotAssistantPage() {
               </WorkspaceBreadcrumbSeparator>
               <WorkspaceBreadcrumbItem>
                 <WorkspaceBreadcrumbText>
-                  {activeTab === "chat" ? <T>个人助理</T> : <T>App 连接器</T>}
+                  {activeTab === "chat" ? <T>Personal assistant</T> : <T>App connectors</T>}
                 </WorkspaceBreadcrumbText>
               </WorkspaceBreadcrumbItem>
             </WorkspaceBreadcrumb>
@@ -520,7 +520,7 @@ export function PivotAssistantPage() {
               )}
             >
               <BotIcon className="size-3.5" />
-              <T>个人助理</T>
+              <T>Personal assistant</T>
             </button>
             <button
               type="button"
@@ -534,7 +534,7 @@ export function PivotAssistantPage() {
               )}
             >
               <PlugZapIcon className="size-3.5" />
-              <T>App 连接器</T>
+              <T>App connectors</T>
               <span
                 className={cn(
                   "size-1.5 rounded-full",
@@ -554,7 +554,7 @@ export function PivotAssistantPage() {
             onClick={() => setErrorMessage(null)}
             className="cursor-pointer font-medium hover:underline"
           >
-            <T>关闭</T>
+            <T>Close</T>
           </button>
         </div>
       ) : null}
@@ -567,7 +567,7 @@ export function PivotAssistantPage() {
             onClick={() => setNoticeMessage(null)}
             className="cursor-pointer font-medium hover:underline"
           >
-            <T>关闭</T>
+            <T>Close</T>
           </button>
         </div>
       ) : null}

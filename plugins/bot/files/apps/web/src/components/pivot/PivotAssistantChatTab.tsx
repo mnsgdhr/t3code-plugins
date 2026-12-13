@@ -117,7 +117,7 @@ function renderCardBlock(
         </div>
         {card.emails.length === 0 ? (
           <p className="text-muted-foreground">
-            <T>未查询到匹配的邮件。</T>
+            <T>No matching emails.</T>
           </p>
         ) : (
           <div className="space-y-2">
@@ -171,7 +171,7 @@ function renderCardBlock(
         </div>
         {card.events.length === 0 ? (
           <p className="text-muted-foreground">
-            <T>这段时间内暂无日历事件。</T>
+            <T>No events during this period.</T>
           </p>
         ) : (
           <div className="space-y-2">
@@ -218,7 +218,7 @@ function renderCardBlock(
         </div>
         {card.files.length === 0 ? (
           <p className="text-muted-foreground">
-            <T>未搜到匹配的 Google Drive 文档。</T>
+            <T>No matching Google Drive files.</T>
           </p>
         ) : (
           <div className="space-y-1.5">
@@ -279,7 +279,7 @@ function renderCardBlock(
               <div className="mt-1.5 flex flex-wrap gap-1">
                 {device.projects.length === 0 ? (
                   <span className="text-2xs text-muted-foreground">
-                    <T>暂无绑定项目</T>
+                    <T>No linked project</T>
                   </span>
                 ) : (
                   device.projects.map((p) => (
@@ -321,7 +321,7 @@ function renderCardBlock(
           variant="outline"
           onClick={() => props.onOpenThread(task.environmentId, task.threadId)}
         >
-          <T>打开会话</T>
+          <T>Open thread</T>
         </Button>
       </div>
     );
@@ -371,7 +371,7 @@ function renderCardBlock(
               rel="noreferrer"
               className="inline-flex shrink-0 items-center gap-1 text-2xs text-pivot-accent hover:underline"
             >
-              <T>打开网页</T>
+              <T>Open page</T>
               <ExternalLinkIcon className="size-3" />
             </a>
           ) : null}
@@ -428,19 +428,16 @@ function renderCardBlock(
           <div className="flex flex-wrap items-center gap-1.5">
             {comp.activeApp ? <Badge variant="outline">{comp.activeApp}</Badge> : null}
             <Badge variant={comp.accessibilityGranted ? "success" : "outline"}>
-              {comp.accessibilityGranted ? <T>辅助功能已授权</T> : <T>辅助功能未授权</T>}
+              {comp.accessibilityGranted ? <T>Accessibility allowed</T> : <T>Accessibility unavailable</T>}
             </Badge>
             <Badge variant={comp.screenRecordingGranted ? "success" : "outline"}>
-              {comp.screenRecordingGranted ? <T>屏幕录制已授权</T> : <T>屏幕录制未授权</T>}
+              {comp.screenRecordingGranted ? <T>Screen recording allowed</T> : <T>Screen recording unavailable</T>}
             </Badge>
           </div>
         </div>
         {!comp.accessibilityGranted || !comp.screenRecordingGranted ? (
           <div className="rounded-lg border border-warning/40 bg-warning/10 px-2.5 py-1.5 text-2xs text-foreground">
-            <T>
-              若需点击控件或截取非授权应用画面，请在 macOS「系统设置 →
-              隐私与安全性」的「辅助功能」与「屏幕录制」中允许当前终端/Pivot。
-            </T>
+            <T>To interact with controls or capture other apps, allow your terminal or Pivot under Accessibility and Screen Recording in macOS System Settings → Privacy & Security.</T>
           </div>
         ) : null}
         {comp.note ? <p className="text-2xs text-muted-foreground">{comp.note}</p> : null}
@@ -468,12 +465,12 @@ function renderCardBlock(
                 <div className="min-w-0">
                   <div className="truncate font-medium text-foreground">{win.app}</div>
                   <div className="truncate text-muted-foreground">
-                    {win.title || <T>（无标题窗口）</T>}
+                    {win.title || <T>Untitled window</T>}
                   </div>
                 </div>
                 {win.isFrontmost ? (
                   <Badge variant="outline">
-                    <T>当前</T>
+                    <T>Current</T>
                   </Badge>
                 ) : null}
               </div>
@@ -483,9 +480,7 @@ function renderCardBlock(
         {comp.elements.length > 0 ? (
           <div className="max-h-36 overflow-y-auto rounded-lg border border-border/70 bg-card p-2 text-2xs">
             <div className="mb-1 font-medium text-foreground">
-              <T>
-                识别到的桌面 UI 控件（<Var>{comp.elements.length}</Var>）：
-              </T>
+              <T>Desktop controls (<Var>{comp.elements.length}</Var>)</T>
             </div>
             <div className="flex flex-wrap gap-1.5">
               {comp.elements.slice(0, 20).map((el) => (
@@ -527,15 +522,15 @@ function renderActionCard(
             <span className="font-semibold text-foreground">{action.title}</span>
             <Badge variant={action.riskLevel === "high" ? "destructive" : "outline"}>
               {action.kind === "device_dispatch_task" ? (
-                <T>跨设备派发</T>
+                <T>Send to device</T>
               ) : action.kind === "google_calendar_create_event" ? (
-                <T>Google 日历</T>
+                <T>Google Calendar</T>
               ) : action.kind === "browser_act" ? (
-                <T>浏览器操作</T>
+                <T>Browser action</T>
               ) : action.kind === "computer_act" ? (
-                <T>桌面控制</T>
+                <T>Desktop control</T>
               ) : (
-                <T>Gmail 操作</T>
+                <T>Gmail action</T>
               )}
             </Badge>
           </div>
@@ -552,7 +547,7 @@ function renderActionCard(
               onClick={() => onResolveAction(messageId, action.id, "approve")}
             >
               <CheckCircle2Icon className="size-3" />
-              <T>确认执行</T>
+              <T>Confirm action</T>
             </Button>
             <Button
               type="button"
@@ -563,17 +558,17 @@ function renderActionCard(
               onClick={() => onResolveAction(messageId, action.id, "reject")}
             >
               <XCircleIcon className="size-3" />
-              <T>取消</T>
+              <T>Cancel</T>
             </Button>
           </div>
         ) : (
           <Badge variant={action.status === "executed" ? "outline" : "secondary"}>
             {action.status === "executed" ? (
-              <T>已执行</T>
+              <T>Completed</T>
             ) : action.status === "rejected" ? (
-              <T>已取消</T>
+              <T>Canceled</T>
             ) : (
-              <T>执行失败</T>
+              <T>Action failed</T>
             )}
           </Badge>
         )}
@@ -589,7 +584,7 @@ function renderActionCard(
                 onClick={() => onOpenThread(action.resultEnvironmentId!, action.resultThreadId!)}
                 className="cursor-pointer font-medium text-pivot-accent hover:underline"
               >
-                <T>打开会话 →</T>
+                <T>Open thread →</T>
               </button>
             ) : null}
             {sanitizeExternalUrl(action.resultUrl) ? (
@@ -599,7 +594,7 @@ function renderActionCard(
                 rel="noreferrer"
                 className="inline-flex items-center gap-1 font-medium text-pivot-accent hover:underline"
               >
-                <T>打开链接</T>
+                <T>Open link</T>
                 <ExternalLinkIcon className="size-3" />
               </a>
             ) : null}
@@ -642,10 +637,10 @@ export function PivotAssistantChatTab(props: PivotAssistantChatTabProps) {
   }, [latestMessageId, messageCount]);
 
   const starterPrompts = [
-    gt`打开 https://example.com 帮我读取页面内容并截图`,
-    gt`查看当前 Mac 上打开了哪些桌面软件窗口`,
-    gt`帮我看看最近的未读 Gmail 邮件`,
-    gt`让远程节点 B 的 server 项目检查一下健康状态与接口`,
+    gt`Open https://example.com, read the page and take a screenshot`,
+    gt`List the windows open on this Mac`,
+    gt`Check my recent unread Gmail messages`,
+    gt`Ask remote device B to check the server project and its endpoints`,
   ];
 
   const handlePrefillDraft = (text: string) => {
@@ -666,7 +661,7 @@ export function PivotAssistantChatTab(props: PivotAssistantChatTabProps) {
           >
             <div className="flex flex-wrap items-center gap-2">
               <span className="font-medium text-muted-foreground">
-                <T>可用设备：</T>
+                <T>Devices</T>
               </span>
               {props.devices.map((device) => (
                 <span
@@ -699,14 +694,14 @@ export function PivotAssistantChatTab(props: PivotAssistantChatTabProps) {
                 <GlobeIcon className="size-3" />
                 {props.capabilities?.browserReady ? (
                   props.capabilities.browserBackend === "ego-lite" ? (
-                    <T>ego lite 协同浏览器就绪</T>
+                    <T>ego lite browser ready</T>
                   ) : props.capabilities.browserBackend === "chromium" ? (
-                    <T>Chromium 内置浏览器就绪</T>
+                    <T>Built-in Chromium ready</T>
                   ) : (
-                    <T>浏览器自动化就绪</T>
+                    <T>Browser automation ready</T>
                   )
                 ) : (
-                  <T>浏览器未检测到</T>
+                  <T>Browser not detected</T>
                 )}
               </span>
               <span
@@ -720,9 +715,9 @@ export function PivotAssistantChatTab(props: PivotAssistantChatTabProps) {
               >
                 <MonitorIcon className="size-3" />
                 {props.capabilities?.computerUseReady ? (
-                  <T>Computer Use 就绪</T>
+                  <T>Computer Use ready</T>
                 ) : (
-                  <T>Computer Use 不可用</T>
+                  <T>Computer Use unavailable</T>
                 )}
               </span>
               <button
@@ -737,11 +732,9 @@ export function PivotAssistantChatTab(props: PivotAssistantChatTabProps) {
               >
                 <MailIcon className="size-3" />
                 {google?.connected ? (
-                  <T>
-                    Google 已连接：<Var>{google.accountEmail ?? "Google"}</Var>
-                  </T>
+                  <T>Google connected · <Var>{google.accountEmail ?? "Google"}</Var></T>
                 ) : (
-                  <T>Google 未连接 · 点击配置</T>
+                  <T>Connect Google</T>
                 )}
               </button>
               {props.messages.length > 0 ? (
@@ -753,7 +746,7 @@ export function PivotAssistantChatTab(props: PivotAssistantChatTabProps) {
                   onClick={props.onClearMessages}
                 >
                   <Trash2Icon className="size-3" />
-                  <T>清空对话</T>
+                  <T>Clear conversation</T>
                 </Button>
               ) : null}
             </div>
@@ -769,13 +762,10 @@ export function PivotAssistantChatTab(props: PivotAssistantChatTabProps) {
                   </div>
                   <div>
                     <h2 className="text-sm font-semibold text-foreground">
-                      <T>Pivot 个人助理</T>
+                      <T>Pivot Assistant</T>
                     </h2>
                     <p className="text-xs text-muted-foreground">
-                      <T>
-                        一个统一对话入口，帮你向多台已连接设备派发编码任务，并随时读取或操作你的
-                        Google Workspace（邮件 / 日程 / 云盘）。
-                      </T>
+                      <T>Send coding tasks to connected devices and work with Gmail, Calendar and Drive from one conversation.</T>
                     </p>
                   </div>
                 </div>
@@ -807,7 +797,7 @@ export function PivotAssistantChatTab(props: PivotAssistantChatTabProps) {
                 >
                   <div className="flex items-center justify-between gap-2 text-2xs text-muted-foreground">
                     <span className="font-medium">
-                      {msg.role === "user" ? <T>你</T> : (msg.agentLabel ?? <T>Pivot 个人助理</T>)}
+                      {msg.role === "user" ? <T>You</T> : (msg.agentLabel ?? <T>Pivot Assistant</T>)}
                     </span>
                     <span>{msg.createdAt.slice(11, 19)}</span>
                   </div>

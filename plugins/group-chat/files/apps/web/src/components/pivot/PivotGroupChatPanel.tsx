@@ -100,65 +100,67 @@ function sanitizeExternalUrl(rawUrl: string | null | undefined): string | null {
 function formatReportForMainThread(
   chat: PivotGroupChatDetail,
   report: PivotGroupChatFinalReport,
+  gt: ReturnType<typeof useGT>,
 ): string {
   const topicText = chat.topic.trim() || chat.title;
   const lines = [
-    `【群聊讨论结果：${report.title}】`,
-    `讨论议题：${topicText}`,
-    `结论状态：${report.outcome === "consensus" ? "全部 Agent 达成一致" : "多方分歧待拍板"}（共 ${chat.currentRound} 轮）`,
+    `${gt`Group discussion`} · ${report.title}`,
+    `${gt`Discussion topic`} · ${topicText}`,
+    `${gt`Outcome`} · ${report.outcome === "consensus" ? gt`Unanimous agreement` : gt`Decision needed`} · ${gt`Rounds`} ${chat.currentRound}`,
     "",
     report.recommendedPlanMarkdown,
   ];
   if (report.outcome === "diverged" && report.humanDecisionQuestions.length > 0) {
     lines.push(
       "",
-      "请结合我的最终决定继续执行：",
-      ...report.humanDecisionQuestions.map((q, i) => `${i + 1}. ${q} -> [请在此填写决定]`),
+      gt`Continue with my final decisions below.`,
+      ...report.humanDecisionQuestions.map((q, i) => `${i + 1}. ${q} -> [${gt`Enter decision here`}]`),
     );
   }
   return lines.join("\n");
 }
 
-function formatSpeakerStatus(chat: PivotGroupChatDetail): string {
+function formatSpeakerStatus(chat: PivotGroupChatDetail, gt: ReturnType<typeof useGT>): string {
   const activeIds = chat.activeSpeakerMemberIds;
   if (chat.status === "synthesizing" || activeIds.includes("synthesizer")) {
-    return "正在汇总精简报告…";
+    return gt`Preparing the report…`;
   }
   if (activeIds.includes("supervisor")) {
-    return "中立监督员正在审计本轮增量…";
+    return gt`Supervisor reviewing new evidence…`;
   }
   if (activeIds.length > 1) {
-    return "第 1 轮盲答并发讨论中…";
+    return gt`Agents are answering independently…`;
   }
   if (activeIds.length === 1) {
     const member = chat.members.find((m) => m.id === activeIds[0]);
-    return member ? `正在等待「${member.displayName}」发言…` : "讨论进行中…";
+    return member ? gt`Waiting for ${{ name: member.displayName }}…` : gt`Discussion in progress…`;
   }
-  if (chat.status === "running") return "讨论进行中…";
+  if (chat.status === "running") return gt`Discussion in progress…`;
   if (chat.status === "paused") {
     return chat.lastError && /额度|quota/i.test(chat.lastError)
-      ? "模型额度耗尽 · 自动轮询恢复中"
-      : "已暂停";
+      ? gt`Quota exhausted · Checking for availability`
+      : gt`Paused`;
   }
-  if (chat.status === "completed") return "已达成共识";
+  if (chat.status === "completed") return gt`Consensus reached`;
   if (chat.status === "stopped") {
-    if (chat.stopReason === "stalled") return "无增量已叫停 · 待人类拍板";
-    if (chat.stopReason === "max_rounds") return "已达最大轮次 · 待人类拍板";
-    return "已停止 · 待人类决策";
+    if (chat.stopReason === "stalled") return gt`No new evidence · Decision needed`;
+    if (chat.stopReason === "max_rounds") return gt`Round limit reached · Decision needed`;
+    return gt`Stopped · Decision needed`;
   }
-  if (chat.status === "error") return "执行异常";
-  return "待发送首条问题";
+  if (chat.status === "error") return gt`Run failed`;
+  return gt`Waiting for the first question`;
 }
 
 function buildClientFallbackTranscript(
   chat: PivotGroupChatDetail,
   messages: ReadonlyArray<PivotGroupChatMessage>,
+  gt: ReturnType<typeof useGT>,
 ): string {
   const lines = [
-    `# 群聊完整讨论记录：${chat.title}`,
+    `# ${gt`Discussion transcript`} · ${chat.title}`,
     "",
-    `- 议题：${chat.topic || "（未指定）"}`,
-    `- 轮次：${chat.currentRound}/${chat.maxRounds}`,
+    `- ${gt`Topic`} · ${chat.topic || gt`Unspecified`}`,
+    `- ${gt`Rounds`} · ${chat.currentRound}/${chat.maxRounds}`,
     "",
   ];
   for (const msg of messages) {
@@ -166,8 +168,8 @@ function buildClientFallbackTranscript(
     const modelTag = msg.modelSelection
       ? ` [${String(msg.modelSelection.instanceId)} / ${msg.modelSelection.model}]`
       : "";
-    lines.push(`### 第 ${msg.round} 轮 · ${msg.senderLabel}${modelTag} (${msg.createdAt})`);
-    lines.push("", msg.content || "（无正文）", "");
+    lines.push(`### ${gt`Round ${{ round: msg.round }}`} · ${msg.senderLabel}${modelTag} (${msg.createdAt})`);
+    lines.push("", msg.content || gt`No text`, "");
   }
   return lines.join("\n");
 }
@@ -194,6 +196,7 @@ function ReportCard(props: {
   readonly onCopyMarkdown: (text: string) => void;
   readonly onSendBackToMainThread: (report: PivotGroupChatFinalReport) => void;
 }) {
+  const gt = useGT();
   const [showAttribution, setShowAttribution] = useState(false);
   const [showTranscript, setShowTranscript] = useState(false);
   const isConsensus = props.report.outcome === "consensus";
@@ -204,7 +207,7 @@ function ReportCard(props: {
     Math.round(memberStats.reduce((sum, s) => sum + s.adoptionRatePercent, 0) * 10) / 10;
   const totalPlanItems = memberStats[0]?.totalFinalPlanItems ?? finalPlanItems.length;
   const transcriptText =
-    props.report.transcriptMarkdown ?? buildClientFallbackTranscript(props.chat, props.messages);
+    props.report.transcriptMarkdown ?? buildClientFallbackTranscript(props.chat, props.messages, gt);
 
   return (
     <div
@@ -221,7 +224,7 @@ function ReportCard(props: {
           )}
           <span className="text-sm font-semibold text-foreground">{props.report.title}</span>
           <Badge variant={isConsensus ? "secondary" : "outline"} size="sm">
-            {isConsensus ? <T>已达成一致</T> : <T>存在分歧 · 待拍板</T>}
+            {isConsensus ? <T>Consensus reached</T> : <T>Disagreement · Decision needed</T>}
           </Badge>
         </div>
         <div className="flex items-center gap-1.5">
@@ -232,7 +235,7 @@ function ReportCard(props: {
             onClick={() => props.onCopyMarkdown(props.report.recommendedPlanMarkdown)}
           >
             <ClipboardCopyIcon className="size-3.5" />
-            <T>复制正文</T>
+            <T>Copy text</T>
           </Button>
           {props.chat.sourceThreadId && props.environmentId ? (
             <Button
@@ -242,7 +245,7 @@ function ReportCard(props: {
               onClick={() => props.onSendBackToMainThread(props.report)}
             >
               <ArrowUpRightIcon className="size-3.5" />
-              <T>带回主会话</T>
+              <T>Send to main thread</T>
             </Button>
           ) : null}
         </div>
@@ -275,7 +278,7 @@ function ReportCard(props: {
       {props.report.humanDecisionQuestions.length > 0 ? (
         <div className="mb-2.5 rounded-lg border border-primary/35 bg-primary/[0.06] p-2.5">
           <div className="mb-1 text-xs font-medium text-foreground">
-            <T>待拍板决策项</T>
+            <T>Decisions needed</T>
           </div>
           <ol className="list-decimal space-y-1 pl-4 text-xs text-foreground/90">
             {Array.from(new Set(props.report.humanDecisionQuestions)).map((q) => (
@@ -296,7 +299,7 @@ function ReportCard(props: {
       {props.report.consensusPoints.length > 0 ? (
         <div className="mb-2 rounded-lg border border-border/70 bg-background/70 p-2.5">
           <div className="mb-1 text-xs font-medium text-foreground">
-            <T>共识要点</T>
+            <T>Points of agreement</T>
           </div>
           <ul className="list-disc space-y-0.5 pl-4 text-xs text-foreground/90">
             {Array.from(new Set(props.report.consensusPoints)).map((point) => (
@@ -317,7 +320,7 @@ function ReportCard(props: {
       {props.report.unresolvedIssues.length > 0 ? (
         <div className="mb-2.5 rounded-lg border border-warning/35 bg-background/80 p-2.5">
           <div className="mb-1.5 text-xs font-medium text-foreground">
-            <T>卡点与分歧对照</T>
+            <T>Open questions and disagreements</T>
           </div>
           <div className="space-y-1.5">
             {props.report.unresolvedIssues.map((issue) => (
@@ -353,13 +356,10 @@ function ReportCard(props: {
           <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-1.5 text-xs font-medium text-foreground">
               <BarChart3Icon className="size-3.5 text-pivot-accent" />
-              <T>Agent + 模型讨论统计</T>
+              <T>Agent and model statistics</T>
             </div>
             <span className="text-3xs text-muted-foreground">
-              <T>
-                最终方案共 <Var>{totalPlanItems}</Var> 项 · 采纳率合计 <Var>{totalRateSum}</Var>
-                %（按首次提出归属，同时提出均计入，附议不计）
-              </T>
+              <T>Final proposals <Var>{totalPlanItems}</Var> · Combined acceptance <Var>{totalRateSum}</Var>% (first proposals and ties count, endorsements do not)</T>
             </span>
           </div>
           <div className="overflow-x-auto">
@@ -367,28 +367,28 @@ function ReportCard(props: {
               <thead>
                 <tr className="border-b border-border/70 text-muted-foreground">
                   <th className="py-1 pr-2 font-medium">
-                    <T>Agent / 模型</T>
+                    <T>Agent / model</T>
                   </th>
                   <th className="px-1.5 py-1 text-right font-medium">
-                    <T>首提通过</T>
+                    <T>First proposal accepted</T>
                   </th>
                   <th className="px-1.5 py-1 text-right font-medium">
-                    <T>后续通过</T>
+                    <T>Later acceptance</T>
                   </th>
                   <th className="px-1.5 py-1 text-right font-medium">
-                    <T>被反对</T>
+                    <T>Opposed</T>
                   </th>
                   <th className="px-1.5 py-1 text-right font-medium">
-                    <T>坚持己见</T>
+                    <T>Held position</T>
                   </th>
                   <th className="px-1.5 py-1 text-right font-medium">
-                    <T>改方案同意</T>
+                    <T>Revised and agreed</T>
                   </th>
                   <th className="px-1.5 py-1 text-right font-medium">
-                    <T>零采纳</T>
+                    <T>None accepted</T>
                   </th>
                   <th className="py-1 pl-1.5 text-right font-medium">
-                    <T>采纳率</T>
+                    <T>Acceptance</T>
                   </th>
                 </tr>
               </thead>
@@ -441,9 +441,7 @@ function ReportCard(props: {
             className="flex w-full cursor-pointer items-center justify-between px-2.5 py-2 font-medium text-foreground hover:bg-card/50"
           >
             <span>
-              <T>
-                最终方案归属明细（<Var>{finalPlanItems.length}</Var> 项）
-              </T>
+              <T>Proposal attribution (<Var>{finalPlanItems.length}</Var>)</T>
             </span>
             {showAttribution ? (
               <ChevronDownIcon className="size-3.5 text-muted-foreground" />
@@ -475,7 +473,7 @@ function ReportCard(props: {
                         </Badge>
                       ) : null}
                       <Badge variant="outline" size="sm">
-                        {entry.stage === "initial" ? <T>首提</T> : <T>后续</T>}
+                        {entry.stage === "initial" ? <T>First</T> : <T>Later</T>}
                       </Badge>
                       {entry.firstProposerMemberIds.map((pid) => (
                         <Badge key={pid} variant="secondary" size="sm">
@@ -508,7 +506,7 @@ function ReportCard(props: {
             )}
             <ScrollTextIcon className="size-3.5 shrink-0 text-muted-foreground" />
             <span>
-              <T>监督员完整讨论记录</T>
+              <T>Full discussion transcript</T>
             </span>
           </button>
           <div className="flex items-center gap-1.5">
@@ -519,7 +517,7 @@ function ReportCard(props: {
               onClick={() => props.onCopyMarkdown(transcriptText)}
             >
               <ClipboardCopyIcon className="size-3" />
-              <T>复制记录</T>
+              <T>Copy transcript</T>
             </Button>
             <Button
               type="button"
@@ -527,13 +525,13 @@ function ReportCard(props: {
               variant="ghost"
               onClick={() =>
                 downloadMarkdownFile(
-                  `${props.chat.title || "group-chat"}-讨论记录.md`,
+                  `${props.chat.title || "group-chat"}-transcript.md`,
                   transcriptText,
                 )
               }
             >
               <DownloadIcon className="size-3" />
-              <T>导出 .md</T>
+              <T>Export .md</T>
             </Button>
           </div>
         </div>
@@ -569,9 +567,7 @@ function ModelLeaderboardSection(props: {
       >
         <span className="flex items-center gap-1.5">
           <BarChart3Icon className="size-3.5 text-pivot-accent" />
-          <T>
-            历史累计统计（<Var>{props.rows.length}</Var> 个 Agent + 模型）
-          </T>
+          <T>Historical totals (<Var>{props.rows.length}</Var> agent and model pairs)</T>
         </span>
         {expanded ? (
           <ChevronDownIcon className="size-3.5 text-muted-foreground" />
@@ -585,31 +581,31 @@ function ModelLeaderboardSection(props: {
             <thead>
               <tr className="border-b border-border/70 text-muted-foreground">
                 <th className="py-1 pr-2 font-medium">
-                  <T>Agent / 模型</T>
+                  <T>Agent / model</T>
                 </th>
                 <th className="px-1.5 py-1 text-right font-medium">
-                  <T>场次</T>
+                  <T>Sessions</T>
                 </th>
                 <th className="px-1.5 py-1 text-right font-medium">
-                  <T>首提通过</T>
+                  <T>First proposal accepted</T>
                 </th>
                 <th className="px-1.5 py-1 text-right font-medium">
-                  <T>后续通过</T>
+                  <T>Later acceptance</T>
                 </th>
                 <th className="px-1.5 py-1 text-right font-medium">
-                  <T>被反对</T>
+                  <T>Opposed</T>
                 </th>
                 <th className="px-1.5 py-1 text-right font-medium">
-                  <T>坚持己见</T>
+                  <T>Held position</T>
                 </th>
                 <th className="px-1.5 py-1 text-right font-medium">
-                  <T>改方案同意</T>
+                  <T>Revised and agreed</T>
                 </th>
                 <th className="px-1.5 py-1 text-right font-medium">
-                  <T>零采纳</T>
+                  <T>None accepted</T>
                 </th>
                 <th className="py-1 pl-1.5 text-right font-medium">
-                  <T>平均采纳率</T>
+                  <T>Mean acceptance</T>
                 </th>
               </tr>
             </thead>
@@ -656,7 +652,7 @@ function LedgerContent(props: { readonly chat: PivotGroupChatDetail }) {
       <div className="space-y-1.5">
         <div className="flex items-center gap-1.5 text-xs font-semibold text-foreground">
           <UsersIcon className="size-3.5" />
-          <T>成员与状态</T>
+          <T>Members and status</T>
         </div>
         <div className="space-y-1.5">
           {props.chat.members.map((member) => {
@@ -688,17 +684,14 @@ function LedgerContent(props: { readonly chat: PivotGroupChatDetail }) {
           >
             <div className="flex items-center justify-between gap-2">
               <span className="font-medium text-foreground">
-                <T>中立监督员</T>
+                <T>Supervisor</T>
               </span>
               <Badge variant="outline" size="sm">
                 {props.chat.supervisor.modelSelection.model}
               </Badge>
             </div>
             <p className="mt-1 text-2xs text-muted-foreground">
-              <T>
-                连续停滞：<Var>{props.chat.stagnantRounds}</Var>/
-                <Var>{props.chat.stagnantLimit}</Var>
-              </T>
+              <T>Idle rounds <Var>{props.chat.stagnantRounds}</Var>/<Var>{props.chat.stagnantLimit}</Var></T>
             </p>
           </div>
         </div>
@@ -707,15 +700,13 @@ function LedgerContent(props: { readonly chat: PivotGroupChatDetail }) {
       <div className="space-y-2 border-t border-border/60 pt-3">
         <div className="flex items-center gap-1.5 text-xs font-semibold text-foreground">
           <FileCheck2Icon className="size-3.5" />
-          <T>共识与分歧账本</T>
+          <T>Agreement tracker</T>
         </div>
         {props.chat.ledger ? (
           <div className="space-y-2.5 text-xs">
             <div>
               <div className="mb-1 text-2xs font-medium text-success">
-                <T>
-                  已达成一致（<Var>{props.chat.ledger.consensusPoints.length}</Var>）
-                </T>
+                <T>Agreed (<Var>{props.chat.ledger.consensusPoints.length}</Var>)</T>
               </div>
               {props.chat.ledger.consensusPoints.length > 0 ? (
                 <ul className="list-disc space-y-1 pl-4 text-muted-foreground">
@@ -725,15 +716,13 @@ function LedgerContent(props: { readonly chat: PivotGroupChatDetail }) {
                 </ul>
               ) : (
                 <p className="text-muted-foreground">
-                  <T>暂无</T>
+                  <T>None yet</T>
                 </p>
               )}
             </div>
             <div>
               <div className="mb-1 text-2xs font-medium text-warning">
-                <T>
-                  尚存分歧（<Var>{props.chat.ledger.unresolvedIssues.length}</Var>）
-                </T>
+                <T>Open disagreements (<Var>{props.chat.ledger.unresolvedIssues.length}</Var>)</T>
               </div>
               {props.chat.ledger.unresolvedIssues.length > 0 ? (
                 <div className="space-y-1.5">
@@ -755,14 +744,14 @@ function LedgerContent(props: { readonly chat: PivotGroupChatDetail }) {
                 </div>
               ) : (
                 <p className="text-muted-foreground">
-                  <T>暂无未决分歧</T>
+                  <T>No unresolved disagreements</T>
                 </p>
               )}
             </div>
           </div>
         ) : (
           <p className="text-xs text-muted-foreground">
-            <T>首轮监督员审计后将实时更新共识与分歧账本。</T>
+            <T>The tracker updates after the supervisor reviews round one.</T>
           </p>
         )}
       </div>
@@ -866,7 +855,7 @@ export function PivotGroupChatPanel(props: PivotGroupChatPanelProps) {
     if (result._tag !== "Success") {
       throw new Error(
         errorDisplayMessage(squashAtomCommandFailure(result)) ??
-          gt`发起群聊失败，请检查模型配置或重试`,
+          gt`Could not start the chat. Check the models and try again.`,
       );
     }
     props.onSelectChatId(result.value.chat.chatId, result.value.chat.title);
@@ -902,7 +891,7 @@ export function PivotGroupChatPanel(props: PivotGroupChatPanelProps) {
   }): Promise<boolean> => {
     if (!targetEnvId || !activeChatId) return false;
     if (!input.text.trim() && input.attachments.length === 0) return false;
-    const fallbackError = gt`发送失败`;
+    const fallbackError = gt`Could not send`;
     const willValidate =
       activeChat !== null &&
       activeChat.status !== "running" &&
@@ -940,7 +929,7 @@ export function PivotGroupChatPanel(props: PivotGroupChatPanelProps) {
   const handleCopyMarkdown = (text: string) => {
     if (typeof navigator !== "undefined" && navigator.clipboard) {
       void navigator.clipboard.writeText(text).then(() => {
-        toastManager.add({ type: "success", title: gt`已复制报告 Markdown` });
+        toastManager.add({ type: "success", title: gt`Markdown report copied` });
       });
     }
   };
@@ -949,10 +938,10 @@ export function PivotGroupChatPanel(props: PivotGroupChatPanelProps) {
     if (!activeChat?.sourceThreadId || !targetEnvId) return;
     const threadId = ThreadId.make(activeChat.sourceThreadId);
     const ref = scopeThreadRef(targetEnvId, threadId);
-    useComposerDraftStore.getState().setPrompt(ref, formatReportForMainThread(activeChat, report));
+    useComposerDraftStore.getState().setPrompt(ref, formatReportForMainThread(activeChat, report, gt));
     toastManager.add({
       type: "success",
-      title: isPanel ? gt`已将群聊结论填入左侧主会话输入框` : gt`已将群聊报告填入主会话输入框`,
+      title: isPanel ? gt`Discussion summary added to the main composer` : gt`Report added to the main composer`,
     });
     props.onAfterSendBackToMainThread?.(activeChat);
   };
@@ -1034,18 +1023,14 @@ export function PivotGroupChatPanel(props: PivotGroupChatPanelProps) {
           <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-1.5 font-medium text-foreground">
               <GavelIcon className="size-3.5 text-muted-foreground" />
-              <T>
-                第 <Var>{msg.round}</Var> 轮 · 监督审计
-              </T>
+              <T>Round <Var>{msg.round}</Var> · Supervisor review</T>
               <Badge size="sm" variant={v.decision === "consensus" ? "secondary" : "outline"}>
                 {v.decision === "consensus" ? (
-                  <T>达成一致</T>
+                  <T>Consensus</T>
                 ) : v.decision === "stop_stalled" ? (
-                  <T>无增量叫停</T>
+                  <T>Stopped after idle rounds</T>
                 ) : (
-                  <T>
-                    继续第 <Var>{msg.round + 1}</Var> 轮
-                  </T>
+                  <T>Continue to round <Var>{msg.round + 1}</Var></T>
                 )}
               </Badge>
             </div>
@@ -1054,19 +1039,19 @@ export function PivotGroupChatPanel(props: PivotGroupChatPanelProps) {
                 variant={v.noveltyAssessment.hasNewArguments ? "secondary" : "outline"}
                 size="sm"
               >
-                <T>新观点</T>: {v.noveltyAssessment.hasNewArguments ? "✓" : "✗"}
+                <T>New ideas</T>: {v.noveltyAssessment.hasNewArguments ? "✓" : "✗"}
               </Badge>
               <Badge
                 variant={v.noveltyAssessment.hasNewEvidence ? "secondary" : "outline"}
                 size="sm"
               >
-                <T>新实证</T>: {v.noveltyAssessment.hasNewEvidence ? "✓" : "✗"}
+                <T>New evidence</T>: {v.noveltyAssessment.hasNewEvidence ? "✓" : "✗"}
               </Badge>
               <Badge
                 variant={v.noveltyAssessment.hasPositionShift ? "secondary" : "outline"}
                 size="sm"
               >
-                <T>立场变化</T>: {v.noveltyAssessment.hasPositionShift ? "✓" : "✗"}
+                <T>Position changed</T>: {v.noveltyAssessment.hasPositionShift ? "✓" : "✗"}
               </Badge>
             </div>
           </div>
@@ -1083,7 +1068,7 @@ export function PivotGroupChatPanel(props: PivotGroupChatPanelProps) {
           {v.nextRoundFocus ? (
             <div className="mt-1.5 min-w-0 overflow-hidden rounded-md border border-border/60 bg-background/70 px-2 py-1 text-muted-foreground">
               <span className="font-medium text-foreground">
-                <T>下轮焦点：</T>
+                <T>Next focus</T>
               </span>
               <ChatMarkdown
                 text={v.nextRoundFocus}
@@ -1109,13 +1094,11 @@ export function PivotGroupChatPanel(props: PivotGroupChatPanelProps) {
             <span className="font-semibold text-foreground">{msg.senderLabel}</span>
             {msg.round > 0 ? (
               <Badge variant="outline" size="sm">
-                <T>
-                  第 <Var>{msg.round}</Var> 轮插话
-                </T>
+                <T>Interjection in round <Var>{msg.round}</Var></T>
               </Badge>
             ) : (
               <Badge variant="outline" size="sm">
-                <T>提问</T>
+                <T>Question</T>
               </Badge>
             )}
           </div>
@@ -1174,9 +1157,7 @@ export function PivotGroupChatPanel(props: PivotGroupChatPanelProps) {
           </div>
           <div className="flex items-center gap-2">
             <Badge variant="outline" size="sm">
-              <T>
-                第 <Var>{msg.round}</Var> 轮
-              </T>
+              <T>Round <Var>{msg.round}</Var></T>
             </Badge>
             {msg.backingThreadId ? (
               <button
@@ -1184,7 +1165,7 @@ export function PivotGroupChatPanel(props: PivotGroupChatPanelProps) {
                 onClick={() => handleOpenBackingThread(msg.backingThreadId!)}
                 className="cursor-pointer text-2xs text-muted-foreground underline-offset-2 hover:text-foreground hover:underline"
               >
-                <T>调研明细</T>
+                <T>Review details</T>
               </button>
             ) : null}
           </div>
@@ -1231,7 +1212,7 @@ export function PivotGroupChatPanel(props: PivotGroupChatPanelProps) {
           <div className="flex min-w-0 flex-1 items-center gap-1.5">
             {chats.length > 0 ? (
               <select
-                aria-label={gt`切换群聊`}
+                aria-label={gt`Switch group chat`}
                 value={activeChatId ?? ""}
                 onChange={(e) => {
                   const val = e.target.value;
@@ -1244,7 +1225,7 @@ export function PivotGroupChatPanel(props: PivotGroupChatPanelProps) {
                 }}
                 className="h-7 min-w-0 max-w-44 flex-1 truncate rounded-md border border-border bg-background px-2 text-xs text-foreground"
               >
-                <option value="">{gt`+ 新建群聊`}</option>
+                <option value="">{gt`+ New group chat`}</option>
                 {chats.map((chat) => (
                   <option key={chat.chatId} value={chat.chatId}>
                     {chat.title} ({chat.currentRound}/{chat.maxRounds})
@@ -1254,7 +1235,7 @@ export function PivotGroupChatPanel(props: PivotGroupChatPanelProps) {
             ) : (
               <span className="flex items-center gap-1.5 text-xs font-medium text-foreground">
                 <UsersIcon className="size-3.5 text-pivot-accent" />
-                <T>多 Agent 群聊</T>
+                <T>Multi-agent chat</T>
               </span>
             )}
             {activeChat ? (
@@ -1278,12 +1259,12 @@ export function PivotGroupChatPanel(props: PivotGroupChatPanelProps) {
                         environmentId: targetEnvId!,
                         input: { chatId: activeChat.chatId },
                       }),
-                    gt`暂停群聊失败`,
+                    gt`Could not pause group chat`,
                   )
                 }
               >
                 <PauseIcon className="size-3" />
-                <T>暂停</T>
+                <T>Pause</T>
               </Button>
             ) : null}
 
@@ -1300,13 +1281,13 @@ export function PivotGroupChatPanel(props: PivotGroupChatPanelProps) {
                         environmentId: targetEnvId!,
                         input: { chatId: activeChat.chatId },
                       }),
-                    gt`恢复群聊失败`,
+                    gt`Could not resume group chat`,
                     { validatesModels: true },
                   )
                 }
               >
                 <PlayIcon className="size-3" />
-                <T>继续</T>
+                <T>Resume</T>
               </Button>
             ) : null}
 
@@ -1325,12 +1306,12 @@ export function PivotGroupChatPanel(props: PivotGroupChatPanelProps) {
                         environmentId: targetEnvId!,
                         input: { chatId: activeChat.chatId },
                       }),
-                    gt`汇总报告失败`,
+                    gt`Could not prepare report`,
                   )
                 }
               >
                 <SquareIcon className="size-3" />
-                <T>出报告</T>
+                <T>Report</T>
               </Button>
             ) : null}
 
@@ -1339,7 +1320,7 @@ export function PivotGroupChatPanel(props: PivotGroupChatPanelProps) {
                 type="button"
                 size="icon-xs"
                 variant={showLedger ? "secondary" : "ghost"}
-                aria-label={gt`切换共识账本`}
+                aria-label={gt`Toggle agreement tracker`}
                 onClick={() => setShowLedger((v) => !v)}
               >
                 <PanelRightIcon className="size-3.5" />
@@ -1350,7 +1331,7 @@ export function PivotGroupChatPanel(props: PivotGroupChatPanelProps) {
               type="button"
               size="xs"
               variant="ghost"
-              aria-label={gt`新建群聊`}
+              aria-label={gt`New group chat`}
               onClick={() => props.onSelectChatId(null)}
             >
               <PlusIcon className="size-3.5" />
@@ -1361,7 +1342,7 @@ export function PivotGroupChatPanel(props: PivotGroupChatPanelProps) {
                 type="button"
                 size="icon-xs"
                 variant="ghost"
-                aria-label={gt`全屏打开群聊`}
+                aria-label={gt`Open full screen`}
                 onClick={props.onOpenInFullPage}
               >
                 <Maximize2Icon className="size-3.5" />
@@ -1378,12 +1359,10 @@ export function PivotGroupChatPanel(props: PivotGroupChatPanelProps) {
               <div className="rounded-xl border border-border/80 bg-card/60 p-3.5">
                 <div className="mb-1 flex items-center gap-2 text-xs font-semibold text-foreground">
                   <UsersIcon className="size-4 text-pivot-accent" />
-                  <T>快速拉群聊</T>
+                  <T>Quick setup</T>
                 </div>
                 <p className="mb-3 text-2xs text-muted-foreground">
-                  <T>
-                    选好参与讨论的 Agent 与模型即可进群，进群后直接发送文字、图片、文件或画板绘图。
-                  </T>
+                  <T>Choose agents and models, then share a message, image, file or sketch.</T>
                 </p>
                 <PivotGroupChatQuickCreate
                   compact
@@ -1400,9 +1379,7 @@ export function PivotGroupChatPanel(props: PivotGroupChatPanelProps) {
               {chats.length > 0 ? (
                 <div className="space-y-1.5">
                   <div className="text-2xs font-medium text-muted-foreground">
-                    <T>
-                      最近群聊（<Var>{chats.length}</Var>）
-                    </T>
+                    <T>Recent group chats (<Var>{chats.length}</Var>)</T>
                   </div>
                   <div className="space-y-1.5">
                     {chats.slice(0, 8).map((chat) => (
@@ -1437,19 +1414,16 @@ export function PivotGroupChatPanel(props: PivotGroupChatPanelProps) {
                 <div className="space-y-1">
                   <div className="flex items-center gap-2 text-base font-semibold text-foreground">
                     <UsersIcon className="size-5 text-pivot-accent" />
-                    <T>多 Agent 群聊讨论室</T>
+                    <T>Agent Council</T>
                   </div>
                   <p className="text-xs text-muted-foreground">
-                    <T>
-                      选好参与 Agent
-                      与模型直接建群，随时丢入文字、图片、文件或画板草图，由中立监督员推进讨论并输出精简表格与图示总结。
-                    </T>
+                    <T>Choose models and send a question or attachment. A supervisor guides the discussion and summarizes the evidence.</T>
                   </p>
                 </div>
                 {props.onOpenCreateDialog ? (
                   <Button type="button" onClick={props.onOpenCreateDialog}>
                     <MessageSquarePlusIcon className="size-4" />
-                    <T>拉一个新群聊</T>
+                    <T>Create group chat</T>
                   </Button>
                 ) : null}
               </div>
@@ -1457,9 +1431,7 @@ export function PivotGroupChatPanel(props: PivotGroupChatPanelProps) {
               {chats.length > 0 ? (
                 <div className="space-y-2.5">
                   <div className="text-xs font-medium text-muted-foreground">
-                    <T>
-                      已有群聊记录（<Var>{chats.length}</Var>）
-                    </T>
+                    <T>Past discussions (<Var>{chats.length}</Var>)</T>
                   </div>
                   <div className="grid gap-3 sm:grid-cols-2">
                     {chats.map((chat) => (
@@ -1474,22 +1446,18 @@ export function PivotGroupChatPanel(props: PivotGroupChatPanelProps) {
                             {chat.title}
                           </span>
                           <Badge variant="outline" size="sm">
-                            <T>
-                              第 <Var>{chat.currentRound}</Var>/<Var>{chat.maxRounds}</Var> 轮
-                            </T>
+                            <T>Round <Var>{chat.currentRound}</Var>/<Var>{chat.maxRounds}</Var></T>
                           </Badge>
                         </div>
                         <p className="line-clamp-2 text-xs text-muted-foreground">
-                          {chat.topic || gt`待发送首条讨论内容`}
+                          {chat.topic || gt`Waiting for a question`}
                         </p>
                         <div className="flex items-center gap-2 text-2xs text-muted-foreground">
                           <Badge variant="secondary" size="sm">
-                            {chat.mode === "deep" ? <T>深度实证</T> : <T>快速推演</T>}
+                            {chat.mode === "deep" ? <T>Code review</T> : <T>Quick discussion</T>}
                           </Badge>
                           <span>
-                            <T>
-                              <Var>{chat.memberCount}</Var> 个成员
-                            </T>
+                            <T>Members <Var>{chat.memberCount}</Var></T>
                           </span>
                           <span>·</span>
                           <span>{chat.status}</span>
@@ -1528,9 +1496,9 @@ export function PivotGroupChatPanel(props: PivotGroupChatPanelProps) {
                       className="flex w-full cursor-pointer items-center justify-between px-3 py-2 font-medium text-muted-foreground hover:text-foreground"
                     >
                       <span>
-                        <T>附带的主会话上下文快照</T>
+                        <T>Main thread context</T>
                       </span>
-                      <span>{showContext ? <T>收起</T> : <T>展开查看</T>}</span>
+                      <span>{showContext ? <T>Collapse</T> : <T>Expand</T>}</span>
                     </button>
                     {showContext ? (
                       <pre className="max-h-64 overflow-y-auto border-t border-border/60 px-3 py-2 whitespace-pre-wrap font-mono text-2xs text-muted-foreground">
@@ -1547,9 +1515,7 @@ export function PivotGroupChatPanel(props: PivotGroupChatPanelProps) {
                       <T>Send a message to check the models and start the discussion</T>
                     </div>
                     <p className="mb-3 text-2xs text-muted-foreground">
-                      <T>
-                        所有成员将保持实事求是、不逢迎不刁难，赞同前会二次复盘优化空间；分歧或僵局时监督员会输出精简表格与图示交由你拍板。
-                      </T>
+                      <T>Agents check the evidence and consider alternatives. When they disagree, the supervisor summarizes the options for your decision.</T>
                     </p>
                     <div className="flex flex-wrap gap-1.5">
                       {activeChat.members.map((m) => (
@@ -1562,9 +1528,7 @@ export function PivotGroupChatPanel(props: PivotGroupChatPanelProps) {
                         </span>
                       ))}
                       <Badge variant="outline" size="sm">
-                        <T>
-                          监督员: <Var>{activeChat.supervisor.modelSelection.model}</Var>
-                        </T>
+                        <T>Supervisor · <Var>{activeChat.supervisor.modelSelection.model}</Var></T>
                       </Badge>
                     </div>
                   </div>
@@ -1590,7 +1554,7 @@ export function PivotGroupChatPanel(props: PivotGroupChatPanelProps) {
                 {activeChat.status === "running" || activeChat.status === "synthesizing" ? (
                   <div className="flex items-center gap-2 rounded-xl border border-primary/30 bg-primary/[0.05] px-3 py-2 text-xs text-muted-foreground">
                     <span className="size-2 rounded-full bg-primary" />
-                    <span>{formatSpeakerStatus(activeChat)}</span>
+                    <span>{formatSpeakerStatus(activeChat, gt)}</span>
                   </div>
                 ) : null}
 
@@ -1601,7 +1565,7 @@ export function PivotGroupChatPanel(props: PivotGroupChatPanelProps) {
                     <ClockIcon className="mt-0.5 size-3.5 shrink-0 text-warning" />
                     <div className="min-w-0 flex-1 space-y-0.5">
                       <div className="font-medium">
-                        <T>模型额度暂缺 · 已自动暂停并定时查询恢复</T>
+                        <T>Paused for model quota. Checking for availability automatically.</T>
                       </div>
                       <div className="text-2xs text-muted-foreground">{activeChat.lastError}</div>
                     </div>
@@ -1634,8 +1598,8 @@ export function PivotGroupChatPanel(props: PivotGroupChatPanelProps) {
                 isSending={isMutating}
                 placeholder={
                   activeChat.status === "idle" && activeMessages.length === 0
-                    ? gt`输入讨论问题，或附带截图/文件/画板草图后直接发送…`
-                    : gt`随时插话、补充截图/文件/画板草图，或针对结论继续追问…`
+                    ? gt`Ask a question or attach an image, file or sketch…`
+                    : gt`Add a message, file or sketch, or ask a follow-up…`
                 }
                 onSend={handleSend}
               />

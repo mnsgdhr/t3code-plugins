@@ -112,7 +112,7 @@ export function PivotAssistantSetupWizardCard(props: PivotAssistantSetupWizardCa
     const trimmed = composioKeyDraft.trim();
     if (!trimmed) {
       setInlineHint(
-        gt`请先粘贴 Composio API Key（点击上方「获取免费 API Key」在 Settings 中复制）。`,
+        gt`Paste a Composio API key. Choose Get a free API key and copy it from Settings.`,
       );
       composioInputRef.current?.focus();
       return;
@@ -125,7 +125,7 @@ export function PivotAssistantSetupWizardCard(props: PivotAssistantSetupWizardCa
 
   const handleComposioAppClick = (app: PivotComposioAppSlug) => {
     if (!composio?.configured) {
-      setInlineHint(gt`还差第 1 步：请先粘贴并保存 1 个 Composio API Key，就能直接一键授权登录。`);
+      setInlineHint(gt`First paste and save a Composio API key to enable sign-in.`);
       composioInputRef.current?.focus();
       return;
     }
@@ -156,7 +156,7 @@ export function PivotAssistantSetupWizardCard(props: PivotAssistantSetupWizardCa
   const handleGoogleOAuthClick = () => {
     if (!google?.hasClientId && !clientIdDraft.trim()) {
       setInlineHint(
-        gt`请先粘贴 Google OAuth Client ID（或在下方展开「30 秒临时 Access Token」直接体验）。`,
+        gt`Paste your Google OAuth client ID or try a temporary access token below.`,
       );
       clientIdInputRef.current?.focus();
       return;
@@ -177,7 +177,7 @@ export function PivotAssistantSetupWizardCard(props: PivotAssistantSetupWizardCa
 
   const handleTokenConnectClick = () => {
     if (!tokenDraft.trim()) {
-      setInlineHint(gt`请先从 Google OAuth Playground 复制 ya29... 开头的临时 Token。`);
+      setInlineHint(gt`Copy a temporary token starting with ya29 from Google OAuth Playground.`);
       tokenInputRef.current?.focus();
       return;
     }
@@ -187,10 +187,10 @@ export function PivotAssistantSetupWizardCard(props: PivotAssistantSetupWizardCa
   };
 
   const stepLabels: ReadonlyArray<{ readonly step: 1 | 2 | 3 | 4; readonly label: string }> = [
-    { step: 1, label: gt`1. 选服务` },
-    { step: 2, label: gt`2. 开 API` },
-    { step: 3, label: gt`3. 建凭证` },
-    { step: 4, label: gt`4. 授权登录` },
+    { step: 1, label: gt`1. Services` },
+    { step: 2, label: gt`2. APIs` },
+    { step: 3, label: gt`3. Credentials` },
+    { step: 4, label: gt`4. Sign in` },
   ];
 
   return (
@@ -209,11 +209,11 @@ export function PivotAssistantSetupWizardCard(props: PivotAssistantSetupWizardCa
         {isRequestedConnected ? (
           <Badge variant="success">
             <CheckCircle2Icon className="size-3" />
-            <T>已连接可用</T>
+            <T>Connected</T>
           </Badge>
         ) : (
           <Badge variant="outline">
-            <T>对话内配置向导</T>
+            <T>Setup guide</T>
           </Badge>
         )}
       </div>
@@ -227,11 +227,7 @@ export function PivotAssistantSetupWizardCard(props: PivotAssistantSetupWizardCa
         >
           <span className="flex items-center gap-1.5 font-medium text-success">
             <CheckCircle2Icon className="size-3.5" />
-            <T>
-              连接已就绪
-              <Var>{google?.accountEmail ? `（${google.accountEmail}）` : ""}</Var>
-              ！现在可以直接点击下方示例发送指令了。
-            </T>
+            <T>Connected <Var>{google?.accountEmail ? `(${google.accountEmail})` : ""}</Var>. Try a sample request below.</T>
           </span>
         </div>
       ) : null}
@@ -254,7 +250,7 @@ export function PivotAssistantSetupWizardCard(props: PivotAssistantSetupWizardCa
             )}
           >
             <ZapIcon className="size-3" />
-            <T>Composio 一键登录（免建 GCP，推荐）</T>
+            <T>Sign in with Composio (recommended)</T>
           </button>
           <button
             type="button"
@@ -271,7 +267,7 @@ export function PivotAssistantSetupWizardCard(props: PivotAssistantSetupWizardCa
             )}
           >
             <KeyRoundIcon className="size-3" />
-            <T>自建 Google OAuth（4 步向导）</T>
+            <T>Set up Google OAuth in four steps</T>
           </button>
         </div>
       ) : null}
@@ -286,7 +282,7 @@ export function PivotAssistantSetupWizardCard(props: PivotAssistantSetupWizardCa
           <div className="space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-semibold text-foreground">
-                <T>第 1 步 · 绑定 Composio API Key（全应用通用，只需填一次）</T>
+                <T>Step 1 · Save one Composio API key for all apps</T>
               </span>
               <a
                 href="https://app.composio.dev/settings"
@@ -294,7 +290,7 @@ export function PivotAssistantSetupWizardCard(props: PivotAssistantSetupWizardCa
                 rel="noreferrer"
                 className="inline-flex items-center gap-1 text-2xs font-medium text-pivot-accent hover:underline"
               >
-                <T>免费获取 Composio Key</T>
+                <T>Get a free Composio key</T>
                 <ExternalLinkIcon className="size-3" />
               </a>
             </div>
@@ -303,16 +299,14 @@ export function PivotAssistantSetupWizardCard(props: PivotAssistantSetupWizardCa
               <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-success/40 bg-success/10 px-2.5 py-1.5 text-2xs">
                 <span className="flex items-center gap-1.5 font-medium text-success">
                   <CheckCircle2Icon className="size-3.5" />
-                  <T>
-                    Composio Key 已就绪（<Var>{composio.apiKeyMasked ?? "已配置"}</Var>）
-                  </T>
+                  <T>Composio key ready (<Var>{composio.apiKeyMasked ?? gt`Configured`}</Var>)</T>
                 </span>
                 <button
                   type="button"
                   onClick={() => setReplacingKey(true)}
                   className="cursor-pointer font-medium text-muted-foreground hover:text-foreground"
                 >
-                  <T>更换 Key</T>
+                  <T>Replace key</T>
                 </button>
               </div>
             ) : (
@@ -327,7 +321,7 @@ export function PivotAssistantSetupWizardCard(props: PivotAssistantSetupWizardCa
                     setComposioKeyDraft(e.target.value);
                     if (inlineHint) setInlineHint(null);
                   }}
-                  placeholder={gt`粘贴 Composio API Key (ak_...)`}
+                  placeholder={gt`Paste Composio API key (ak_...)`}
                   className="min-w-52 flex-1"
                 />
                 <Button
@@ -338,7 +332,7 @@ export function PivotAssistantSetupWizardCard(props: PivotAssistantSetupWizardCa
                   onClick={handleSaveComposioKeyClick}
                 >
                   <KeyRoundIcon className="size-3" />
-                  <T>保存并验证 Key</T>
+                  <T>Save and verify key</T>
                 </Button>
               </div>
             )}
@@ -348,7 +342,7 @@ export function PivotAssistantSetupWizardCard(props: PivotAssistantSetupWizardCa
           <div className="space-y-2 border-t border-border/70 pt-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-semibold text-foreground">
-                <T>第 2 步 · 点击应用一键弹出官方 OAuth 登录</T>
+                <T>Step 2 · Choose an app to open its OAuth sign-in page</T>
               </span>
               {composio?.configured ? (
                 <Button
@@ -359,7 +353,7 @@ export function PivotAssistantSetupWizardCard(props: PivotAssistantSetupWizardCa
                   onClick={props.onSyncComposio}
                 >
                   <RefreshCwIcon className="size-3" />
-                  <T>刷新状态</T>
+                  <T>Refresh status</T>
                 </Button>
               ) : null}
             </div>
@@ -369,7 +363,7 @@ export function PivotAssistantSetupWizardCard(props: PivotAssistantSetupWizardCa
                 composio?.apps ?? [
                   {
                     app: "gmail" as const,
-                    label: gt`Gmail 邮件`,
+                    label: gt`Gmail`,
                     status: "disconnected" as const,
                     connectedAccountId: null,
                     accountLabel: null,
@@ -383,28 +377,28 @@ export function PivotAssistantSetupWizardCard(props: PivotAssistantSetupWizardCa
                   },
                   {
                     app: "googledrive" as const,
-                    label: gt`Google Drive 云盘`,
+                    label: gt`Google Drive`,
                     status: "disconnected" as const,
                     connectedAccountId: null,
                     accountLabel: null,
                   },
                   {
                     app: "notion" as const,
-                    label: gt`Notion 知识库`,
+                    label: gt`Notion workspace`,
                     status: "disconnected" as const,
                     connectedAccountId: null,
                     accountLabel: null,
                   },
                   {
                     app: "stripe" as const,
-                    label: gt`Stripe 收款与订阅`,
+                    label: gt`Stripe payments and subscriptions`,
                     status: "disconnected" as const,
                     connectedAccountId: null,
                     accountLabel: null,
                   },
                   {
                     app: "github" as const,
-                    label: gt`GitHub 代码与 PR`,
+                    label: gt`GitHub repositories and PRs`,
                     status: "disconnected" as const,
                     connectedAccountId: null,
                     accountLabel: null,
@@ -428,7 +422,7 @@ export function PivotAssistantSetupWizardCard(props: PivotAssistantSetupWizardCa
                         <span className="truncate">{item.label}</span>
                         {isRecommended && !connected ? (
                           <Badge variant="outline">
-                            <T>当前需要</T>
+                            <T>Required now</T>
                           </Badge>
                         ) : null}
                       </div>
@@ -439,7 +433,7 @@ export function PivotAssistantSetupWizardCard(props: PivotAssistantSetupWizardCa
                     {connected ? (
                       <Badge variant="success">
                         <CheckCircle2Icon className="size-3" />
-                        <T>已连接</T>
+                        <T>Connected</T>
                       </Badge>
                     ) : (
                       <Button
@@ -450,7 +444,7 @@ export function PivotAssistantSetupWizardCard(props: PivotAssistantSetupWizardCa
                         disabled={props.isBusy}
                         onClick={() => handleComposioAppClick(item.app)}
                       >
-                        {item.status === "pending" ? <T>继续授权</T> : <T>一键连接</T>}
+                        {item.status === "pending" ? <T>Continue authorization</T> : <T>Connect app</T>}
                         <ArrowRightIcon className="size-3" />
                       </Button>
                     )}
@@ -494,14 +488,14 @@ export function PivotAssistantSetupWizardCard(props: PivotAssistantSetupWizardCa
           {oauthStep === 1 ? (
             <div className="space-y-2.5 text-2xs">
               <p className="text-muted-foreground">
-                <T>勾选要让个人助理读取和协助操作的 Google 服务范围：</T>
+                <T>Choose the Google services the assistant may access.</T>
               </p>
               <div className="flex flex-wrap gap-2">
                 {(
                   [
-                    { key: "gmail", label: gt`Gmail 邮件` },
-                    { key: "calendar", label: gt`Google Calendar 日程` },
-                    { key: "drive", label: gt`Google Drive 云盘` },
+                    { key: "gmail", label: gt`Gmail` },
+                    { key: "calendar", label: gt`Google Calendar` },
+                    { key: "drive", label: gt`Google Drive` },
                   ] as const
                 ).map((svc) => (
                   <button
@@ -526,7 +520,7 @@ export function PivotAssistantSetupWizardCard(props: PivotAssistantSetupWizardCa
                 data-testid="wizard-google-next"
                 onClick={() => setOauthStep(2)}
               >
-                <T>选好了，下一步</T>
+                <T>Continue</T>
                 <ArrowRightIcon className="size-3" />
               </Button>
             </div>
@@ -535,9 +529,7 @@ export function PivotAssistantSetupWizardCard(props: PivotAssistantSetupWizardCa
           {oauthStep === 2 ? (
             <div className="space-y-2.5 text-2xs">
               <p className="text-muted-foreground">
-                <T>
-                  点击下方直达链接，在你的 Google Cloud 项目中把对应 API 点一下「Enable（启用）」：
-                </T>
+                <T>Follow each link to enable the corresponding API in your Google Cloud project.</T>
               </p>
               <div className="flex flex-wrap gap-3">
                 <a
@@ -546,7 +538,7 @@ export function PivotAssistantSetupWizardCard(props: PivotAssistantSetupWizardCa
                   rel="noreferrer"
                   className="inline-flex items-center gap-1 font-medium text-pivot-accent hover:underline"
                 >
-                  <T>启用 Gmail API</T>
+                  <T>Enable Gmail API</T>
                   <ExternalLinkIcon className="size-3" />
                 </a>
                 <a
@@ -555,7 +547,7 @@ export function PivotAssistantSetupWizardCard(props: PivotAssistantSetupWizardCa
                   rel="noreferrer"
                   className="inline-flex items-center gap-1 font-medium text-pivot-accent hover:underline"
                 >
-                  <T>启用 Calendar API</T>
+                  <T>Enable Calendar API</T>
                   <ExternalLinkIcon className="size-3" />
                 </a>
                 <a
@@ -564,7 +556,7 @@ export function PivotAssistantSetupWizardCard(props: PivotAssistantSetupWizardCa
                   rel="noreferrer"
                   className="inline-flex items-center gap-1 font-medium text-pivot-accent hover:underline"
                 >
-                  <T>启用 Drive API</T>
+                  <T>Enable Drive API</T>
                   <ExternalLinkIcon className="size-3" />
                 </a>
               </div>
@@ -574,7 +566,7 @@ export function PivotAssistantSetupWizardCard(props: PivotAssistantSetupWizardCa
                 data-testid="wizard-google-next"
                 onClick={() => setOauthStep(3)}
               >
-                <T>已启用 API，下一步</T>
+                <T>APIs enabled, continue</T>
                 <ArrowRightIcon className="size-3" />
               </Button>
             </div>
@@ -583,10 +575,7 @@ export function PivotAssistantSetupWizardCard(props: PivotAssistantSetupWizardCa
           {oauthStep === 3 ? (
             <div className="space-y-2.5 text-2xs">
               <p className="text-muted-foreground">
-                <T>
-                  先在同意屏幕把自己的 Gmail 加为测试用户，再创建「Web 应用」OAuth 客户端
-                  ID，并把下面回调地址填入重定向 URI：
-                </T>
+                <T>Add your Gmail address as a test user on the consent screen. Create a web application OAuth client and add the callback below as a redirect URI.</T>
               </p>
               <div className="flex flex-wrap gap-3">
                 <a
@@ -595,7 +584,7 @@ export function PivotAssistantSetupWizardCard(props: PivotAssistantSetupWizardCa
                   rel="noreferrer"
                   className="inline-flex items-center gap-1 font-medium text-pivot-accent hover:underline"
                 >
-                  <T>打开 OAuth 同意屏幕</T>
+                  <T>Open consent screen</T>
                   <ExternalLinkIcon className="size-3" />
                 </a>
                 <a
@@ -604,7 +593,7 @@ export function PivotAssistantSetupWizardCard(props: PivotAssistantSetupWizardCa
                   rel="noreferrer"
                   className="inline-flex items-center gap-1 font-medium text-pivot-accent hover:underline"
                 >
-                  <T>创建 OAuth 客户端 ID</T>
+                  <T>Create OAuth client ID</T>
                   <ExternalLinkIcon className="size-3" />
                 </a>
               </div>
@@ -612,7 +601,7 @@ export function PivotAssistantSetupWizardCard(props: PivotAssistantSetupWizardCa
                 <code className="truncate font-mono text-foreground">{redirectUri}</code>
                 <Button type="button" size="xs" variant="outline" onClick={handleCopyRedirectUri}>
                   <CopyIcon className="size-3" />
-                  {copiedUri ? <T>已复制</T> : <T>复制回调地址</T>}
+                  {copiedUri ? <T>Copied</T> : <T>Copy callback URL</T>}
                 </Button>
               </div>
               <Button
@@ -621,7 +610,7 @@ export function PivotAssistantSetupWizardCard(props: PivotAssistantSetupWizardCa
                 data-testid="wizard-google-next"
                 onClick={() => setOauthStep(4)}
               >
-                <T>已拿到凭证，下一步去授权</T>
+                <T>Continue to authorization</T>
                 <ArrowRightIcon className="size-3" />
               </Button>
             </div>
@@ -641,8 +630,8 @@ export function PivotAssistantSetupWizardCard(props: PivotAssistantSetupWizardCa
                   }}
                   placeholder={
                     google?.clientIdMasked
-                      ? gt`已保存：${{ id: google.clientIdMasked }}`
-                      : gt`粘贴 Client ID (xxxxx.apps.googleusercontent.com)`
+                      ? gt`Saved · ${{ id: google.clientIdMasked }}`
+                      : gt`Paste client ID (xxxxx.apps.googleusercontent.com)`
                   }
                 />
                 <Input
@@ -656,8 +645,8 @@ export function PivotAssistantSetupWizardCard(props: PivotAssistantSetupWizardCa
                   }}
                   placeholder={
                     google?.hasClientSecret
-                      ? gt`已安全保存 Client Secret`
-                      : gt`粘贴 Client Secret (GOCSPX-...)`
+                      ? gt`Client secret saved`
+                      : gt`Paste client secret (GOCSPX-...)`
                   }
                 />
               </div>
@@ -671,14 +660,14 @@ export function PivotAssistantSetupWizardCard(props: PivotAssistantSetupWizardCa
                   onClick={handleGoogleOAuthClick}
                 >
                   <PlugZapIcon className="size-3" />
-                  <T>保存并弹出 Google 登录授权</T>
+                  <T>Save and sign in to Google</T>
                 </Button>
                 <button
                   type="button"
                   onClick={() => setTokenModeOpen((v) => !v)}
                   className="cursor-pointer font-medium text-pivot-accent hover:underline"
                 >
-                  <T>不想创建凭证？用 30 秒临时 Token 接入</T>
+                  <T>Try a temporary token without creating credentials</T>
                 </button>
               </div>
 
@@ -686,7 +675,7 @@ export function PivotAssistantSetupWizardCard(props: PivotAssistantSetupWizardCa
                 <div className="space-y-2 rounded-md border border-border/80 bg-background/70 p-2.5">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-muted-foreground">
                     <span>
-                      <T>在 OAuth Playground 勾选 Gmail/Calendar/Drive 并换取 ya29... 令牌：</T>
+                      <T>Select Gmail, Calendar or Drive in OAuth Playground and request a ya29 token.</T>
                     </span>
                     <a
                       href="https://developers.google.com/oauthplayground/"
@@ -694,7 +683,7 @@ export function PivotAssistantSetupWizardCard(props: PivotAssistantSetupWizardCa
                       rel="noreferrer"
                       className="inline-flex items-center gap-1 font-medium text-pivot-accent hover:underline"
                     >
-                      <T>打开 Playground</T>
+                      <T>Open Playground</T>
                       <ExternalLinkIcon className="size-3" />
                     </a>
                   </div>
@@ -708,7 +697,7 @@ export function PivotAssistantSetupWizardCard(props: PivotAssistantSetupWizardCa
                         setTokenDraft(e.target.value);
                         if (inlineHint) setInlineHint(null);
                       }}
-                      placeholder={gt`粘贴 Access Token (ya29....)`}
+                      placeholder={gt`Paste access token (ya29...)`}
                       className="min-w-48 flex-1"
                     />
                     <Button
@@ -717,7 +706,7 @@ export function PivotAssistantSetupWizardCard(props: PivotAssistantSetupWizardCa
                       disabled={props.isBusy}
                       onClick={handleTokenConnectClick}
                     >
-                      <T>验证并连接</T>
+                      <T>Verify and connect</T>
                     </Button>
                   </div>
                 </div>
@@ -740,7 +729,7 @@ export function PivotAssistantSetupWizardCard(props: PivotAssistantSetupWizardCa
       {props.setup.usageExamples && props.setup.usageExamples.length > 0 ? (
         <div data-testid="assistant-connector-usage-examples" className="space-y-1.5">
           <div className="text-2xs font-semibold text-foreground">
-            <T>连好后这样对我说即可使用（点击直接填入输入框）：</T>
+            <T>Once connected, select an example to fill the composer.</T>
           </div>
           <div className="flex flex-wrap gap-1.5">
             {props.setup.usageExamples.map((example) => (
@@ -765,7 +754,7 @@ export function PivotAssistantSetupWizardCard(props: PivotAssistantSetupWizardCa
           data-testid="assistant-connector-setup-cta"
           onClick={props.onOpenConnectorsTab}
         >
-          <T>在连接器中心查看所有设置</T>
+          <T>View connector settings</T>
           <ArrowRightIcon className="size-3" />
         </Button>
       </div>

@@ -45,7 +45,7 @@ function fallbackTitleFromIteration(iter: PivotDevlogIteration): string {
   if (clause.length >= 4) {
     return compactText(clause, 22);
   }
-  return compactText(changeClause || cleaned || "需求调整", 22);
+  return compactText(changeClause || cleaned || "—", 22);
 }
 
 function fallbackSummaryFromIteration(iter: PivotDevlogIteration): string {

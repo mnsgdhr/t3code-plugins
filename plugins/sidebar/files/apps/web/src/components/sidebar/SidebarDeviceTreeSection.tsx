@@ -151,7 +151,7 @@ export function SidebarDeviceTreeSection({
                               className="relative list-none before:pointer-events-none before:absolute before:inset-y-0 before:left-2.5 before:w-px before:bg-sidebar-border/45 after:pointer-events-none after:absolute after:inset-y-0 after:left-5.5 after:w-px after:bg-sidebar-border/35"
                             >
                               <div className="py-0.5 pe-2 ps-11 text-3xs font-medium text-sidebar-muted-foreground/70">
-                                <T>外部会话 / 已收尾</T>
+                                <T>External or completed sessions</T>
                               </div>
                             </li>
                           )}
@@ -178,8 +178,8 @@ export function SidebarDeviceTreeSection({
                                 )}
                               />
                               {projectNode.canShowLessSettled
-                                ? gt`收起历史`
-                                : gt`展开更多 ${{ count: projectNode.hiddenSettledCount }} 条历史`}
+                                ? gt`Hide history`
+                                : gt`Show ${{ count: projectNode.hiddenSettledCount }} more`}
                             </button>
                           </li>
                         )}

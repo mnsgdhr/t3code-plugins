@@ -18,7 +18,7 @@ import type {
   PivotMemoryTier,
   ServerProvider,
 } from "@t3tools/contracts";
-import { T, useGT, Var } from "gt-react";
+import { T, useGT, Var, msg, useMessages } from "gt-react";
 import {
   AlertTriangleIcon,
   ArrowUpDownIcon,
@@ -49,27 +49,27 @@ import { Switch } from "../ui/switch";
 import { MemoryDetailDrawer } from "./MemoryDetailDrawer";
 
 const CATEGORY_LABELS: Record<PivotMemoryCategory, string> = {
-  fact: "项目知识与实现",
-  pitfall: "踩坑与排错",
-  decision: "架构决策",
-  constraint: "硬性红线",
-  preference: "个人偏好",
+  fact: msg("Project knowledge"),
+  pitfall: msg("Troubleshooting"),
+  decision: msg("Architecture decision"),
+  constraint: msg("Constraint"),
+  preference: msg("Preference"),
 };
 
 const SOURCE_AGENT_LABELS: Record<PivotMemorySourceAgent, string> = {
-  pivot: "Pivot 原生",
+  pivot: msg("Pivot"),
   codex: "Codex",
   claude: "Claude",
   antigravity: "Antigravity",
-  project_file: "仓库规则",
+  project_file: msg("Project rules"),
 };
 
 const CURATOR_ACTION_LABELS: Record<PivotCuratorDecisionAction, string> = {
-  adopt: "自动采纳",
-  merge: "融合更新",
-  promote_skill: "升格技能",
-  reject: "已驳回",
-  defer: "暂留待审",
+  adopt: msg("Accepted"),
+  merge: msg("Merged"),
+  promote_skill: msg("Promoted"),
+  reject: msg("Rejected"),
+  defer: msg("Pending"),
 };
 
 type CategoryFilterMode = "all" | "fact" | "pitfall" | "rules" | "preference" | "pending";
@@ -89,6 +89,7 @@ function NewMemoryEditorCard({
   readonly onCancel: () => void;
 }) {
   const gt = useGT();
+  const resolve = useMessages();
   const [category, setCategory] = useState<PivotMemoryCategory>("fact");
   const [tier, setTier] = useState<PivotMemoryTier>(projectId ? "L3_episodic" : "L1_global");
   const [title, setTitle] = useState("");
@@ -108,7 +109,7 @@ function NewMemoryEditorCard({
     >
       <div className="flex items-center justify-between gap-2">
         <div className="text-sm font-semibold text-foreground">
-          <T>新建记忆文档（同步写入本地 .md 归档与检索库）</T>
+          <T>New memory (saved in Markdown and the local index)</T>
         </div>
         <Button type="button" size="icon-xs" variant="ghost" onClick={onCancel}>
           <XIcon className="size-3.5" />
@@ -118,10 +119,10 @@ function NewMemoryEditorCard({
       <div className="mt-3 grid gap-3 sm:grid-cols-3">
         <div>
           <label className="block text-2xs font-medium text-muted-foreground">
-            <T>记忆类型</T>
+            <T>Memory type</T>
           </label>
           <select
-            aria-label={gt`记忆类型`}
+            aria-label={gt`Memory type`}
             value={category}
             onChange={(event) => {
               const nextCat = event.target.value as PivotMemoryCategory;
@@ -136,7 +137,7 @@ function NewMemoryEditorCard({
           >
             {(Object.keys(CATEGORY_LABELS) as Array<PivotMemoryCategory>).map((cat) => (
               <option key={cat} value={cat}>
-                {CATEGORY_LABELS[cat]}
+                {resolve(CATEGORY_LABELS[cat])}
               </option>
             ))}
           </select>
@@ -144,19 +145,19 @@ function NewMemoryEditorCard({
 
         <div>
           <label className="block text-2xs font-medium text-muted-foreground">
-            <T>分发策略</T>
+            <T>Context policy</T>
           </label>
           <select
-            aria-label={gt`分发策略`}
+            aria-label={gt`Context policy`}
             value={tier}
             onChange={(event) => setTier(event.target.value as PivotMemoryTier)}
             className="mt-1 h-8 w-full rounded-lg border border-border bg-background px-2 text-xs text-foreground outline-none focus:border-pivot-accent"
           >
-            <option value="L3_episodic">{gt`按需语义召回（省 Token，适合具体知识/踩坑）`}</option>
+            <option value="L3_episodic">{gt`Recall on demand for specific facts and troubleshooting`}</option>
             {projectId ? (
-              <option value="L2_project">{gt`当前项目对话常驻（适合项目核心架构/红线）`}</option>
+              <option value="L2_project">{gt`Include in this project for architecture and constraints`}</option>
             ) : null}
-            <option value="L1_global">{gt`全局全项目常驻（适合个人偏好/全局红线）`}</option>
+            <option value="L1_global">{gt`Include in every project for preferences and shared rules`}</option>
           </select>
         </div>
 
@@ -164,7 +165,7 @@ function NewMemoryEditorCard({
           <label className="inline-flex cursor-pointer items-center gap-2 text-xs">
             <Switch checked={pinned} onCheckedChange={setPinned} />
             <span>
-              <T>置顶高优注入</T>
+              <T>Pin as high priority</T>
             </span>
           </label>
         </div>
@@ -173,25 +174,25 @@ function NewMemoryEditorCard({
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
         <div>
           <label className="block text-2xs font-medium text-muted-foreground">
-            <T>记忆标题</T>
+            <T>Memory title</T>
           </label>
           <input
             type="text"
             value={title}
             onChange={(event) => setTitle(event.target.value)}
-            placeholder={gt`如：GPTokens Stripe 钱包动态支付方式修复`}
+            placeholder={gt`Example · Fix payment options at checkout`}
             className="mt-1 h-8 w-full rounded-lg border border-border bg-background px-2.5 text-xs text-foreground outline-none focus:border-pivot-accent"
           />
         </div>
         <div>
           <label className="block text-2xs font-medium text-muted-foreground">
-            <T>所属项目（可选）</T>
+            <T>Project (optional)</T>
           </label>
           <input
             type="text"
             value={customProjectName}
             onChange={(event) => setCustomProjectName(event.target.value)}
-            placeholder={gt`如 demoportal、newssite、pivot`}
+            placeholder={gt`Example · Atlas, Storefront`}
             className="mt-1 h-8 w-full rounded-lg border border-border bg-background px-2.5 text-xs text-foreground outline-none focus:border-pivot-accent"
           />
         </div>
@@ -200,25 +201,25 @@ function NewMemoryEditorCard({
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
         <div>
           <label className="block text-2xs font-medium text-muted-foreground">
-            <T>一句话摘要（留空则自动提炼）</T>
+            <T>One-line summary (leave blank to generate)</T>
           </label>
           <input
             type="text"
             value={summary}
             onChange={(event) => setSummary(event.target.value)}
-            placeholder={gt`简述这条记忆记录的核心结论`}
+            placeholder={gt`Summarize what you learned`}
             className="mt-1 h-8 w-full rounded-lg border border-border bg-background px-2.5 text-xs text-foreground outline-none focus:border-pivot-accent"
           />
         </div>
         <div>
           <label className="block text-2xs font-medium text-muted-foreground">
-            <T>标签（英文逗号分隔，留空自动生成）</T>
+            <T>Tags (comma-separated, optional)</T>
           </label>
           <input
             type="text"
             value={tagsRaw}
             onChange={(event) => setTagsRaw(event.target.value)}
-            placeholder={gt`如 支付与计费, Stripe, 排错复盘`}
+            placeholder={gt`Example · Payments, Stripe, Debugging`}
             className="mt-1 h-8 w-full rounded-lg border border-border bg-background px-2.5 text-xs text-foreground outline-none focus:border-pivot-accent"
           />
         </div>
@@ -226,20 +227,20 @@ function NewMemoryEditorCard({
 
       <div className="mt-3">
         <label className="block text-2xs font-medium text-muted-foreground">
-          <T>详细记录（支持完整 Markdown，记录背景、根因、做法与验证结论）</T>
+          <T>Notes in Markdown with context, cause, approach and verification</T>
         </label>
         <textarea
           rows={5}
           value={content}
           onChange={(event) => setContent(event.target.value)}
-          placeholder={gt`填写详细技术上下文、实现方案、踩坑原因与排查结论…`}
+          placeholder={gt`Describe the context, implementation, pitfalls and findings…`}
           className="mt-1 w-full rounded-xl border border-border bg-background p-2.5 font-mono text-xs leading-relaxed text-foreground outline-none focus:border-pivot-accent"
         />
       </div>
 
       <div className="mt-3 flex items-center justify-end gap-2">
         <Button type="button" size="xs" variant="ghost" onClick={onCancel}>
-          <T>取消</T>
+          <T>Cancel</T>
         </Button>
         <Button
           type="button"
@@ -267,7 +268,7 @@ function NewMemoryEditorCard({
           }
         >
           <SaveIcon className="size-3" />
-          <T>保存为记忆文档</T>
+          <T>Save memory</T>
         </Button>
       </div>
     </div>
@@ -331,6 +332,7 @@ export function MemoryCenterTab({
   readonly onJumpToSkillsTab: () => void;
 }) {
   const gt = useGT();
+  const resolve = useMessages();
   const [categoryFilter, setCategoryFilter] = useState<CategoryFilterMode>("all");
   const [scopeFilter, setScopeFilter] = useState<ScopeFilterMode>("all");
   const [selectedTag, setSelectedTag] = useState<string | null>(null);
@@ -462,44 +464,44 @@ export function MemoryCenterTab({
       <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-2xl border border-border/80 bg-card/85 px-4 py-3">
           <div className="text-3xs font-medium text-muted-foreground">
-            <T>记忆文档总数（MD + SQLite）</T>
+            <T>Memories (Markdown + SQLite)</T>
           </div>
           <div className="mt-1 text-xl font-semibold text-foreground tabular-nums">
             {memories.length}
           </div>
           <div className="mt-0.5 text-3xs text-muted-foreground">
-            <T>按日期归档在 ~/.t3/memories</T>
+            <T>Archived by date in ~/.t3/memories</T>
           </div>
         </div>
         <div className="rounded-2xl border border-border/80 bg-card/85 px-4 py-3">
           <div className="text-3xs font-medium text-muted-foreground">
-            <T>项目知识与实现细节</T>
+            <T>Project knowledge</T>
           </div>
           <div className="mt-1 text-xl font-semibold text-foreground tabular-nums">{factCount}</div>
           <div className="mt-0.5 text-3xs text-muted-foreground">
-            <T>随时回溯过往项目是怎么做的</T>
+            <T>Review how past projects solved similar problems</T>
           </div>
         </div>
         <div className="rounded-2xl border border-border/80 bg-card/85 px-4 py-3">
           <div className="text-3xs font-medium text-muted-foreground">
-            <T>踩坑排查与经验教训</T>
+            <T>Troubleshooting and lessons</T>
           </div>
           <div className="mt-1 text-xl font-semibold text-foreground tabular-nums">
             {pitfallCount}
           </div>
           <div className="mt-0.5 text-3xs text-muted-foreground">
-            <T>沉淀根因分析，避免不同 Agent 重复踩坑</T>
+            <T>Share root causes so other agents can avoid the same mistakes</T>
           </div>
         </div>
         <div className="rounded-2xl border border-border/80 bg-card/85 px-4 py-3">
           <div className="text-3xs font-medium text-muted-foreground">
-            <T>已升格 Skill / 待审阅草稿</T>
+            <T>Skills created / drafts pending</T>
           </div>
           <div className="mt-1 text-xl font-semibold text-foreground tabular-nums">
             {promotedCount} / {pendingCount}
           </div>
           <div className="mt-0.5 text-3xs text-muted-foreground">
-            <T>把反复用到的经验直接固化成 Skill</T>
+            <T>Turn repeatable fixes into skills</T>
           </div>
         </div>
       </div>
@@ -513,7 +515,7 @@ export function MemoryCenterTab({
           <div className="min-w-0 flex-1 space-y-1">
             <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-foreground">
               <BotIcon className="size-4 text-pivot-accent" />
-              <T>专属经验提炼审阅官 Agent（全自动评估与采纳）</T>
+              <T>Memory curator</T>
               {curatorConfig ? (
                 <span className="rounded-full border border-pivot-accent/40 bg-pivot-accent/12 px-2 py-0.5 text-3xs font-medium text-pivot-accent">
                   {curatorConfig.resolvedAgentLabel}
@@ -521,16 +523,13 @@ export function MemoryCenterTab({
               ) : null}
             </div>
             <p className="text-2xs text-muted-foreground">
-              <T>
-                默认优先选用你智能路由中配置的高性价比主力模型（额度耗尽自动切换备用），对照你全部现有
-                Skill 与历史记忆评估每条新经验的去留、融合或升格，直接自动采纳生效。
-              </T>
+              <T>The curator compares new notes with existing skills and memories. It can accept, merge or promote them using a routing model and its backup.</T>
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
             <select
-              aria-label={gt`选择经验提炼审阅官 Agent`}
+              aria-label={gt`Choose a curator`}
               data-testid="pivot-curator-model-select"
               value={selectedCuratorModelValue}
               disabled={isBusy}
@@ -555,7 +554,7 @@ export function MemoryCenterTab({
               }}
               className="h-8 max-w-60 rounded-lg border border-border bg-background px-2 text-xs text-foreground outline-none focus:border-pivot-accent"
             >
-              <option value="auto_strongest">{gt`跟随智能路由优选模型（推荐）`}</option>
+              <option value="auto_strongest">{gt`Recommended routing model`}</option>
               {readyModelOptions.map((opt) => (
                 <option key={opt.value} value={opt.value}>
                   {opt.label}
@@ -572,7 +571,7 @@ export function MemoryCenterTab({
               onClick={onRunCurator}
             >
               <BotIcon className="size-3" />
-              <T>召唤审阅官自动评估</T>
+              <T>Run review</T>
             </Button>
           </div>
         </div>
@@ -585,7 +584,7 @@ export function MemoryCenterTab({
               onCheckedChange={(checked) => onUpdateCuratorConfig({ autoCurateEnabled: checked })}
             />
             <span className="text-foreground/90">
-              <T>对话完成后自动提炼并自动裁决入库</T>
+              <T>Automatically extract and review notes after a conversation</T>
             </span>
           </label>
 
@@ -596,7 +595,7 @@ export function MemoryCenterTab({
               onCheckedChange={(checked) => onUpdateCuratorConfig({ autoPromoteSkills: checked })}
             />
             <span className="text-foreground/90">
-              <T>高价值重复流程自动升格为 Skill</T>
+              <T>Turn recurring workflows into skills automatically</T>
             </span>
           </label>
         </div>
@@ -619,7 +618,7 @@ export function MemoryCenterTab({
                   <div className="flex flex-wrap items-center justify-between gap-2 text-2xs">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="font-semibold text-foreground">
-                        <T>最近自动评估裁决记录</T>
+                        <T>Recent reviews</T>
                       </span>
                       <span
                         className={cn(
@@ -636,19 +635,11 @@ export function MemoryCenterTab({
                       </span>
                     </div>
                     <div className="text-3xs text-muted-foreground tabular-nums">
-                      <T>
-                        评估 <Var>{latestCuratorRun.analyzedCount}</Var> · 自动采纳{" "}
-                        <Var>{latestCuratorRun.adoptedCount}</Var> · 融合{" "}
-                        <Var>{latestCuratorRun.mergedCount}</Var> · 升格 Skill{" "}
-                        <Var>{latestCuratorRun.promotedSkillCount}</Var> · 驳回{" "}
-                        <Var>{latestCuratorRun.rejectedCount}</Var>
-                      </T>
+                      <T>Reviewed <Var>{latestCuratorRun.analyzedCount}</Var> · Accepted{" "} <Var>{latestCuratorRun.adoptedCount}</Var> · Merged{" "} <Var>{latestCuratorRun.mergedCount}</Var> · Skills{" "} <Var>{latestCuratorRun.promotedSkillCount}</Var> · Rejected{" "} <Var>{latestCuratorRun.rejectedCount}</Var></T>
                       {deferredCount > 0 ? (
                         <>
                           {" · "}
-                          <T>
-                            暂留待审 <Var>{deferredCount}</Var>
-                          </T>
+                          <T>Pending <Var>{deferredCount}</Var></T>
                         </>
                       ) : null}
                     </div>
@@ -661,9 +652,7 @@ export function MemoryCenterTab({
                     >
                       <AlertTriangleIcon className="mt-0.5 size-3.5 shrink-0" />
                       <span>
-                        <T>
-                          当前记录触发了「降级保守规则评估」：大模型未成功返回合法裁决，因此新经验已暂留待审、未自动入库，待大模型恢复后将自动重审。
-                        </T>
+                        <T>The model returned no valid decision. New notes are awaiting review and will be retried when the model is available.</T>
                       </span>
                     </div>
                   ) : null}
@@ -697,7 +686,7 @@ export function MemoryCenterTab({
                                         : "bg-muted text-muted-foreground",
                               )}
                             >
-                              {CURATOR_ACTION_LABELS[dec.action]}
+                              {resolve(CURATOR_ACTION_LABELS[dec.action])}
                             </span>
                             <span className="font-medium text-foreground">{dec.title}</span>
                             {dec.skillName ? (
@@ -719,11 +708,9 @@ export function MemoryCenterTab({
                           className="cursor-pointer text-3xs font-medium text-pivot-accent hover:underline"
                         >
                           {expandedCuratorRunId === latestCuratorRun.runId ? (
-                            <T>收起完整裁决明细</T>
+                            <T>Hide decisions</T>
                           ) : (
-                            <T>
-                              展开全部 <Var>{latestCuratorRun.decisions.length}</Var> 条裁决明细
-                            </T>
+                            <T>Show all <Var>{latestCuratorRun.decisions.length}</Var> decisions</T>
                           )}
                         </button>
                       ) : null}
@@ -744,10 +731,7 @@ export function MemoryCenterTab({
           <div className="min-w-0 flex-1 space-y-1">
             <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-foreground">
               <DownloadIcon className="size-3.5 text-pivot-accent" />
-              <T>
-                检测到本机外部 Agent 仍有 <Var>{externalScan.availableCount}</Var>{" "}
-                份未接管的历史记忆文档
-              </T>
+              <T>Unimported memories on this device · <Var>{externalScan.availableCount}</Var>{" "}</T>
             </div>
             <div className="flex flex-wrap gap-1.5 text-3xs text-muted-foreground">
               {externalScan.sources.map((src) => (
@@ -770,7 +754,7 @@ export function MemoryCenterTab({
             onClick={onImportExternalMemories}
           >
             <DownloadIcon className="size-3" />
-            <T>一键接管导入全部记忆</T>
+            <T>Import all memories</T>
           </Button>
         </div>
       ) : null}
@@ -781,11 +765,7 @@ export function MemoryCenterTab({
           data-testid="pivot-memory-import-result"
           className="rounded-xl border border-success/35 bg-success/10 px-3.5 py-2 text-xs text-success-foreground"
         >
-          <T>
-            已完成外部记忆接管（引擎：<Var>{lastImportResult.engineUsed}</Var>）：新导入{" "}
-            <Var>{lastImportResult.importedCount}</Var> 份带日期 MD 记忆文档，去重跳过{" "}
-            <Var>{lastImportResult.skippedCount}</Var> 份。
-          </T>
+          <T>Import complete (<Var>{lastImportResult.engineUsed}</Var>) · Added{" "} <Var>{lastImportResult.importedCount}</Var> · Duplicates skipped{" "} <Var>{lastImportResult.skippedCount}</Var></T>
         </div>
       ) : null}
 
@@ -795,20 +775,14 @@ export function MemoryCenterTab({
           className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-success/35 bg-success/10 px-3.5 py-2 text-xs text-success-foreground"
         >
           <span>
-            <T>
-              已将记忆文档成功升格为统一技能{" "}
-              <span className="font-mono font-semibold">
-                <Var>{`$${lastPromotedResult.skill.name}`}</Var>
-              </span>
-              ，现在可在对话中通过 $ 直接唤起或自动匹配！
-            </T>
+            <T>Created skill{" "} <span className="font-mono font-semibold"> <Var>{`$${lastPromotedResult.skill.name}`}</Var> </span>. Call it with $ or let the agent match it automatically.</T>
           </span>
           <button
             type="button"
             onClick={onJumpToSkillsTab}
             className="cursor-pointer font-semibold underline-offset-2 hover:underline"
           >
-            <T>前往统一技能库</T>
+            <T>Go to skills</T>
           </button>
         </div>
       ) : null}
@@ -818,11 +792,7 @@ export function MemoryCenterTab({
           data-testid="pivot-memory-extract-result"
           className="rounded-xl border border-info/35 bg-info/10 px-3.5 py-2 text-xs text-info-foreground"
         >
-          <T>
-            项目对话提炼完成（引擎：<Var>{lastExtractResult.engineUsed}</Var>）：新增{" "}
-            <Var>{lastExtractResult.addedCount}</Var> 条，更新合并{" "}
-            <Var>{lastExtractResult.updatedCount}</Var> 条。
-          </T>
+          <T>Project extraction complete (<Var>{lastExtractResult.engineUsed}</Var>) · New{" "} <Var>{lastExtractResult.addedCount}</Var> · Merged{" "} <Var>{lastExtractResult.updatedCount}</Var></T>
         </div>
       ) : null}
 
@@ -835,19 +805,16 @@ export function MemoryCenterTab({
           <div>
             <div className="flex items-center gap-2 text-xs font-semibold text-foreground">
               <CompassIcon className="size-3.5 text-pivot-accent" />
-              <T>跨项目快速回忆 & Agent 按需分发预览</T>
+              <T>Recall and context preview</T>
             </div>
             <p className="mt-0.5 text-2xs text-muted-foreground">
-              <T>
-                输入你想查的历史项目/某功能当年怎么做的，或模拟发给 Agent
-                的任务描述，实时预览命中的记忆文档、开发日志、Skill 与 Token 占用。
-              </T>
+              <T>Search past work or enter a sample task to see matching memories, timeline entries, skills and estimated token usage.</T>
             </p>
           </div>
           <label className="inline-flex cursor-pointer items-center gap-1.5 text-2xs text-muted-foreground">
             <Switch checked={recallAllProjects} onCheckedChange={setRecallAllProjects} />
             <span>
-              <T>跨全部历史项目检索</T>
+              <T>All projects</T>
             </span>
           </label>
         </div>
@@ -866,7 +833,7 @@ export function MemoryCenterTab({
               data-testid="pivot-memory-recall-input"
               value={recallQuery}
               onChange={(event) => setRecallQuery(event.target.value)}
-              placeholder={gt`如：以前 demoportal 支付宝结账怎么修的？或 TradingView 渐变线坑`}
+              placeholder={gt`How did we prevent duplicate payments?`}
               className="h-8 w-full rounded-lg border border-border bg-background pr-2.5 pl-8 text-xs text-foreground outline-none focus:border-pivot-accent"
             />
           </div>
@@ -878,7 +845,7 @@ export function MemoryCenterTab({
             disabled={isBusy || recallQuery.trim().length === 0}
           >
             <EyeIcon className="size-3" />
-            <T>回忆并预览分发</T>
+            <T>Preview recall</T>
           </Button>
         </form>
 
@@ -889,7 +856,7 @@ export function MemoryCenterTab({
           >
             <div className="rounded-xl border border-pivot-accent/35 bg-pivot-accent/8 px-3 py-2 text-xs text-foreground">
               <span className="font-semibold text-pivot-accent">
-                <T>智能回忆结论：</T>
+                <T>Recall summary</T>
               </span>
               {recallPreviewResult.recallSummary}
             </div>
@@ -899,24 +866,21 @@ export function MemoryCenterTab({
               <div className="space-y-2 rounded-xl border border-border/80 bg-background/70 p-3">
                 <div className="flex items-center justify-between text-2xs font-semibold text-foreground">
                   <span>
-                    <T>
-                      命中的记忆文档 (<Var>{recallPreviewResult.hits.length}</Var>)
-                      <Var>
+                    <T>Matching notes (<Var>{recallPreviewResult.hits.length}</Var>) <Var>
                         {recallPreviewResult.devlogHits.length > 0
-                          ? ` · 开发日志 (${recallPreviewResult.devlogHits.length})`
+                          ? gt` · Timeline (${{ count: recallPreviewResult.devlogHits.length }})`
                           : ""}
-                      </Var>
-                    </T>
+                      </Var></T>
                   </span>
                   <span className="text-3xs font-normal text-muted-foreground">
-                    {gt`点击任意条目展开全文`}
+                    {gt`Select a result to read it`}
                   </span>
                 </div>
 
                 {recallPreviewResult.hits.length === 0 &&
                 recallPreviewResult.devlogHits.length === 0 ? (
                   <div className="py-4 text-center text-2xs text-muted-foreground">
-                    <T>暂无直接匹配的记忆文档或开发日志，可先导入外部记忆后再试。</T>
+                    <T>No matching memories or timeline entries. Try importing external memories.</T>
                   </div>
                 ) : (
                   <div className="max-h-64 space-y-1.5 overflow-y-auto scrollbar-gutter-both pr-1">
@@ -938,10 +902,10 @@ export function MemoryCenterTab({
                               )}
                             >
                               {hit.injectionMode === "always_global"
-                                ? gt`全局常驻`
+                                ? gt`Always included`
                                 : hit.injectionMode === "always_project"
-                                  ? gt`项目常驻`
-                                  : gt`按需召回`}
+                                  ? gt`Project context`
+                                  : gt`On demand`}
                             </span>
                             <span className="text-muted-foreground">
                               {hit.memory.recordedAt.slice(0, 10)}
@@ -972,7 +936,7 @@ export function MemoryCenterTab({
                       >
                         <div className="flex items-center gap-1.5 text-3xs text-muted-foreground">
                           <span className="rounded-full bg-muted px-1.5 py-0.5 font-medium text-foreground/80">
-                            <T>开发日志</T>
+                            <T>Timeline</T>
                           </span>
                           <span>{dl.date.slice(0, 10)}</span>
                           <span className="font-mono">{dl.projectName}</span>
@@ -996,7 +960,7 @@ export function MemoryCenterTab({
                 <div className="flex items-center justify-between text-2xs font-semibold text-foreground">
                   <span className="inline-flex items-center gap-1.5">
                     <LayersIcon className="size-3.5 text-pivot-accent" />
-                    <T>实际注入 Agent 上下文与 Token 预算</T>
+                    <T>Context and token budget</T>
                   </span>
                   <span className="font-mono text-3xs text-muted-foreground tabular-nums">
                     <T>
@@ -1017,14 +981,14 @@ export function MemoryCenterTab({
                 {recallPreviewResult.matchedSkills.length > 0 ? (
                   <div className="flex flex-wrap items-center gap-1.5 text-3xs">
                     <span className="text-muted-foreground">
-                      <T>联动命中 Skill：</T>
+                      <T>Matched skill</T>
                     </span>
                     {recallPreviewResult.matchedSkills.map((sk) => (
                       <span
                         key={`matched-skill:${sk.name}`}
                         className="rounded-md border border-pivot-accent/40 bg-pivot-accent/12 px-2 py-0.5 font-mono text-pivot-accent"
                       >
-                        ${sk.name} · {sk.matchMode === "explicit" ? gt`显式指定` : gt`自动匹配`}
+                        ${sk.name} · {sk.matchMode === "explicit" ? gt`Explicit` : gt`Automatic match`}
                       </span>
                     ))}
                   </div>
@@ -1032,14 +996,14 @@ export function MemoryCenterTab({
 
                 <div className="flex items-center justify-between pt-1 text-3xs text-muted-foreground">
                   <span>
-                    <T>真实下发给 Claude / Codex / Gemini 的前置报文：</T>
+                    <T>Context sent to Claude, Codex or Gemini</T>
                   </span>
                   <button
                     type="button"
                     onClick={() => setShowRawInjection((prev) => !prev)}
                     className="cursor-pointer font-medium text-pivot-accent hover:underline"
                   >
-                    {showRawInjection ? <T>收起原文</T> : <T>展开原文</T>}
+                    {showRawInjection ? <T>Hide text</T> : <T>Show text</T>}
                   </button>
                 </div>
 
@@ -1050,7 +1014,7 @@ export function MemoryCenterTab({
                   )}
                 >
                   {recallPreviewResult.renderedInjectionPreview ||
-                    gt`（本次无需要注入的记忆或技能）`}
+                    gt`No memories or skills to include`}
                 </pre>
               </div>
             </div>
@@ -1064,12 +1028,12 @@ export function MemoryCenterTab({
           <div className="inline-flex flex-wrap rounded-lg border border-border bg-background/70 p-0.5 text-xs">
             {(
               [
-                ["all", `全部 (${memories.length})`],
-                ["fact", `项目知识 (${factCount})`],
-                ["pitfall", `踩坑排错 (${pitfallCount})`],
-                ["rules", "决策与红线"],
-                ["preference", "个人偏好"],
-                ["pending", `待审阅 (${pendingCount})`],
+                ["all", gt`All (${{ count: memories.length }})`],
+                ["fact", gt`Facts (${{ count: factCount }})`],
+                ["pitfall", gt`Troubleshooting (${{ count: pitfallCount }})`],
+                ["rules", gt`Decisions & rules`],
+                ["preference", gt`Preferences`],
+                ["pending", gt`Pending (${{ count: pendingCount }})`],
               ] as ReadonlyArray<readonly [CategoryFilterMode, string]>
             ).map(([mode, label]) => (
               <button
@@ -1091,14 +1055,14 @@ export function MemoryCenterTab({
 
           <div className="flex flex-wrap items-center gap-2">
             <select
-              aria-label={gt`项目范围筛选`}
+              aria-label={gt`Filter by project`}
               value={scopeFilter}
               onChange={(e) => setScopeFilter(e.target.value as ScopeFilterMode)}
               className="h-8 rounded-lg border border-border bg-background px-2 text-xs text-foreground outline-none focus:border-pivot-accent"
             >
-              <option value="all">{gt`全部项目与通用`}</option>
-              {projectId ? <option value="current">{gt`仅当前项目`}</option> : null}
-              <option value="global">{gt`跨项目通用`}</option>
+              <option value="all">{gt`All projects and shared notes`}</option>
+              {projectId ? <option value="current">{gt`Current project`}</option> : null}
+              <option value="global">{gt`Shared across projects`}</option>
             </select>
 
             <Button
@@ -1108,7 +1072,7 @@ export function MemoryCenterTab({
               onClick={() => setSortBy((prev) => (prev === "date" ? "hits" : "date"))}
             >
               <ArrowUpDownIcon className="size-3" />
-              {sortBy === "date" ? <T>按日期最新</T> : <T>按命中最多</T>}
+              {sortBy === "date" ? <T>Newest first</T> : <T>Most used</T>}
             </Button>
 
             <div className="relative min-w-52">
@@ -1117,7 +1081,7 @@ export function MemoryCenterTab({
                 type="text"
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
-                placeholder={gt`搜索标题、摘要、正文或项目…`}
+                placeholder={gt`Search notes or projects…`}
                 className="h-8 w-full rounded-lg border border-border bg-background pr-2.5 pl-8 text-xs text-foreground outline-none focus:border-pivot-accent"
               />
             </div>
@@ -1135,7 +1099,7 @@ export function MemoryCenterTab({
               onClick={onImportExternalMemories}
             >
               <DownloadIcon className="size-3" />
-              <T>一键导入外部记忆</T>
+              <T>Import memories</T>
             </Button>
             <Button
               type="button"
@@ -1146,7 +1110,7 @@ export function MemoryCenterTab({
               onClick={onRunCurator}
             >
               <BotIcon className="size-3" />
-              <T>召唤审阅官自动评估</T>
+              <T>Run review</T>
             </Button>
             {projectId ? (
               <Button
@@ -1158,7 +1122,7 @@ export function MemoryCenterTab({
                 onClick={onExtractProject}
               >
                 <RefreshCwIcon className={cn("size-3", isBusy && "animate-spin")} />
-                <T>从当前对话抽取</T>
+                <T>Extract from chat</T>
               </Button>
             ) : null}
             {projectCwd ? (
@@ -1169,7 +1133,7 @@ export function MemoryCenterTab({
                 onClick={() => setShowRulesPanel((prev) => !prev)}
               >
                 <FileTextIcon className="size-3" />
-                <T>规则文件桥接 (AGENTS.md)</T>
+                <T>Project rules (AGENTS.md)</T>
               </Button>
             ) : null}
           </div>
@@ -1183,7 +1147,7 @@ export function MemoryCenterTab({
             onClick={() => setCreatingNew(true)}
           >
             <PlusIcon className="size-3" />
-            <T>新建记忆文档</T>
+            <T>New memory</T>
           </Button>
         </div>
       </div>
@@ -1201,7 +1165,7 @@ export function MemoryCenterTab({
                 : "border-border bg-card/70 text-muted-foreground hover:text-foreground",
             )}
           >
-            <T>全部标签</T>
+            <T>All tags</T>
           </button>
           {topTagPills.map(([tag, count]) => {
             const active = activeSelectedTag === tag;
@@ -1231,13 +1195,10 @@ export function MemoryCenterTab({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <div className="text-xs font-semibold text-foreground">
-                <T>项目静态规则文件视图（防止双脑冲突）</T>
+                <T>Project rule files</T>
               </div>
               <p className="text-2xs text-muted-foreground">
-                <T>
-                  可把仓库现有的 AGENTS.md / CLAUDE.md 导入统一记忆库，或将核心记忆回写到 AGENTS.md
-                  托管区块。
-                </T>
+                <T>Import AGENTS.md or CLAUDE.md into the memory library, or write selected notes to a managed block in AGENTS.md.</T>
               </p>
             </div>
             <div className="flex items-center gap-2">
@@ -1248,7 +1209,7 @@ export function MemoryCenterTab({
                 disabled={isBusy}
                 onClick={() => onSyncProjectRules("import_from_agents_md")}
               >
-                <T>从规则文件导入</T>
+                <T>Import rules</T>
               </Button>
               <Button
                 type="button"
@@ -1257,7 +1218,7 @@ export function MemoryCenterTab({
                 disabled={isBusy}
                 onClick={() => onSyncProjectRules("export_to_agents_md")}
               >
-                <T>回写 AGENTS.md</T>
+                <T>Write to AGENTS.md</T>
               </Button>
             </div>
           </div>
@@ -1271,13 +1232,13 @@ export function MemoryCenterTab({
                 <div className="flex items-center justify-between text-xs font-semibold">
                   <span>{file.filename}</span>
                   <span className="text-3xs text-muted-foreground">
-                    {file.exists ? <T>已存在</T> : <T>未创建</T>}
+                    {file.exists ? <T>Exists</T> : <T>Not created</T>}
                   </span>
                 </div>
                 <pre className="mt-2 max-h-36 overflow-auto whitespace-pre-wrap font-mono text-3xs leading-relaxed text-muted-foreground">
                   {file.exists && file.content.trim().length > 0
                     ? file.content.slice(0, 1200)
-                    : gt`（暂无内容）`}
+                    : gt`Empty`}
                 </pre>
               </div>
             ))}
@@ -1303,13 +1264,10 @@ export function MemoryCenterTab({
       {filtered.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-border bg-card/50 px-6 py-12 text-center">
           <div className="text-sm font-medium text-foreground">
-            <T>当前筛选下暂无记忆文档</T>
+            <T>No memories match these filters</T>
           </div>
           <p className="mt-1.5 text-xs text-muted-foreground">
-            <T>
-              你可以点击上方「一键导入外部记忆」接管 Codex / Claude / Antigravity
-              的历史文档记忆，或「新建记忆文档」。
-            </T>
+            <T>Import notes from Codex, Claude or Antigravity, or create a memory here.</T>
           </p>
         </div>
       ) : (
@@ -1340,7 +1298,7 @@ export function MemoryCenterTab({
                         {item.recordedAt.slice(0, 10)}
                       </span>
                       <span className="rounded-full border border-info/30 bg-info/10 px-2 py-0.5 font-medium text-info-foreground">
-                        {SOURCE_AGENT_LABELS[item.sourceAgent]}
+                        {resolve(SOURCE_AGENT_LABELS[item.sourceAgent])}
                       </span>
                       {item.projectName ? (
                         <span className="inline-flex items-center gap-1 rounded-full border border-border bg-background px-2 py-0.5 font-medium text-foreground/85">
@@ -1350,11 +1308,11 @@ export function MemoryCenterTab({
                       ) : (
                         <span className="inline-flex items-center gap-1 rounded-full border border-border bg-background px-2 py-0.5 text-muted-foreground">
                           <GlobeIcon className="size-2.5" />
-                          <T>通用</T>
+                          <T>Shared</T>
                         </span>
                       )}
                       <span className="rounded-full bg-muted px-2 py-0.5 font-medium text-muted-foreground">
-                        {CATEGORY_LABELS[item.category]}
+                        {resolve(CATEGORY_LABELS[item.category])}
                       </span>
                       {item.promotedSkillName ? (
                         <span className="rounded-full border border-success/40 bg-success/12 px-2 py-0.5 font-mono font-medium text-success-foreground">
@@ -1363,14 +1321,12 @@ export function MemoryCenterTab({
                       ) : null}
                       {isPending ? (
                         <span className="rounded-full border border-warning/45 bg-warning/15 px-2 py-0.5 font-semibold text-warning-foreground">
-                          <T>待审阅</T>
+                          <T>Pending review</T>
                         </span>
                       ) : null}
                       {item.hitCount > 0 ? (
                         <span className="text-muted-foreground tabular-nums">
-                          <T>
-                            命中 <Var>{item.hitCount}</Var> 次
-                          </T>
+                          <T>Uses <Var>{item.hitCount}</Var></T>
                         </span>
                       ) : null}
                     </div>
@@ -1421,7 +1377,7 @@ export function MemoryCenterTab({
                         onClick={() => onUpdateStatus(item.id, { status: "active" })}
                       >
                         <CheckIcon className="size-3" />
-                        <T>采纳</T>
+                        <T>Accept</T>
                       </Button>
                     ) : null}
                     <Button
@@ -1432,13 +1388,13 @@ export function MemoryCenterTab({
                       onClick={() => setSelectedMemoryId(item.id)}
                     >
                       <FileTextIcon className="size-3" />
-                      <T>详情</T>
+                      <T>Details</T>
                     </Button>
                     <Button
                       type="button"
                       size="icon-xs"
                       variant="ghost"
-                      aria-label={gt`升格为 Skill`}
+                      aria-label={gt`Create skill`}
                       disabled={isBusy}
                       onClick={() => onPromoteToSkill(item)}
                     >
@@ -1448,7 +1404,7 @@ export function MemoryCenterTab({
                       type="button"
                       size="icon-xs"
                       variant={item.pinned ? "secondary" : "ghost"}
-                      aria-label={gt`置顶记忆`}
+                      aria-label={gt`Pin memory`}
                       disabled={isBusy}
                       onClick={() => onUpdateStatus(item.id, { pinned: !item.pinned })}
                     >
@@ -1460,13 +1416,13 @@ export function MemoryCenterTab({
                       onCheckedChange={(checked) =>
                         onUpdateStatus(item.id, { status: checked ? "active" : "disabled" })
                       }
-                      aria-label={gt`启用记忆`}
+                      aria-label={gt`Enable memory`}
                     />
                     <Button
                       type="button"
                       size="icon-xs"
                       variant="ghost"
-                      aria-label={gt`删除记忆`}
+                      aria-label={gt`Delete memory`}
                       disabled={isBusy}
                       onClick={() => onDeleteMemory(item.id)}
                     >
