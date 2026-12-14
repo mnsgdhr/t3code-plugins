@@ -10,7 +10,7 @@
 
 **5 个精选插件**　[多 Agent 群聊](#group-chat) · [智能路由](#smart-router) · [结构化侧边栏](#sidebar) · [项目开发日志](#devlog) · [记忆与技能库](#memory) · [其余 9 个插件](#more)
 
-把下面这段话交给你的编程 Agent。只想装某一个功能，替换 `group-chat` 即可。
+把下面这段话交给你的编程 Agent，或[自己预览改动](#manual-install)。只想装某一个功能，替换 `group-chat` 即可。
 
 ```text
 请从 https://github.com/mnsgdhr/t3code-plugins 的 v0.1.6 版本只安装 group-chat。
@@ -147,6 +147,36 @@
 | [模型服务管理](plugins/provider-panel/README.zh-CN.md) · `provider-panel` | 在服务商列表内展开设置，已启用的实例排在前面。 |
 | [用量提醒](plugins/usage-alerts/README.zh-CN.md) · `usage-alerts` | 从用量异常提示直接进入对应账号的登录或设置页。 |
 | [会话占用恢复](plugins/session-recovery/README.zh-CN.md) · `session-recovery` | 在 Codex 占用错误处，从最近完成的运行分叉继续。 |
+
+<a id="manual-install"></a>
+
+## 预览并安装多 Agent 群聊
+
+准备 Git 和 Node.js 22 或更高版本，在空目录中运行以下命令。预览会列出 `group-chat` 将改动的文件，宿主源码保持原样。
+
+```sh
+git clone --branch v0.1.6 --depth 1 https://github.com/mnsgdhr/t3code-plugins.git
+git clone --branch v0.1.16 --depth 1 -c core.autocrlf=false -c core.longpaths=true https://github.com/pingdotgg/t3code.git host
+node t3code-plugins/kit.mjs plan host group-chat
+```
+
+核对文件清单后再继续。启动本地应用需要 [Vite+](https://viteplus.dev/) 和宿主项目指定的 Node 版本。
+
+```sh
+node t3code-plugins/kit.mjs install host group-chat
+node t3code-plugins/kit.mjs status host
+cd host
+vp i --frozen-lockfile
+vp run dev
+```
+
+打开终端给出的私密配对链接，进入会话，点击顶部的**群聊**。打开面板即可检查安装结果，发起讨论可能消耗模型额度。
+
+如需卸载，先停止开发服务，再在 `host` 目录运行以下命令。已有讨论数据会保留。
+
+```sh
+node ../t3code-plugins/kit.mjs remove . group-chat
+```
 
 ## 安装前须知
 

@@ -10,7 +10,7 @@
 
 **Featured plugins**　[Agent Council](#group-chat) · [Smart Router](#smart-router) · [Device Tree](#sidebar) · [Project Timeline](#devlog) · [Memory & Skills](#memory) · [9 more plugins](#more)
 
-Give this to your coding agent. Replace `group-chat` with any plugin ID to install just that feature.
+Give this to your coding agent or [preview the changes yourself](#manual-install). Replace `group-chat` with any plugin ID to install just that feature.
 
 ```text
 Install only group-chat from https://github.com/mnsgdhr/t3code-plugins at v0.1.6.
@@ -149,21 +149,35 @@ Filter by Payments and project knowledge, then switch to Deploy.
 | [Quota Alerts](plugins/usage-alerts/) · `usage-alerts` | Jump from a usage warning to the affected account’s sign-in or setup page. |
 | [Session Recovery](plugins/session-recovery/) · `session-recovery` | Fork from the last completed run directly from a Codex lock error. |
 
-## Try one, keep the rest out
+<a id="manual-install"></a>
 
-With Node, Git and [Vite+](https://viteplus.dev/) installed, run these commands from a new directory. The installer itself uses only Node built-ins and Git.
+## Preview and install Agent Council
+
+Start in an empty directory with Git and Node.js 22 or newer. The preview lists the files that `group-chat` would change. It leaves the host checkout untouched.
 
 ```sh
 git clone --branch v0.1.6 --depth 1 https://github.com/mnsgdhr/t3code-plugins.git
-git clone --branch v0.1.16 --depth 1 -c core.autocrlf=false https://github.com/pingdotgg/t3code.git host
-node t3code-plugins/kit.mjs plan host sidebar
-node t3code-plugins/kit.mjs install host sidebar
+git clone --branch v0.1.16 --depth 1 -c core.autocrlf=false -c core.longpaths=true https://github.com/pingdotgg/t3code.git host
+node t3code-plugins/kit.mjs plan host group-chat
+```
+
+Review the list before continuing. To install and start the local app, use [Vite+](https://viteplus.dev/) with the Node version pinned by the host.
+
+```sh
+node t3code-plugins/kit.mjs install host group-chat
+node t3code-plugins/kit.mjs status host
 cd host
 vp i --frozen-lockfile
 vp run dev
 ```
 
-Open the private pairing link printed in your terminal. Use the tree button above the thread list. Stop your dev process before removing the plugin with `node ../t3code-plugins/kit.mjs remove . sidebar` from the host directory.
+Open the private pairing link from your terminal. In a thread, look for **Group chat** in the header. You can check the panel without sending a request. Starting a discussion can use model quota.
+
+To remove the plugin, stop the dev server and run this from `host`. Existing discussion data stays on disk.
+
+```sh
+node ../t3code-plugins/kit.mjs remove . group-chat
+```
 
 These plugins modify the host source. They cannot be loaded into an installed desktop binary or the hosted web app. Some share code, account types and database migrations. See [installation, access and removal](INSTALL.md) before enabling history import, memory, connectors or desktop control.
 
