@@ -24,10 +24,21 @@
 
 > 请按 mnsgdhr/t3code-plugins v0.1.6 的 [安装说明](../../INSTALL.md#中文安装说明)，在独立的 T3 Code v0.1.16 源码副本里只安装 `memory`。展示改动和验证结果。保留现有账号、真实数据和系统权限。
 
+在插件仓库目录中运行预览。以下命令假设已按[安装说明](../../INSTALL.md#中文安装说明)准备好同级的 `host` 目录。
+
 ```sh
 node kit.mjs plan ../host memory
-node kit.mjs install ../host memory
-node kit.mjs remove ../host memory
 ```
 
-最后一行仅在卸载时执行。增删插件后请重启开发应用。
+核对改动后安装并检查状态，然后重启开发应用。
+
+```sh
+node kit.mjs install ../host memory
+node kit.mjs status ../host
+```
+
+仅在需要卸载时，停止开发服务并单独执行以下命令。
+
+```sh
+node kit.mjs remove ../host memory
+```

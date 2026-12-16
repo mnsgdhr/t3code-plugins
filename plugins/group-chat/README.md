@@ -26,10 +26,21 @@ Each participant and supervisor can consume quota. Context and attachments may g
 
 > Follow [INSTALL.md](../../INSTALL.md) from mnsgdhr/t3code-plugins at v0.1.6. Install only `group-chat` in a separate v0.1.16 source checkout. Show me the diff and the verification result. Leave accounts, real data and OS permissions untouched.
 
+From the plugin repository, preview the changes. These commands assume the adjacent `host` checkout from the [installation guide](../../INSTALL.md).
+
 ```sh
 node kit.mjs plan ../host group-chat
-node kit.mjs install ../host group-chat
-node kit.mjs remove ../host group-chat
 ```
 
-Run the removal line only when you want to uninstall. Restart the development app after changing plugins.
+Review the preview, then install and check the result. Restart the development app.
+
+```sh
+node kit.mjs install ../host group-chat
+node kit.mjs status ../host
+```
+
+To uninstall later, stop the dev server and run this separately.
+
+```sh
+node kit.mjs remove ../host group-chat
+```
