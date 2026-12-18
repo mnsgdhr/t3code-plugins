@@ -18,13 +18,18 @@ Choose English or Simplified Chinese in T3 Code’s language settings. The insta
 
 1. Read the requested plugin’s README. Explain its data access before running it. Only select the requested IDs. Do not enable accounts, network exposure, model downloads or OS permissions as part of installation.
 2. Use an empty parent directory for the two clones below. If either destination exists, choose unused paths or reuse an explicitly selected compatible checkout. Never reset user files. Inspect the installer and manifest before running commands.
-3. Preview and install. Replace `group-chat` with the requested ID. Multiple IDs can be separated by spaces.
+3. Preview the file changes. Replace `group-chat` with the requested ID. Multiple IDs can be separated by spaces.
 
 ```sh
 git clone --branch v0.1.6 --depth 1 https://github.com/mnsgdhr/t3code-plugins.git
 git clone --branch v0.1.16 --depth 1 -c core.autocrlf=false -c core.longpaths=true https://github.com/pingdotgg/t3code.git host
 node t3code-plugins/kit.mjs list
 node t3code-plugins/kit.mjs plan host group-chat
+```
+
+Review the plan. If the selection and files look right, install the same IDs from the same directory.
+
+```sh
 node t3code-plugins/kit.mjs install host group-chat
 node t3code-plugins/kit.mjs status host
 git -C host status --short
@@ -43,12 +48,25 @@ Open the pairing link locally. Keep it private. Never start against live userdat
 
 ## Change or remove
 
-Stop the development process you started. From the parent of both clones use the same release and the same checkout. Each line is a separate example.
+Stop the development process you started. From the parent of both clones use the same release and the same checkout. Run only the block you need.
+
+**Add sidebar and keep group-chat · 增装侧边栏，保留群聊**
 
 ```sh
 node t3code-plugins/kit.mjs install host sidebar
+node t3code-plugins/kit.mjs status host
+```
+
+**Remove only sidebar · 仅卸载侧边栏**
+
+```sh
 node t3code-plugins/kit.mjs remove host sidebar
 node t3code-plugins/kit.mjs status host
+```
+
+**Remove only group-chat · 仅卸载群聊**
+
+```sh
 node t3code-plugins/kit.mjs remove host group-chat
 ```
 
@@ -67,7 +85,7 @@ Removal restores managed source files. It does not erase databases, imported ses
 
 仍在使用 T3 Code v0.1.14 的用户请按 [插件 v0.1.5 安装说明](https://github.com/mnsgdhr/t3code-plugins/blob/v0.1.5/INSTALL.md) 操作。
 
-让 Agent 在空目录按上方命令克隆两个指定版本，替换插件 ID 即可。安装器只需要 Git 和 Node，运行宿主还需要 Vite+。第一次安装固定为上游 v0.1.16，已有应用无需卸载。保留安装器生成的 `.t3code-plugins.json`，用同一版本的安装器增删插件。从 v0.1.0 至 v0.1.5 升级时，请使用新副本，或先用原版本卸载。遇到本地修改冲突请另外建干净副本，切勿覆盖自己的改动。
+让 Agent 在空目录按上方命令克隆两个指定版本，替换插件 ID 后先预览文件清单。确认无误，再执行安装命令。增删插件时，回到两个仓库的共同上级目录，只复制[对应操作](#change-or-remove)的命令。安装器只需要 Git 和 Node 22+，运行宿主还需要 Vite+。第一次安装固定为上游 v0.1.16，已有应用无需卸载。保留安装器生成的 `.t3code-plugins.json`，用同一版本的安装器增删插件。从 v0.1.0 至 v0.1.5 升级时，请使用新副本，或先用原版本卸载。遇到本地修改冲突请另外建干净副本，切勿覆盖自己的改动。
 
 从 `host` 目录执行 `vp i --frozen-lockfile` 和 `vp run dev`，在本机打开终端打印的配对链接，不要分享链接。只需检查构建时，在安装依赖后从 `host/apps/web` 执行 `vp run build`。变更前先停掉自己启动的开发进程。移除插件仅还原源码，不删除导入历史、数据库、下载模型或外部授权。
 
