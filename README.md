@@ -10,7 +10,7 @@
 
 **Featured plugins**　[Agent Council](#group-chat) · [Smart Router](#smart-router) · [Device Tree](#sidebar) · [Project Timeline](#devlog) · [Memory & Skills](#memory) · [9 more plugins](#more)
 
-Give this to your coding agent or [preview the changes yourself](#manual-install). Replace `group-chat` with any plugin ID to install just that feature.
+Give this to your coding agent or [preview the changes yourself](#manual-install). To install a different feature, [find its plugin ID by task](plugins/) and replace `group-chat` in the prompt.
 
 ```text
 Install only group-chat from https://github.com/mnsgdhr/t3code-plugins at v0.1.6.

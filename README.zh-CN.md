@@ -10,7 +10,7 @@
 
 **5 个精选插件**　[多 Agent 群聊](#group-chat) · [智能路由](#smart-router) · [结构化侧边栏](#sidebar) · [项目开发日志](#devlog) · [记忆与技能库](#memory) · [其余 9 个插件](#more)
 
-把下面这段话交给你的编程 Agent，或[自己预览改动](#manual-install)。只想装某一个功能，替换 `group-chat` 即可。
+把下面这段话交给你的编程 Agent，或[自己预览改动](#manual-install)。想单独安装其他功能，请先[按任务查找插件 ID](plugins/)，再用它替换下方的 `group-chat`。
 
 ```text
 请从 https://github.com/mnsgdhr/t3code-plugins 的 v0.1.6 版本只安装 group-chat。
