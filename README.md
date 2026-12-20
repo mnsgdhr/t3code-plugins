@@ -12,6 +12,8 @@
 
 **Featured plugins**　[Cleanup Hub](#cleanup-hub) · [Agent Council](#group-chat) · [Smart Router](#smart-router) · [Device Tree](#sidebar) · [Project Timeline](#devlog) · [Memory & Skills](#memory) · [9 more plugins](#more)
 
+Tried a plugin? [Report installs and real use](https://github.com/mnsgdhr/t3code-plugins/issues/new?template=usage.yml) (optional, public GitHub account and choices). [Check locally first](INSTALL.md#usage-feedback).
+
 <a id="cleanup-hub"></a>
 
 ## New · [Cleanup Hub](plugins/cleanup-hub/) · `cleanup-hub`

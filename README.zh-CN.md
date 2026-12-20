@@ -12,6 +12,8 @@
 
 **6 个精选插件**　[清理中心](#cleanup-hub) · [多 Agent 群聊](#group-chat) · [智能路由](#smart-router) · [结构化侧边栏](#sidebar) · [项目开发日志](#devlog) · [记忆与技能库](#memory) · [其余 9 个插件](#more)
 
+用过插件？可自愿[反馈安装和实际使用情况](https://github.com/mnsgdhr/t3code-plugins/issues/new?template=usage.yml)。GitHub 账号和选项会公开。[先在本机核对](INSTALL.md#usage-feedback)。
+
 <a id="cleanup-hub"></a>
 
 ## 新增 · [清理中心](plugins/cleanup-hub/README.zh-CN.md) · `cleanup-hub`

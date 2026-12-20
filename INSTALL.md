@@ -95,3 +95,21 @@ Removal restores managed source files. It does not erase databases, imported ses
 自动同步会导入会话，记忆会影响模型输入，路由和群聊可能调用多个模型。Bot 可以派发任务或执行操作，建议先用监督模式。桌面 MCP 会向调用方提供 macOS 桌面操作能力，务必限于可信环境。请逐个阅读插件说明。
 
 在 T3 Code 的语言设置中选择简体中文或英文。安装器会一并写入所选插件的中文翻译，无需额外生成语言包。用户内容、模型回复和服务端诊断可能使用其他语言。授权结果页跟随浏览器首选语言。
+
+<a id="usage-feedback"></a>
+
+## Optional public feedback · 自愿公开反馈
+
+[Choose plugins on GitHub / 在 GitHub 勾选插件](https://github.com/mnsgdhr/t3code-plugins/issues/new?template=usage.yml)
+
+Only report successful installs and plugins you used to complete real work. Skip CI, demos and development tests. GitHub publishes your account and choices. We count distinct accounts across open and closed reports. Edit your report to update it. Uncheck the confirmation to withdraw from future counts. This does not erase public history.
+
+只反馈安装成功的插件。完成过实际任务才算使用。请排除 CI、演示和开发测试。GitHub 会公开账号和选项。统计包含已关闭的反馈，按账号去重。可编辑原反馈更新选项。取消确认勾选后，后续统计会排除该条反馈，公开历史仍会保留。
+
+For a local check, save [usage.mjs](https://github.com/mnsgdhr/t3code-plugins/blob/main/usage.mjs) beside the original kit.mjs if missing. From the parent of both clones, replace group-chat with the installed IDs you actually used, separated by spaces. Omit IDs to report installation alone. The helper runs status and prints a draft link. It sends nothing. Review the public draft yourself before submitting. Agents must never submit on your behalf.
+
+如需本机核验，若原安装器目录没有 [usage.mjs](https://github.com/mnsgdhr/t3code-plugins/blob/main/usage.mjs)，将其保存到原 kit.mjs 旁。在两个仓库的共同上级目录执行下方命令。把 group-chat 换成实际用过的插件 ID，多个用空格分隔。省略 ID 仅反馈安装。此命令只在本机核验并生成草稿链接。请自行核对后决定是否公开提交，禁止 Agent 代交。
+
+```sh
+node t3code-plugins/usage.mjs host group-chat
+```
