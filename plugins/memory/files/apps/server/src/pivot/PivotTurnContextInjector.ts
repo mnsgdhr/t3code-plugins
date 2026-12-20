@@ -31,6 +31,9 @@ import { type PivotMemorySkillServiceShape } from "./PivotMemorySkillService.ts"
 import { type PivotMemorySkillStoreShape } from "./PivotMemorySkillStore.ts";
 import { type ProjectDevlogStoreShape } from "./ProjectDevlogStore.ts";
 import { formatReqCode } from "./ProjectLogMaterializer.ts";
+// @kit cleanup-hub
+import * as PivotSessionScratch from "./PivotSessionScratch.ts";
+// @kit *
 import { extractBigrams, jaccardSimilarity } from "./textSimilarity.ts";
 
 export interface PivotTurnContextInjectorDeps {
@@ -427,6 +430,16 @@ export function makePivotTurnContextInjector(deps: PivotTurnContextInjectorDeps)
       if (skillBlocks.length > 0) {
         blocks.push(`<pivot_skills>\n${skillBlocks.join("\n")}\n</pivot_skills>`);
       }
+// @kit cleanup-hub
+      if (input.isFirstTurnInProviderThread) {
+        const maybeScratch = yield* Effect.serviceOption(PivotSessionScratch.PivotSessionScratch);
+        if (Option.isSome(maybeScratch)) {
+          blocks.push(
+            `<pivot_scratch_policy>\nWrite throwaway test scripts, temporary dumps, captures, and intermediate exports under ${maybeScratch.value.rootDir} (or $TMPDIR) so Pivot can auto-reclaim them after the session without cluttering the project repository.\n</pivot_scratch_policy>`,
+          );
+        }
+      }
+// @kit *
 
       const prefix = blocks.join("\n\n");
       const totalEstimatedTokens = hits.reduce((sum, h) => sum + h.estimatedTokens, 0);

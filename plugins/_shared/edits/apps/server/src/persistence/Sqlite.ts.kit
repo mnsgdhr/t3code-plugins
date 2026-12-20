@@ -1,20 +1,20 @@
-@@ 11 0 93 smart-router|devlog|memory|bot|group-chat
+@@ 11 0 93 smart-router|devlog|memory|bot|group-chat|cleanup-hub
 import {
   hasPendingPivotMigrations,
   migrateLegacyPivotMigrationIds,
   runPivotMigrations,
 } from "../pivot/PivotSchemaMigrations.ts";
-@@ 52 0 94 smart-router|devlog|memory|bot|group-chat
+@@ 52 0 94 smart-router|devlog|memory|bot|group-chat|cleanup-hub
 const runAllMigrations = Effect.fn("SqlitePersistence.runAllMigrations")(function* () {
   yield* migrateLegacyPivotMigrationIds();
   yield* runMigrations();
   yield* runPivotMigrations();
 });
-@@ 55 1 95 smart-router|devlog|memory|bot|group-chat
+@@ 55 1 95 smart-router|devlog|memory|bot|group-chat|cleanup-hub
   if (!(yield* hasPendingMigrations()) && !(yield* hasPendingPivotMigrations())) {
     return yield* runAllMigrations();
   }
-@@ 63 1 96 smart-router|devlog|memory|bot|group-chat
+@@ 63 1 96 smart-router|devlog|memory|bot|group-chat|cleanup-hub
   yield* runAllMigrations();
-@@ 100 1 97 smart-router|devlog|memory|bot|group-chat
+@@ 100 1 97 smart-router|devlog|memory|bot|group-chat|cleanup-hub
 const layerSetup = makeLayerSetup(runAllMigrations());

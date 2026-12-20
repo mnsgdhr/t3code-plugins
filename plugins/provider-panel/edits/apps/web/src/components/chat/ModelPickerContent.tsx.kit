@@ -1,0 +1,14 @@
+@@ 207 0 5100 provider-panel|group-chat|bot
+  environmentId,
+@@ 213 0 5101 provider-panel|group-chat|bot
+  environmentId: EnvironmentId | null;
+@@ 264 1 5102 provider-panel|group-chat|bot
+                  void navigate({
+                    to: "/settings/providers",
+                    search: {
+                      ...(environmentId ? { environmentId } : {}),
+                      instanceId,
+                    },
+                  });
+@@ 1250 0 5103 provider-panel|group-chat|bot
+              environmentId={props.environmentId}

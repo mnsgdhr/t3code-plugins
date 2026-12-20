@@ -1,6 +1,6 @@
 <svg width="1280" height="352" viewBox="0 0 1280 352" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
 <title id="title">t3code-plugins · 适用于 T3 Code 的非官方插件</title>
-<desc id="desc">14 个可独立安装的源码插件。三条路径从终端出发，在完成时汇合。</desc>
+<desc id="desc">15 个可独立安装的源码插件。三条路径从终端出发，在完成时汇合。</desc>
 <defs>
  <pattern id="dots" width="25" height="25" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#49576c"/></pattern>
  <linearGradient id="bg" x2="1" y2=".3"><stop stop-color="#101821"/><stop offset="1" stop-color="#182943"/></linearGradient>
@@ -8,7 +8,7 @@
 <rect width="1280" height="352" rx="22" fill="url(#bg)"/>
 <rect x="670" y="22" width="586" height="308" fill="url(#dots)" opacity=".62"/>
 <g font-family="Arial, Helvetica, sans-serif">
- <text x="68" y="83" fill="#83efd4" font-size="21" letter-spacing="3" font-weight="bold">14 个非官方源码插件</text>
+ <text x="68" y="83" fill="#83efd4" font-size="21" letter-spacing="3" font-weight="bold">15 个非官方源码插件</text>
  <text x="65" y="196" font-weight="bold" letter-spacing="-4" font-size="96" fill="#f5f6ff" textLength="615" lengthAdjust="spacingAndGlyphs">t3code-plugins</text>
  <text x="69" y="276" font-size="30" fill="#bfccdc">选好功能，让你的 Agent 帮你安装。</text>
 </g>

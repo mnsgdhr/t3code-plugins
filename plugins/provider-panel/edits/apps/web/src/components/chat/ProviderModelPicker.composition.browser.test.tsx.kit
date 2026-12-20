@@ -1,0 +1,50 @@
+@@ 1 0 5100 provider-panel|group-chat|bot
+  EnvironmentId,
+@@ 93 0 5101 provider-panel|group-chat|bot
+
+it("opens provider settings for the picker's environment and instance from update-required notices", async () => {
+  const remoteEnvironmentId = EnvironmentId.make("remote-server");
+  await using screen = await render(
+    <ProviderModelPicker
+      environmentId={remoteEnvironmentId}
+      activeInstanceId={instanceId}
+      model="gpt-6.2-sol"
+      lockedProvider={null}
+      instanceEntries={deriveProviderInstanceEntries([
+        {
+          instanceId,
+          driver: ProviderDriverKind.make("codex"),
+          enabled: true,
+          installed: true,
+          version: "0.176.0",
+          status: "ready",
+          auth: { status: "authenticated" },
+          checkedAt: "2026-12-12T00:00:00.000Z",
+          models: [],
+          slashCommands: [],
+          skills: [],
+          updateRequiredModels: [
+            { slug: "gpt-6.3-astra", name: "GPT-6.3 Astra", minVersion: "0.177.3" },
+          ],
+        },
+      ])}
+      modelOptionsByInstance={
+        new Map([[instanceId, [{ slug: "gpt-6.2-sol", name: "GPT-6.2-Sol" }]]])
+      }
+      triggerAriaLabel="Choose model"
+      onInstanceModelChange={() => {}}
+    />,
+    { router: "/threads/remote" },
+  );
+
+  await page.getByRole("button", { name: "Choose model" }).click();
+  const settingsButton = page.getByRole("button", { name: "Provider settings" });
+  await expect.element(settingsButton).toBeVisible();
+  await settingsButton.click();
+
+  expect(screen.router!.state.location.pathname).toBe("/settings/providers");
+  expect(screen.router!.state.location.search).toEqual({
+    environmentId: remoteEnvironmentId,
+    instanceId,
+  });
+});

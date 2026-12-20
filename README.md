@@ -4,18 +4,32 @@
 
 **Independent, unofficial source plugins for T3 Code v0.1.16.** No affiliation with or endorsement by T3 Tools, Inc. Early preview for a local source checkout. Choose English or Simplified Chinese in T3 Code’s language settings.
 
-**Already on T3 Code v0.1.17?** The v0.1.6 installer requires v0.1.16 for a first install. [Clone it in a separate folder](#manual-install) and keep your current checkout unchanged.
+**Already on T3 Code v0.1.17?** The v0.1.7 installer requires v0.1.16 for a first install. [Clone it in a separate folder](#manual-install) and keep your current checkout unchanged.
 
 <a id="pick-a-plugin"></a>
 
-# t3code-plugins · 7 new features and 7 upstream enhancements
+# t3code-plugins · 8 new features and 7 upstream enhancements
 
-**Featured plugins**　[Agent Council](#group-chat) · [Smart Router](#smart-router) · [Device Tree](#sidebar) · [Project Timeline](#devlog) · [Memory & Skills](#memory) · [9 more plugins](#more)
+**Featured plugins**　[Cleanup Hub](#cleanup-hub) · [Agent Council](#group-chat) · [Smart Router](#smart-router) · [Device Tree](#sidebar) · [Project Timeline](#devlog) · [Memory & Skills](#memory) · [9 more plugins](#more)
 
-Give this to your coding agent or [preview the changes yourself](#manual-install). To install a different feature, [find its plugin ID by task](plugins/) and replace `group-chat` in the prompt.
+<a id="cleanup-hub"></a>
+
+## New · [Cleanup Hub](plugins/cleanup-hub/) · `cleanup-hub`
+
+**Is that ZIP a temporary backup or the only copy you sent a client?** Expand a file group to check its size, modification time and the request behind it. If you’re unsure, choose **Ask Project Agent**. It can check code references and recent commits before recommending what to keep.
+
+| What you need | What to do |
+| --- | --- |
+| See what qualifies | Choose **Preview Sweep**. Files stay in place. |
+| Test without a file | Move it to quarantine for **7 days** by default. Restore saves a separate copy if the original name is taken. |
+| Reclaim space now | Check inactive projects for `node_modules` or `.venv`. **Deleting a cache removes the whole directory and bypasses quarantine.** Verify you can rebuild it first. |
+
+Quarantined files still take up space. Pin files you want to keep. [Walk through a cleanup, automatic sweeps and recovery →](plugins/cleanup-hub/)
+
+Give this to your coding agent or [preview the changes yourself](#manual-install). To install a different feature, [find its plugin ID by task](plugins/) and replace `cleanup-hub` in the prompt.
 
 ```text
-Install only group-chat from https://github.com/mnsgdhr/t3code-plugins at v0.1.6.
+Install only cleanup-hub from https://github.com/mnsgdhr/t3code-plugins at v0.1.7.
 Read INSTALL.md, use a separate upstream v0.1.16 source checkout, preview
 the changes, install, verify and tell me how to start it and undo it.
 Leave my installed app, data, credentials and provider accounts alone.
@@ -153,32 +167,32 @@ Filter by Payments and project knowledge, then switch to Deploy.
 
 <a id="manual-install"></a>
 
-## Preview and install Agent Council
+## Preview and install Cleanup Hub
 
-Start in an empty directory with Git and Node.js 22 or newer. The preview lists the files that `group-chat` would change. It leaves the host checkout untouched.
+Start in an empty directory with Git and Node.js 22 or newer. The preview lists the files that `cleanup-hub` would change. It leaves the host checkout untouched.
 
 ```sh
-git clone --branch v0.1.6 --depth 1 https://github.com/mnsgdhr/t3code-plugins.git
+git clone --branch v0.1.7 --depth 1 https://github.com/mnsgdhr/t3code-plugins.git
 git clone --branch v0.1.16 --depth 1 -c core.autocrlf=false -c core.longpaths=true https://github.com/pingdotgg/t3code.git host
-node t3code-plugins/kit.mjs plan host group-chat
+node t3code-plugins/kit.mjs plan host cleanup-hub
 ```
 
 Review the list before continuing. To install and start the local app, use [Vite+](https://viteplus.dev/) with the Node version pinned by the host.
 
 ```sh
-node t3code-plugins/kit.mjs install host group-chat
+node t3code-plugins/kit.mjs install host cleanup-hub
 node t3code-plugins/kit.mjs status host
 cd host
 vp i --frozen-lockfile
 vp run dev
 ```
 
-Open the private pairing link from your terminal. In a thread, look for **Group chat** in the header. You can check the panel without sending a request. Starting a discussion can use model quota.
+Open the private pairing link from your terminal. Open **Cleanup Hub** in the sidebar. Use a disposable project for your first preview. Scans can read session records and use model quota.
 
-To remove the plugin, stop the dev server and run this from `host`. Existing discussion data stays on disk.
+To remove the plugin, stop the dev server and run this from `host`. Restore any quarantined files you need before removal.
 
 ```sh
-node ../t3code-plugins/kit.mjs remove . group-chat
+node ../t3code-plugins/kit.mjs remove . cleanup-hub
 ```
 
 These plugins modify the host source. They cannot be loaded into an installed desktop binary or the hosted web app. Some share code, account types and database migrations. See [installation, access and removal](INSTALL.md) before enabling history import, memory, connectors or desktop control.

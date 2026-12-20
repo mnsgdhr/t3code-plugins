@@ -585,7 +585,15 @@ export function PivotAssistantPage() {
           onResolveAction={handleResolveAction}
           onClearMessages={handleClearMessages}
           onOpenConnectorsTab={() => setActiveTab("connectors")}
-          onOpenProviderSetup={() => void navigate({ to: "/settings/providers" })}
+          onOpenProviderSetup={(instanceId) =>
+            void navigate({
+              to: "/settings/providers",
+              search: {
+                ...(primaryEnvironmentId ? { environmentId: primaryEnvironmentId } : {}),
+                instanceId,
+              },
+            })
+          }
           onSaveGoogleConfig={handleSaveGoogleConfig}
           onStartGoogleOAuth={handleStartGoogleOAuth}
           onConnectGoogleToken={handleConnectGoogleToken}

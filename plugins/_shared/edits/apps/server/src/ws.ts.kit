@@ -1,16 +1,16 @@
-@@ 1222 0 200 smart-router|devlog|memory|bot|group-chat
+@@ 1222 0 200 smart-router|devlog|memory|bot|group-chat|cleanup-hub
 type PivotWsRpc = Extract<ServerWsRpc, { readonly _tag: `pivot.${string}` }>;
 type OtherWsRpc = Exclude<ServerWsRpc, SplitWsRpc | PivotWsRpc>;
-@@ 1224 2 201 smart-router|devlog|memory|bot|group-chat
+@@ 1224 2 201 smart-router|devlog|memory|bot|group-chat|cleanup-hub
 const isPivotWsRpc = (rpc: ServerWsRpc): rpc is PivotWsRpc => rpc._tag.startsWith("pivot.");
 const isOtherWsRpc = (rpc: ServerWsRpc): rpc is OtherWsRpc =>
   !isSplitWsRpc(rpc) && !isPivotWsRpc(rpc);
-@@ 1228 0 202 smart-router|devlog|memory|bot|group-chat
+@@ 1228 0 202 smart-router|devlog|memory|bot|group-chat|cleanup-hub
 const PivotWsRpcGroup = RpcGroup.make(...serverWsRpcs.filter(isPivotWsRpc));
-@@ 4715 2 285 smart-router|devlog|memory|bot|group-chat
+@@ 4715 2 285 smart-router|devlog|memory|bot|group-chat|cleanup-hub
       const pivotHandlers: Pick<typeof handlers, PivotWsRpc["_tag"]> = handlers;
       const otherHandlers: Pick<typeof handlers, OtherWsRpc["_tag"]> = handlers;
-@@ 4718 1 286 smart-router|devlog|memory|bot|group-chat
+@@ 4718 1 286 smart-router|devlog|memory|bot|group-chat|cleanup-hub
         Context.merge(
           yield* SplitWsRpcGroup.toHandlers(splitHandlers),
           yield* PivotWsRpcGroup.toHandlers(pivotHandlers),

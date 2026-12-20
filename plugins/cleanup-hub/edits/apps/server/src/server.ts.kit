@@ -1,0 +1,25 @@
+@@ 207 0 5100 cleanup-hub
+import * as PivotSessionScratch from "./pivot/PivotSessionScratch.ts";
+import * as PivotArtifactLedgerStore from "./pivot/PivotArtifactLedgerStore.ts";
+import * as PivotExternalSessionScanner from "./pivot/PivotExternalSessionScanner.ts";
+import * as PivotCacheScanner from "./pivot/PivotCacheScanner.ts";
+import * as PivotArtifactSafetyGuard from "./pivot/PivotArtifactSafetyGuard.ts";
+import * as PivotArtifactTriageService from "./pivot/PivotArtifactTriageService.ts";
+import * as PivotArtifactCleanupService from "./pivot/PivotArtifactCleanupService.ts";
+@@ 827 0 3999 cleanup-hub
+    Layer.provideMerge(
+      PivotArtifactCleanupService.layer.pipe(
+        Layer.provide(
+          Layer.mergeAll(
+            PivotArtifactTriageService.layer,
+            PivotArtifactSafetyGuard.layer,
+            PivotCacheScanner.layer,
+            PivotExternalSessionScanner.layer,
+            ProjectionStoreV2.layer,
+          ),
+        ),
+        Layer.provide(PivotArtifactLedgerStore.layer),
+      ),
+    ),
+@@ 833 1 5102 cleanup-hub
+    Layer.mergeAll(ProjectStore.layer, ThreadSearch.layer, PendingSettleScripts.layer, PivotSessionScratch.layer),

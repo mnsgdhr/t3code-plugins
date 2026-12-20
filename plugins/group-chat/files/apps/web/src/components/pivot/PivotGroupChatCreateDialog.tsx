@@ -860,7 +860,17 @@ export function PivotGroupChatQuickCreate(props: PivotGroupChatQuickCreateProps)
               variant="outline"
               onClick={() => {
                 props.onCancel?.();
-                void navigate({ to: "/settings/providers" });
+                const instanceId =
+                  selectedCatalogIssues.length === 1
+                    ? selectedCatalogIssues[0]?.instanceId
+                    : undefined;
+                void navigate({
+                  to: "/settings/providers",
+                  search: {
+                    ...(props.environmentId ? { environmentId: props.environmentId } : {}),
+                    ...(instanceId ? { instanceId } : {}),
+                  },
+                });
               }}
             >
               <T>Sign in via Settings</T>

@@ -1,3 +1,12 @@
+# v0.1.7 · Cleanup Hub
+
+Tested against a separate T3 Code v0.1.16 checkout at `64fe9a63cd58b36bf61ef950796c1a2f7fcfcbff` with disposable files.
+
+- Verified individual installation and removal of all 15 plugins, combined installation, conflict handling and full removal. Removed Cleanup Hub and Memory in both orders.
+- Eight tests passed across six files. The server tests covered preview, quarantine, restore with and without a name conflict, rejection of an unscanned cache, direct deletion of a scanned cache, safety checks, cache classification, session parsing and migrations. Two browser tests covered the model picker, including navigation to a remote provider instance.
+- The standalone Cleanup Hub Web build passed. Web type checks passed with Cleanup Hub alone and with all 15 plugins. The server type check reported four errors in WorkflowStore and TanStack Source. The unmodified host produced identical diagnostics.
+- No interactive Cleanup Hub walkthrough, live model analysis, timed expiry, remote file operations or native client tests were performed. The existing gallery predates this release.
+
 # v0.1.6 · T3 Code v0.1.16
 
 Used a clean checkout at `64fe9a63cd58b36bf61ef950796c1a2f7fcfcbff`.

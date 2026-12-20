@@ -1,0 +1,127 @@
+@@ 471 0 5100 cleanup-hub
+import {
+  PivotArtifactCleanupError,
+  PivotCleanupApplyActionsInput,
+  PivotCleanupApplyActionsResult,
+  PivotCleanupAskProjectAgentInput,
+  PivotCleanupAskProjectAgentResult,
+  PivotCleanupBenchmarkInput,
+  PivotCleanupBenchmarkResult,
+  PivotCleanupConfig,
+  PivotCleanupDashboard,
+  PivotCleanupListArtifactsInput,
+  PivotCleanupListCachesInput,
+  PivotCleanupQuarantineIdsInput,
+  PivotCleanupQuarantineMutationResult,
+  PivotCleanupRunSummary,
+  PivotCleanupRunTier1Input,
+  PivotCleanupScanInput,
+  PivotCleanupUpdateConfigInput,
+  PivotQuarantineEntry,
+  PivotRebuildableCacheItem,
+  PivotTrackedArtifact,
+} from "./pivotArtifactCleanup.ts";
+@@ 694 0 5101 cleanup-hub
+  pivotCleanupGetDashboard: "pivot.cleanup.getDashboard",
+  pivotCleanupGetConfig: "pivot.cleanup.getConfig",
+  pivotCleanupUpdateConfig: "pivot.cleanup.updateConfig",
+  pivotCleanupListArtifacts: "pivot.cleanup.listArtifacts",
+  pivotCleanupListCaches: "pivot.cleanup.listCaches",
+  pivotCleanupScanNow: "pivot.cleanup.scanNow",
+  pivotCleanupApplyActions: "pivot.cleanup.applyActions",
+  pivotCleanupRunTier1: "pivot.cleanup.runTier1",
+  pivotCleanupListQuarantine: "pivot.cleanup.listQuarantine",
+  pivotCleanupRestoreQuarantine: "pivot.cleanup.restoreQuarantine",
+  pivotCleanupPurgeQuarantine: "pivot.cleanup.purgeQuarantine",
+  pivotCleanupBenchmarkModels: "pivot.cleanup.benchmarkModels",
+  pivotCleanupAskProjectAgent: "pivot.cleanup.askProjectAgent",
+@@ 2604 0 5102 cleanup-hub
+const WsPivotCleanupGetDashboardRpc = Rpc.make(WS_METHODS.pivotCleanupGetDashboard, {
+  success: PivotCleanupDashboard,
+  error: Schema.Union([PivotArtifactCleanupError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotCleanupGetConfigRpc = Rpc.make(WS_METHODS.pivotCleanupGetConfig, {
+  success: PivotCleanupConfig,
+  error: Schema.Union([PivotArtifactCleanupError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotCleanupUpdateConfigRpc = Rpc.make(WS_METHODS.pivotCleanupUpdateConfig, {
+  payload: PivotCleanupUpdateConfigInput,
+  success: PivotCleanupConfig,
+  error: Schema.Union([PivotArtifactCleanupError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotCleanupListArtifactsRpc = Rpc.make(WS_METHODS.pivotCleanupListArtifacts, {
+  payload: PivotCleanupListArtifactsInput,
+  success: Schema.Array(PivotTrackedArtifact),
+  error: Schema.Union([PivotArtifactCleanupError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotCleanupListCachesRpc = Rpc.make(WS_METHODS.pivotCleanupListCaches, {
+  payload: PivotCleanupListCachesInput,
+  success: Schema.Array(PivotRebuildableCacheItem),
+  error: Schema.Union([PivotArtifactCleanupError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotCleanupScanNowRpc = Rpc.make(WS_METHODS.pivotCleanupScanNow, {
+  payload: PivotCleanupScanInput,
+  success: PivotCleanupRunSummary,
+  error: Schema.Union([PivotArtifactCleanupError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotCleanupApplyActionsRpc = Rpc.make(WS_METHODS.pivotCleanupApplyActions, {
+  payload: PivotCleanupApplyActionsInput,
+  success: PivotCleanupApplyActionsResult,
+  error: Schema.Union([PivotArtifactCleanupError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotCleanupRunTier1Rpc = Rpc.make(WS_METHODS.pivotCleanupRunTier1, {
+  payload: PivotCleanupRunTier1Input,
+  success: PivotCleanupRunSummary,
+  error: Schema.Union([PivotArtifactCleanupError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotCleanupListQuarantineRpc = Rpc.make(WS_METHODS.pivotCleanupListQuarantine, {
+  success: Schema.Array(PivotQuarantineEntry),
+  error: Schema.Union([PivotArtifactCleanupError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotCleanupRestoreQuarantineRpc = Rpc.make(WS_METHODS.pivotCleanupRestoreQuarantine, {
+  payload: PivotCleanupQuarantineIdsInput,
+  success: PivotCleanupQuarantineMutationResult,
+  error: Schema.Union([PivotArtifactCleanupError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotCleanupPurgeQuarantineRpc = Rpc.make(WS_METHODS.pivotCleanupPurgeQuarantine, {
+  payload: PivotCleanupQuarantineIdsInput,
+  success: PivotCleanupQuarantineMutationResult,
+  error: Schema.Union([PivotArtifactCleanupError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotCleanupBenchmarkModelsRpc = Rpc.make(WS_METHODS.pivotCleanupBenchmarkModels, {
+  payload: PivotCleanupBenchmarkInput,
+  success: PivotCleanupBenchmarkResult,
+  error: Schema.Union([PivotArtifactCleanupError, EnvironmentAuthorizationError]),
+});
+
+const WsPivotCleanupAskProjectAgentRpc = Rpc.make(WS_METHODS.pivotCleanupAskProjectAgent, {
+  payload: PivotCleanupAskProjectAgentInput,
+  success: PivotCleanupAskProjectAgentResult,
+  error: Schema.Union([PivotArtifactCleanupError, EnvironmentAuthorizationError]),
+});
+
+@@ 2972 0 5103 cleanup-hub
+  WsPivotCleanupGetDashboardRpc,
+  WsPivotCleanupGetConfigRpc,
+  WsPivotCleanupUpdateConfigRpc,
+  WsPivotCleanupListArtifactsRpc,
+  WsPivotCleanupListCachesRpc,
+  WsPivotCleanupScanNowRpc,
+  WsPivotCleanupApplyActionsRpc,
+  WsPivotCleanupRunTier1Rpc,
+  WsPivotCleanupListQuarantineRpc,
+  WsPivotCleanupRestoreQuarantineRpc,
+  WsPivotCleanupPurgeQuarantineRpc,
+  WsPivotCleanupBenchmarkModelsRpc,
+  WsPivotCleanupAskProjectAgentRpc,

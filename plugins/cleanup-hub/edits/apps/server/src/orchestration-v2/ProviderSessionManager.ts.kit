@@ -1,0 +1,12 @@
+@@ 59 0 5100 cleanup-hub
+import * as PivotSessionScratch from "../pivot/PivotSessionScratch.ts";
+@@ 3565 0 5101 cleanup-hub
+              // Allocate an isolated per-session scratch dir that tears down with sessionScope.
+              const maybeScratch = yield* Effect.serviceOption(
+                PivotSessionScratch.PivotSessionScratch,
+              );
+              if (Option.isSome(maybeScratch)) {
+                yield* maybeScratch.value
+                  .allocateForSession(String(input.providerSessionId))
+                  .pipe(Effect.provideService(Scope.Scope, sessionScope));
+              }

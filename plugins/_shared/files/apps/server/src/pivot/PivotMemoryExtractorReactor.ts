@@ -9,8 +9,13 @@ import * as Stream from "effect/Stream";
 
 import * as Orchestrator from "../orchestration-v2/Orchestrator.ts";
 import { forkParked } from "../serverActivation.ts";
+// @kit memory
 import { PivotMemorySkillService } from "./PivotMemorySkillService.ts";
 import { ProjectDevlogService } from "./ProjectDevlogService.ts";
+// @kit *
+// @kit cleanup-hub
+import * as PivotArtifactCleanupService from "./PivotArtifactCleanupService.ts";
+// @kit *
 
 export interface PivotMemoryExtractorReactorShape {
   readonly start: () => Effect.Effect<void, never, Scope.Scope>;
@@ -27,11 +32,19 @@ export class PivotMemoryExtractorReactor extends Context.Service<
  */
 const makePivotMemoryExtractorReactor = Effect.gen(function* () {
   const orchestrator = yield* Orchestrator.OrchestratorV2;
+// @kit memory
   const memorySkillService = yield* PivotMemorySkillService;
   const maybeDevlogService = yield* Effect.serviceOption(ProjectDevlogService);
+// @kit *
+// @kit cleanup-hub
+  const maybeArtifactCleanup = yield* Effect.serviceOption(
+    PivotArtifactCleanupService.PivotArtifactCleanupService,
+  );
+// @kit *
 
   const processCompletedRun = Effect.fn("PivotMemoryExtractorReactor.processCompletedRun")(
     function* (threadId: ThreadId, runId: RunId) {
+// @kit memory
       const projectId = yield* memorySkillService.extractMemoriesFromRun(threadId, runId).pipe(
         Effect.tapError((cause) =>
           Effect.logWarning("pivot.reactor.extractMemoriesFailed", { threadId, runId, cause }),
@@ -48,6 +61,27 @@ const makePivotMemoryExtractorReactor = Effect.gen(function* () {
             Effect.orElseSucceed(() => undefined),
           );
       }
+// @kit *
+// @kit cleanup-hub
+      if (Option.isSome(maybeArtifactCleanup)) {
+        yield* maybeArtifactCleanup.value
+          .recordLiveRunArtifacts({
+            threadId: String(threadId),
+            runId: String(runId),
+          })
+          .pipe(
+            Effect.tapError((cause) =>
+              Effect.logWarning("pivot.reactor.recordLiveRunArtifactsFailed", {
+                threadId,
+                runId,
+                cause,
+              }),
+            ),
+            Effect.orElseSucceed(() => undefined),
+          );
+      }
+// @kit *
+// @kit memory
       const curatorStatus = yield* memorySkillService.getCuratorStatus({ limit: 1 }).pipe(
         Effect.tapError((cause) =>
           Effect.logWarning("pivot.reactor.getCuratorStatusFailed", { cause }),
@@ -70,6 +104,7 @@ const makePivotMemoryExtractorReactor = Effect.gen(function* () {
           ),
           Effect.orElseSucceed(() => undefined),
         );
+// @kit *
     },
   );
 

@@ -1,0 +1,32 @@
+@@ 26 0 587.5 cleanup-hub
+import { Route as ChatCleanupHubRouteImport } from './routes/_chat.cleanup-hub'
+@@ 133 0 608.5 cleanup-hub
+const ChatCleanupHubRoute = ChatCleanupHubRouteImport.update({
+  id: '/cleanup-hub',
+  path: '/cleanup-hub',
+  getParentRoute: () => ChatRoute,
+} as any)
+@@ 311 0 614.5 cleanup-hub
+  '/cleanup-hub': typeof ChatCleanupHubRoute
+@@ 358 0 619.5 cleanup-hub
+  '/cleanup-hub': typeof ChatCleanupHubRoute
+@@ 408 0 624.5 cleanup-hub
+  '/_chat/cleanup-hub': typeof ChatCleanupHubRoute
+@@ 459 0 629.5 cleanup-hub
+    | '/cleanup-hub'
+@@ 506 0 634.5 cleanup-hub
+    | '/cleanup-hub'
+@@ 555 0 639.5 cleanup-hub
+    | '/_chat/cleanup-hub'
+@@ 716 0 671.5 cleanup-hub
+    '/_chat/cleanup-hub': {
+      id: '/_chat/cleanup-hub'
+      path: '/cleanup-hub'
+      fullPath: '/cleanup-hub'
+      preLoaderRoute: typeof ChatCleanupHubRouteImport
+      parentRoute: typeof ChatRoute
+    }
+@@ 1010 0 679.5 cleanup-hub
+  ChatCleanupHubRoute: typeof ChatCleanupHubRoute
+@@ 1023 0 684.5 cleanup-hub
+  ChatCleanupHubRoute: ChatCleanupHubRoute,

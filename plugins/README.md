@@ -10,6 +10,7 @@ Choose a task below. Open its guide for permissions and commands, or give your c
 
 | Plugin ID | English guide | 中文指南 |
 | --- | --- | --- |
+| `cleanup-hub` | [Trace, quarantine and restore agent files or delete rebuildable caches](cleanup-hub/README.md) | [追溯、隔离和还原 Agent 文件，删除可重建缓存](cleanup-hub/README.zh-CN.md) |
 | `group-chat` | [Compare answers from multiple agents](group-chat/README.md) | [让多个 Agent 讨论同一问题](group-chat/README.zh-CN.md) |
 | `smart-router` | [Route requests by task complexity](smart-router/README.md) | [按任务难度选择模型](smart-router/README.zh-CN.md) |
 | `devlog` | [Export a project timeline to Markdown](devlog/README.md) | [导出 Markdown 项目日志](devlog/README.zh-CN.md) |

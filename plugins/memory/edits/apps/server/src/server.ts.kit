@@ -1,10 +1,11 @@
 @@ 207 0 154 memory
 import { PivotMemorySkillServiceLive } from "./pivot/PivotMemorySkillService.ts";
+@@ 207 0 155 memory|cleanup-hub
 import {
   PivotMemoryExtractorReactor,
   PivotMemoryExtractorReactorLive,
 } from "./pivot/PivotMemoryExtractorReactor.ts";
-@@ 824 0 161 memory
+@@ 824 0 161 memory|cleanup-hub
   Layer.effectDiscard(
     Effect.gen(function* () {
       yield* (yield* PivotMemoryExtractorReactor).start();

@@ -1,0 +1,14 @@
+@@ 0 0 5100 cleanup-hub
+import { HardDriveIcon } from "lucide-react";
+@@ 267 0 5101 cleanup-hub
+  const handleCleanupHubClick = () => {
+    closeMobileSidebar();
+    void navigate({ to: "/cleanup-hub" });
+  };
+
+@@ 311 0 5102 cleanup-hub
+          <SidebarUtilityItem
+            icon={<HardDriveIcon />}
+            label={gt`Cleanup Hub`}
+            onClick={handleCleanupHubClick}
+          />

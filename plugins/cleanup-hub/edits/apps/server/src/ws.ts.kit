@@ -1,0 +1,23 @@
+@@ 167 0 5100 cleanup-hub
+import * as PivotArtifactCleanup from "./pivot/PivotArtifactCleanupService.ts";
+@@ 2072 0 5101 cleanup-hub
+      const pivotArtifactCleanup = yield* PivotArtifactCleanup.PivotArtifactCleanupService;
+@@ 3199 0 5102 cleanup-hub
+        [WS_METHODS.pivotCleanupGetDashboard]: () => pivotArtifactCleanup.getDashboard,
+        [WS_METHODS.pivotCleanupGetConfig]: () => pivotArtifactCleanup.getConfig,
+        [WS_METHODS.pivotCleanupUpdateConfig]: (input) => pivotArtifactCleanup.updateConfig(input),
+        [WS_METHODS.pivotCleanupListArtifacts]: (input) =>
+          pivotArtifactCleanup.listArtifacts(input),
+        [WS_METHODS.pivotCleanupListCaches]: (input) => pivotArtifactCleanup.listCaches(input),
+        [WS_METHODS.pivotCleanupScanNow]: (input) => pivotArtifactCleanup.scanNow(input),
+        [WS_METHODS.pivotCleanupApplyActions]: (input) => pivotArtifactCleanup.applyActions(input),
+        [WS_METHODS.pivotCleanupRunTier1]: (input) => pivotArtifactCleanup.runTier1(input),
+        [WS_METHODS.pivotCleanupListQuarantine]: () => pivotArtifactCleanup.listQuarantine,
+        [WS_METHODS.pivotCleanupRestoreQuarantine]: (input) =>
+          pivotArtifactCleanup.restoreQuarantine(input),
+        [WS_METHODS.pivotCleanupPurgeQuarantine]: (input) =>
+          pivotArtifactCleanup.purgeQuarantine(input),
+        [WS_METHODS.pivotCleanupBenchmarkModels]: (input) =>
+          pivotArtifactCleanup.benchmarkModels(input),
+        [WS_METHODS.pivotCleanupAskProjectAgent]: (input) =>
+          pivotArtifactCleanup.askProjectAgent(input),

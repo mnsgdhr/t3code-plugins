@@ -72,17 +72,29 @@ describe("PivotSchemaMigrations (Isolated from upstream Migrations.ts)", () => {
         // 1. Simulate a pre-isolation database: upstream 1..118 + Pivot tables created and recorded as 119..124.
         yield* runMigrations({ toMigrationInclusive: 118 });
         const firstRun = yield* runPivotMigrations();
+// @kit !cleanup-hub
         assert.strictEqual(firstRun.length, 8);
+// @kit *
+// @kit cleanup-hub
+        assert.strictEqual(firstRun.length, 9);
+// @kit *
 
         yield* sql`
         INSERT INTO pivot_memories (
           memory_id, scope, project_id, tier, category, title, content, status, created_at, updated_at
         ) VALUES (
-          'mem-legacy-1', 'project', 'proj-1', 'L2_project', 'fact', 'demoapp path', '/Users/dev/demoapp', 'active', '2026-11-28T00:00:00Z', '2026-11-28T00:00:00Z'
+          'mem-legacy-1', 'project', 'proj-1', 'L2_project', 'fact', 'uqt path', '/Users/dev/uqt', 'active', '2026-11-28T00:00:00Z', '2026-11-28T00:00:00Z'
         )
       `;
         yield* sql`DROP TABLE pivot_group_chat_messages`;
         yield* sql`DROP TABLE pivot_group_chats`;
+// @kit cleanup-hub
+        yield* sql`DROP TABLE pivot_cleanup_runs`;
+        yield* sql`DROP TABLE pivot_cleanup_quarantine`;
+        yield* sql`DROP TABLE pivot_external_sessions_index`;
+        yield* sql`DROP TABLE pivot_artifact_ledger`;
+        yield* sql`DROP TABLE pivot_artifact_cleanup_config`;
+// @kit *
         yield* sql`DROP TABLE pivot_schema_migrations`;
         yield* sql`
         INSERT INTO effect_sql_migrations (migration_id, name, created_at) VALUES
@@ -104,6 +116,9 @@ describe("PivotSchemaMigrations (Isolated from upstream Migrations.ts)", () => {
         assert.deepStrictEqual(secondRun, [
           [7, "PivotGroupChat"],
           [8, "PivotGroupChatAttachments"],
+// @kit cleanup-hub
+          [9, "PivotArtifactCleanup"],
+// @kit *
         ]);
         assert.isFalse(yield* hasPendingPivotMigrations());
 
@@ -128,7 +143,7 @@ describe("PivotSchemaMigrations (Isolated from upstream Migrations.ts)", () => {
         SELECT memory_id, content FROM pivot_memories WHERE memory_id = 'mem-legacy-1'
       `;
         assert.deepStrictEqual(memories, [
-          { memory_id: "mem-legacy-1", content: "/Users/dev/demoapp" },
+          { memory_id: "mem-legacy-1", content: "/Users/dev/uqt" },
         ]);
 
         // Read-only CLI check must succeed without attempting writes

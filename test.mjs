@@ -73,7 +73,7 @@ try {
     const files = plan.changes.join("\n");
     if (id !== "desktop-mcp") assert(!files.includes("mcp/toolkits/computer"));
     if (id !== "bot") assert(!files.includes("PivotAssistantExecutor.ts"));
-    if (id !== "memory") assert(!files.includes("PivotMemoryExtractorReactor.ts"));
+    if (id !== "memory" && id !== "cleanup-hub") assert(!files.includes("PivotMemoryExtractorReactor.ts"));
     if (id !== "group-chat") assert(!files.includes("PivotGroupChatRunner.ts"));
     for (const file of plan.changes)
       assert(!readFileSync(join(dir, file), "utf8").includes("// @kit "), file);
@@ -82,6 +82,19 @@ try {
     clean();
     console.log("OK", id);
   }
+  const cleanup = "apps/server/src/pivot/PivotArtifactCleanupService.ts";
+  const reactor = "apps/server/src/pivot/PivotMemoryExtractorReactor.ts";
+  run("install", "memory", "cleanup-hub");
+  assert.match(readFileSync(join(dir, reactor), "utf8"), /recordLiveRunArtifacts/);
+  run("remove", "memory");
+  assert(existsSync(join(dir, cleanup)));
+  assert.doesNotMatch(readFileSync(join(dir, reactor), "utf8"), /PivotMemorySkillService/);
+  run("install", "memory");
+  run("remove", "cleanup-hub");
+  assert(!existsSync(join(dir, cleanup)));
+  assert.doesNotMatch(readFileSync(join(dir, reactor), "utf8"), /recordLiveRunArtifacts/);
+  run("remove", "memory");
+  clean();
   run("install", "group-chat");
   const lock = join(dir, ".t3code-plugins.json");
   const legacyLock = join(dir, ".pivot-kit.json");

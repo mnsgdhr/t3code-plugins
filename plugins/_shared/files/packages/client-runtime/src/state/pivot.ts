@@ -16,6 +16,13 @@ export function createPivotEnvironmentMembers<R, E>(
     E
   >,
 ) {
+// @kit cleanup-hub
+  const cleanupRevisionAtom = Atom.family((environmentId: EnvironmentId) =>
+    Atom.make(0).pipe(
+      Atom.keepAlive,
+      Atom.withLabel(`environment-data:server:pivot:cleanup:rev:${environmentId}`),
+    ),
+  );
 // @kit devlog
   const devlogRevisionAtom = Atom.family((environmentId: EnvironmentId) =>
     Atom.make(0).pipe(
@@ -65,6 +72,8 @@ export function createPivotEnvironmentMembers<R, E>(
         registry.update(family(target.environmentId), (n) => n + 1);
       });
 
+// @kit cleanup-hub
+  const bumpCleanup = bump(cleanupRevisionAtom);
 // @kit memory
   const bumpSkills = bump(skillsRevisionAtom);
   const bumpMemory = bump(memoryRevisionAtom);
@@ -86,6 +95,76 @@ export function createPivotEnvironmentMembers<R, E>(
 
 // @kit *
   return {
+// @kit cleanup-hub
+    pivotCleanupGetDashboard: createEnvironmentRpcQueryAtomFamily(runtime, {
+      label: "environment-data:server:pivot:cleanup:dashboard",
+      tag: WS_METHODS.pivotCleanupGetDashboard,
+      staleTimeMs: 3_000,
+      refreshTrigger: ({ environmentId }) => cleanupRevisionAtom(environmentId),
+    }),
+    pivotCleanupGetConfig: createEnvironmentRpcQueryAtomFamily(runtime, {
+      label: "environment-data:server:pivot:cleanup:config",
+      tag: WS_METHODS.pivotCleanupGetConfig,
+      staleTimeMs: 5_000,
+      refreshTrigger: ({ environmentId }) => cleanupRevisionAtom(environmentId),
+    }),
+    pivotCleanupListArtifacts: createEnvironmentRpcQueryAtomFamily(runtime, {
+      label: "environment-data:server:pivot:cleanup:artifacts",
+      tag: WS_METHODS.pivotCleanupListArtifacts,
+      staleTimeMs: 3_000,
+      refreshTrigger: ({ environmentId }) => cleanupRevisionAtom(environmentId),
+    }),
+    pivotCleanupListCaches: createEnvironmentRpcQueryAtomFamily(runtime, {
+      label: "environment-data:server:pivot:cleanup:caches",
+      tag: WS_METHODS.pivotCleanupListCaches,
+      staleTimeMs: 5_000,
+      refreshTrigger: ({ environmentId }) => cleanupRevisionAtom(environmentId),
+    }),
+    pivotCleanupListQuarantine: createEnvironmentRpcQueryAtomFamily(runtime, {
+      label: "environment-data:server:pivot:cleanup:quarantine",
+      tag: WS_METHODS.pivotCleanupListQuarantine,
+      staleTimeMs: 3_000,
+      refreshTrigger: ({ environmentId }) => cleanupRevisionAtom(environmentId),
+    }),
+    pivotCleanupUpdateConfig: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:server:pivot:cleanup:update-config",
+      tag: WS_METHODS.pivotCleanupUpdateConfig,
+      onSuccess: bumpCleanup,
+    }),
+    pivotCleanupScanNow: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:server:pivot:cleanup:scan-now",
+      tag: WS_METHODS.pivotCleanupScanNow,
+      onSuccess: bumpCleanup,
+    }),
+    pivotCleanupApplyActions: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:server:pivot:cleanup:apply-actions",
+      tag: WS_METHODS.pivotCleanupApplyActions,
+      onSuccess: bumpCleanup,
+    }),
+    pivotCleanupRunTier1: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:server:pivot:cleanup:run-tier1",
+      tag: WS_METHODS.pivotCleanupRunTier1,
+      onSuccess: bumpCleanup,
+    }),
+    pivotCleanupRestoreQuarantine: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:server:pivot:cleanup:restore-quarantine",
+      tag: WS_METHODS.pivotCleanupRestoreQuarantine,
+      onSuccess: bumpCleanup,
+    }),
+    pivotCleanupPurgeQuarantine: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:server:pivot:cleanup:purge-quarantine",
+      tag: WS_METHODS.pivotCleanupPurgeQuarantine,
+      onSuccess: bumpCleanup,
+    }),
+    pivotCleanupBenchmarkModels: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:server:pivot:cleanup:benchmark-models",
+      tag: WS_METHODS.pivotCleanupBenchmarkModels,
+    }),
+    pivotCleanupAskProjectAgent: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:server:pivot:cleanup:ask-project-agent",
+      tag: WS_METHODS.pivotCleanupAskProjectAgent,
+      onSuccess: bumpCleanup,
+    }),
 // @kit devlog
     pivotDevlogGet: createEnvironmentRpcQueryAtomFamily(runtime, {
       label: "environment-data:server:pivot:devlog:get",

@@ -9,6 +9,9 @@ import Migration005PivotMemoryVault from "./migrations/005_PivotMemoryVault.ts";
 import Migration006PivotMemoryCurator from "./migrations/006_PivotMemoryCurator.ts";
 import Migration007PivotGroupChat from "./migrations/007_PivotGroupChat.ts";
 import Migration008PivotGroupChatAttachments from "./migrations/008_PivotGroupChatAttachments.ts";
+// @kit cleanup-hub
+import Migration009PivotArtifactCleanup from "./migrations/009_PivotArtifactCleanup.ts";
+// @kit *
 
 const pivotMigrationEntries = [
   [1, "PivotWarRoom", Migration001PivotWarRoom],
@@ -19,6 +22,9 @@ const pivotMigrationEntries = [
   [6, "PivotMemoryCurator", Migration006PivotMemoryCurator],
   [7, "PivotGroupChat", Migration007PivotGroupChat],
   [8, "PivotGroupChatAttachments", Migration008PivotGroupChatAttachments],
+// @kit cleanup-hub
+  [9, "PivotArtifactCleanup", Migration009PivotArtifactCleanup],
+// @kit *
 ] as const;
 
 export const pivotMigrationManifest = pivotMigrationEntries.map(

@@ -1,6 +1,7 @@
 {
   "base": "64fe9a63cd58b36bf61ef950796c1a2f7fcfcbff",
   "plugins": [
+    "cleanup-hub",
     "smart-router",
     "devlog",
     "memory",
@@ -23,7 +24,8 @@
         "plugins/devlog/edits/apps/server/src/auth/RpcAuthorization.ts.kit",
         "plugins/memory/edits/apps/server/src/auth/RpcAuthorization.ts.kit",
         "plugins/bot/edits/apps/server/src/auth/RpcAuthorization.ts.kit",
-        "plugins/group-chat/edits/apps/server/src/auth/RpcAuthorization.ts.kit"
+        "plugins/group-chat/edits/apps/server/src/auth/RpcAuthorization.ts.kit",
+        "plugins/cleanup-hub/edits/apps/server/src/auth/RpcAuthorization.ts.kit"
       ]
     },
     "apps/server/src/mcp/McpHttpServer.ts": {
@@ -45,7 +47,8 @@
         "plugins/devlog/edits/apps/server/src/observability/RpcInstrumentation.ts.kit",
         "plugins/memory/edits/apps/server/src/observability/RpcInstrumentation.ts.kit",
         "plugins/bot/edits/apps/server/src/observability/RpcInstrumentation.ts.kit",
-        "plugins/group-chat/edits/apps/server/src/observability/RpcInstrumentation.ts.kit"
+        "plugins/group-chat/edits/apps/server/src/observability/RpcInstrumentation.ts.kit",
+        "plugins/cleanup-hub/edits/apps/server/src/observability/RpcInstrumentation.ts.kit"
       ]
     },
     "apps/server/src/orchestration-v2/ProviderTurnStartService.ts": {
@@ -64,7 +67,7 @@
       ]
     },
     "apps/server/src/pivot/LocalLlmClient.ts": {
-      "when": "smart-router|memory|bot|devlog",
+      "when": "smart-router|memory|bot|devlog|cleanup-hub",
       "source": "plugins/_shared/files/apps/server/src/pivot/LocalLlmClient.ts"
     },
     "apps/server/src/pivot/LocalRouterClassifier.test.ts": {
@@ -76,7 +79,7 @@
       "source": "plugins/_shared/files/apps/server/src/pivot/LocalRouterClassifier.ts"
     },
     "apps/server/src/pivot/LocalRouterRuntimeService.ts": {
-      "when": "smart-router|memory|bot|devlog",
+      "when": "smart-router|memory|bot|devlog|cleanup-hub",
       "source": "plugins/_shared/files/apps/server/src/pivot/LocalRouterRuntimeService.ts"
     },
     "apps/server/src/pivot/ModelRoutingEngine.ts": {
@@ -168,8 +171,8 @@
       "source": "plugins/memory/files/apps/server/src/pivot/PivotMemoryCurator.ts"
     },
     "apps/server/src/pivot/PivotMemoryExtractorReactor.ts": {
-      "when": "memory",
-      "source": "plugins/memory/files/apps/server/src/pivot/PivotMemoryExtractorReactor.ts"
+      "when": "memory|cleanup-hub",
+      "source": "plugins/_shared/files/apps/server/src/pivot/PivotMemoryExtractorReactor.ts"
     },
     "apps/server/src/pivot/PivotMemorySkillHeuristics.ts": {
       "when": "memory",
@@ -188,11 +191,11 @@
       "source": "plugins/_shared/files/apps/server/src/pivot/PivotMemorySkillStore.ts"
     },
     "apps/server/src/pivot/PivotSchemaMigrations.test.ts": {
-      "when": "smart-router|devlog|memory|bot|group-chat",
+      "when": "smart-router|devlog|memory|bot|group-chat|cleanup-hub",
       "source": "plugins/_shared/files/apps/server/src/pivot/PivotSchemaMigrations.test.ts"
     },
     "apps/server/src/pivot/PivotSchemaMigrations.ts": {
-      "when": "smart-router|devlog|memory|bot|group-chat",
+      "when": "smart-router|devlog|memory|bot|group-chat|cleanup-hub",
       "source": "plugins/_shared/files/apps/server/src/pivot/PivotSchemaMigrations.ts"
     },
     "apps/server/src/pivot/PivotSkillRegistry.ts": {
@@ -240,7 +243,7 @@
       "source": "plugins/smart-router/files/apps/server/src/pivot/SmartRouterQuotaFailover.test.ts"
     },
     "apps/server/src/pivot/SmartRouterQuotaTracker.ts": {
-      "when": "smart-router|devlog|memory|bot|group-chat",
+      "when": "smart-router|devlog|memory|bot|group-chat|cleanup-hub",
       "source": "plugins/_shared/files/apps/server/src/pivot/SmartRouterQuotaTracker.ts"
     },
     "apps/server/src/pivot/SmartRouterResolver.ts": {
@@ -248,43 +251,43 @@
       "source": "plugins/_shared/files/apps/server/src/pivot/SmartRouterResolver.ts"
     },
     "apps/server/src/pivot/migrations/001_PivotWarRoom.ts": {
-      "when": "smart-router|devlog|memory|bot|group-chat",
+      "when": "smart-router|devlog|memory|bot|group-chat|cleanup-hub",
       "source": "plugins/_shared/files/apps/server/src/pivot/migrations/001_PivotWarRoom.ts"
     },
     "apps/server/src/pivot/migrations/002_PivotRouterEval.ts": {
-      "when": "smart-router|devlog|memory|bot|group-chat",
+      "when": "smart-router|devlog|memory|bot|group-chat|cleanup-hub",
       "source": "plugins/_shared/files/apps/server/src/pivot/migrations/002_PivotRouterEval.ts"
     },
     "apps/server/src/pivot/migrations/003_PivotDevlog.ts": {
-      "when": "smart-router|devlog|memory|bot|group-chat",
+      "when": "smart-router|devlog|memory|bot|group-chat|cleanup-hub",
       "source": "plugins/_shared/files/apps/server/src/pivot/migrations/003_PivotDevlog.ts"
     },
     "apps/server/src/pivot/migrations/004_PivotMemorySkills.ts": {
-      "when": "smart-router|devlog|memory|bot|group-chat",
+      "when": "smart-router|devlog|memory|bot|group-chat|cleanup-hub",
       "source": "plugins/_shared/files/apps/server/src/pivot/migrations/004_PivotMemorySkills.ts"
     },
     "apps/server/src/pivot/migrations/005_PivotMemoryVault.ts": {
-      "when": "smart-router|devlog|memory|bot|group-chat",
+      "when": "smart-router|devlog|memory|bot|group-chat|cleanup-hub",
       "source": "plugins/_shared/files/apps/server/src/pivot/migrations/005_PivotMemoryVault.ts"
     },
     "apps/server/src/pivot/migrations/006_PivotMemoryCurator.ts": {
-      "when": "smart-router|devlog|memory|bot|group-chat",
+      "when": "smart-router|devlog|memory|bot|group-chat|cleanup-hub",
       "source": "plugins/_shared/files/apps/server/src/pivot/migrations/006_PivotMemoryCurator.ts"
     },
     "apps/server/src/pivot/migrations/007_PivotGroupChat.ts": {
-      "when": "smart-router|devlog|memory|bot|group-chat",
+      "when": "smart-router|devlog|memory|bot|group-chat|cleanup-hub",
       "source": "plugins/_shared/files/apps/server/src/pivot/migrations/007_PivotGroupChat.ts"
     },
     "apps/server/src/pivot/migrations/008_PivotGroupChatAttachments.ts": {
-      "when": "smart-router|devlog|memory|bot|group-chat",
+      "when": "smart-router|devlog|memory|bot|group-chat|cleanup-hub",
       "source": "plugins/_shared/files/apps/server/src/pivot/migrations/008_PivotGroupChatAttachments.ts"
     },
     "apps/server/src/pivot/pivotScreenshots.ts": {
-      "when": "bot|desktop-mcp",
+      "when": "bot|desktop-mcp|cleanup-hub",
       "source": "plugins/_shared/files/apps/server/src/pivot/pivotScreenshots.ts"
     },
     "apps/server/src/pivot/textSimilarity.ts": {
-      "when": "smart-router|memory|bot|devlog",
+      "when": "smart-router|memory|bot|devlog|cleanup-hub",
       "source": "plugins/_shared/files/apps/server/src/pivot/textSimilarity.ts"
     },
     "apps/server/src/policy/managedProviders.ts": {
@@ -337,7 +340,8 @@
         "plugins/memory/edits/apps/server/src/server.ts.kit",
         "plugins/smart-router/edits/apps/server/src/server.ts.kit",
         "plugins/bot/edits/apps/server/src/server.ts.kit",
-        "plugins/group-chat/edits/apps/server/src/server.ts.kit"
+        "plugins/group-chat/edits/apps/server/src/server.ts.kit",
+        "plugins/cleanup-hub/edits/apps/server/src/server.ts.kit"
       ]
     },
     "apps/server/src/textGeneration/CodexTextGeneration.test.ts": {
@@ -356,7 +360,8 @@
         "plugins/devlog/edits/apps/server/src/ws.test.ts.kit",
         "plugins/memory/edits/apps/server/src/ws.test.ts.kit",
         "plugins/bot/edits/apps/server/src/ws.test.ts.kit",
-        "plugins/group-chat/edits/apps/server/src/ws.test.ts.kit"
+        "plugins/group-chat/edits/apps/server/src/ws.test.ts.kit",
+        "plugins/cleanup-hub/edits/apps/server/src/ws.test.ts.kit"
       ]
     },
     "apps/server/src/ws.ts": {
@@ -367,7 +372,8 @@
         "plugins/memory/edits/apps/server/src/ws.ts.kit",
         "plugins/bot/edits/apps/server/src/ws.ts.kit",
         "plugins/group-chat/edits/apps/server/src/ws.ts.kit",
-        "plugins/_shared/edits/apps/server/src/ws.ts.kit"
+        "plugins/_shared/edits/apps/server/src/ws.ts.kit",
+        "plugins/cleanup-hub/edits/apps/server/src/ws.ts.kit"
       ]
     },
     "apps/web/src/closedViewStore.ts": {
@@ -626,7 +632,7 @@
       "source": "plugins/devlog/files/apps/web/src/components/pivot/projectDevlogTarget.ts"
     },
     "apps/web/src/components/pivot/usePivotAction.ts": {
-      "when": "memory|bot",
+      "when": "memory|bot|cleanup-hub",
       "source": "plugins/_shared/files/apps/web/src/components/pivot/usePivotAction.ts"
     },
     "apps/web/src/components/pivot/usePivotCentralSkills.ts": {
@@ -675,7 +681,8 @@
     "apps/web/src/components/sidebar/SidebarChrome.tsx": {
       "edits": [
         "plugins/memory/edits/apps/web/src/components/sidebar/SidebarChrome.tsx.kit",
-        "plugins/code-hub/edits/apps/web/src/components/sidebar/SidebarChrome.tsx.kit"
+        "plugins/code-hub/edits/apps/web/src/components/sidebar/SidebarChrome.tsx.kit",
+        "plugins/cleanup-hub/edits/apps/web/src/components/sidebar/SidebarChrome.tsx.kit"
       ]
     },
     "apps/web/src/components/sidebar/SidebarDeviceTreeHeaders.tsx": {
@@ -708,7 +715,8 @@
         "plugins/devlog/edits/apps/web/src/components/sidebar/mainAppLocation.ts.kit",
         "plugins/group-chat/edits/apps/web/src/components/sidebar/mainAppLocation.ts.kit",
         "plugins/memory/edits/apps/web/src/components/sidebar/mainAppLocation.ts.kit",
-        "plugins/bot/edits/apps/web/src/components/sidebar/mainAppLocation.ts.kit"
+        "plugins/bot/edits/apps/web/src/components/sidebar/mainAppLocation.ts.kit",
+        "plugins/cleanup-hub/edits/apps/web/src/components/sidebar/mainAppLocation.ts.kit"
       ]
     },
     "apps/web/src/components/sidebar/sidebarDeviceTree.test.ts": {
@@ -797,7 +805,8 @@
         "plugins/memory/edits/apps/web/src/routeTree.gen.ts.kit",
         "plugins/group-chat/edits/apps/web/src/routeTree.gen.ts.kit",
         "plugins/code-hub/edits/apps/web/src/routeTree.gen.ts.kit",
-        "plugins/bot/edits/apps/web/src/routeTree.gen.ts.kit"
+        "plugins/bot/edits/apps/web/src/routeTree.gen.ts.kit",
+        "plugins/cleanup-hub/edits/apps/web/src/routeTree.gen.ts.kit"
       ]
     },
     "apps/web/src/routes/_chat.assistant.tsx": {
@@ -852,7 +861,7 @@
       ]
     },
     "packages/client-runtime/src/state/pivot.ts": {
-      "when": "smart-router|devlog|memory|bot|group-chat",
+      "when": "smart-router|devlog|memory|bot|group-chat|cleanup-hub",
       "source": "plugins/_shared/files/packages/client-runtime/src/state/pivot.ts"
     },
     "packages/client-runtime/src/state/server.ts": {
@@ -881,13 +890,15 @@
         "plugins/smart-router/edits/packages/contracts/src/clientRpcPermissions.ts.kit",
         "plugins/devlog/edits/packages/contracts/src/clientRpcPermissions.ts.kit",
         "plugins/bot/edits/packages/contracts/src/clientRpcPermissions.ts.kit",
-        "plugins/group-chat/edits/packages/contracts/src/clientRpcPermissions.ts.kit"
+        "plugins/group-chat/edits/packages/contracts/src/clientRpcPermissions.ts.kit",
+        "plugins/cleanup-hub/edits/packages/contracts/src/clientRpcPermissions.ts.kit"
       ]
     },
     "packages/contracts/src/index.ts": {
       "edits": [
         "plugins/_shared/edits/packages/contracts/src/index.ts.kit",
-        "plugins/group-chat/edits/packages/contracts/src/index.ts.kit"
+        "plugins/group-chat/edits/packages/contracts/src/index.ts.kit",
+        "plugins/cleanup-hub/edits/packages/contracts/src/index.ts.kit"
       ]
     },
     "packages/contracts/src/model.ts": {
@@ -912,11 +923,11 @@
       "source": "plugins/_shared/files/packages/contracts/src/pivotMemorySkills.ts"
     },
     "packages/contracts/src/pivotRouterEval.ts": {
-      "when": "smart-router|memory|bot|devlog",
+      "when": "smart-router|memory|bot|devlog|cleanup-hub",
       "source": "plugins/_shared/files/packages/contracts/src/pivotRouterEval.ts"
     },
     "packages/contracts/src/pivotRouting.ts": {
-      "when": "smart-router|memory|bot|devlog",
+      "when": "smart-router|memory|bot|devlog|cleanup-hub",
       "source": "plugins/_shared/files/packages/contracts/src/pivotRouting.ts"
     },
     "packages/contracts/src/rpc.ts": {
@@ -925,7 +936,8 @@
         "plugins/devlog/edits/packages/contracts/src/rpc.ts.kit",
         "plugins/memory/edits/packages/contracts/src/rpc.ts.kit",
         "plugins/bot/edits/packages/contracts/src/rpc.ts.kit",
-        "plugins/group-chat/edits/packages/contracts/src/rpc.ts.kit"
+        "plugins/group-chat/edits/packages/contracts/src/rpc.ts.kit",
+        "plugins/cleanup-hub/edits/packages/contracts/src/rpc.ts.kit"
       ]
     },
     "packages/contracts/src/settings.ts": {
@@ -980,7 +992,8 @@
     },
     "apps/web/src/i18n/translations/zh.json": {
       "edits": [
-        "plugins/_shared/edits/apps/web/src/i18n/translations/zh.json.kit"
+        "plugins/_shared/edits/apps/web/src/i18n/translations/zh.json.kit",
+        "plugins/cleanup-hub/edits/apps/web/src/i18n/translations/zh.json.kit"
       ]
     },
     "apps/web/src/state/server.ts": {
@@ -1002,8 +1015,105 @@
         "plugins/devlog/edits/apps/server/integration/wireTransferBenchmark.integration.test.ts.kit",
         "plugins/group-chat/edits/apps/server/integration/wireTransferBenchmark.integration.test.ts.kit",
         "plugins/memory/edits/apps/server/integration/wireTransferBenchmark.integration.test.ts.kit",
-        "plugins/smart-router/edits/apps/server/integration/wireTransferBenchmark.integration.test.ts.kit"
+        "plugins/smart-router/edits/apps/server/integration/wireTransferBenchmark.integration.test.ts.kit",
+        "plugins/cleanup-hub/edits/apps/server/integration/wireTransferBenchmark.integration.test.ts.kit"
       ]
+    },
+    "apps/server/src/orchestration-v2/ProviderSessionManager.ts": {
+      "edits": [
+        "plugins/cleanup-hub/edits/apps/server/src/orchestration-v2/ProviderSessionManager.ts.kit"
+      ]
+    },
+    "apps/server/src/pivot/PivotArtifactCleanupService.test.ts": {
+      "when": "cleanup-hub",
+      "source": "plugins/cleanup-hub/files/apps/server/src/pivot/PivotArtifactCleanupService.test.ts"
+    },
+    "apps/server/src/pivot/PivotArtifactCleanupService.ts": {
+      "when": "cleanup-hub",
+      "source": "plugins/cleanup-hub/files/apps/server/src/pivot/PivotArtifactCleanupService.ts"
+    },
+    "apps/server/src/pivot/PivotArtifactLedgerStore.ts": {
+      "when": "cleanup-hub",
+      "source": "plugins/cleanup-hub/files/apps/server/src/pivot/PivotArtifactLedgerStore.ts"
+    },
+    "apps/server/src/pivot/PivotArtifactSafetyGuard.test.ts": {
+      "when": "cleanup-hub",
+      "source": "plugins/cleanup-hub/files/apps/server/src/pivot/PivotArtifactSafetyGuard.test.ts"
+    },
+    "apps/server/src/pivot/PivotArtifactSafetyGuard.ts": {
+      "when": "cleanup-hub",
+      "source": "plugins/cleanup-hub/files/apps/server/src/pivot/PivotArtifactSafetyGuard.ts"
+    },
+    "apps/server/src/pivot/PivotArtifactTriageService.ts": {
+      "when": "cleanup-hub",
+      "source": "plugins/cleanup-hub/files/apps/server/src/pivot/PivotArtifactTriageService.ts"
+    },
+    "apps/server/src/pivot/PivotCacheScanner.test.ts": {
+      "when": "cleanup-hub",
+      "source": "plugins/cleanup-hub/files/apps/server/src/pivot/PivotCacheScanner.test.ts"
+    },
+    "apps/server/src/pivot/PivotCacheScanner.ts": {
+      "when": "cleanup-hub",
+      "source": "plugins/cleanup-hub/files/apps/server/src/pivot/PivotCacheScanner.ts"
+    },
+    "apps/server/src/pivot/PivotExternalSessionScanner.test.ts": {
+      "when": "cleanup-hub",
+      "source": "plugins/cleanup-hub/files/apps/server/src/pivot/PivotExternalSessionScanner.test.ts"
+    },
+    "apps/server/src/pivot/PivotExternalSessionScanner.ts": {
+      "when": "cleanup-hub",
+      "source": "plugins/cleanup-hub/files/apps/server/src/pivot/PivotExternalSessionScanner.ts"
+    },
+    "apps/server/src/pivot/PivotSessionScratch.ts": {
+      "when": "cleanup-hub",
+      "source": "plugins/cleanup-hub/files/apps/server/src/pivot/PivotSessionScratch.ts"
+    },
+    "apps/server/src/pivot/migrations/009_PivotArtifactCleanup.ts": {
+      "when": "cleanup-hub",
+      "source": "plugins/cleanup-hub/files/apps/server/src/pivot/migrations/009_PivotArtifactCleanup.ts"
+    },
+    "apps/web/src/components/chat/ModelPickerContent.tsx": {
+      "edits": [
+        "plugins/provider-panel/edits/apps/web/src/components/chat/ModelPickerContent.tsx.kit"
+      ]
+    },
+    "apps/web/src/components/chat/ProviderModelPicker.composition.browser.test.tsx": {
+      "edits": [
+        "plugins/provider-panel/edits/apps/web/src/components/chat/ProviderModelPicker.composition.browser.test.tsx.kit"
+      ]
+    },
+    "apps/web/src/components/pivot/ArtifactCleanupConfigTab.tsx": {
+      "when": "cleanup-hub",
+      "source": "plugins/cleanup-hub/files/apps/web/src/components/pivot/ArtifactCleanupConfigTab.tsx"
+    },
+    "apps/web/src/components/pivot/ArtifactCleanupHubPage.tsx": {
+      "when": "cleanup-hub",
+      "source": "plugins/cleanup-hub/files/apps/web/src/components/pivot/ArtifactCleanupHubPage.tsx"
+    },
+    "apps/web/src/components/pivot/ArtifactCleanupOverviewTab.tsx": {
+      "when": "cleanup-hub",
+      "source": "plugins/cleanup-hub/files/apps/web/src/components/pivot/ArtifactCleanupOverviewTab.tsx"
+    },
+    "apps/web/src/components/pivot/ArtifactQuarantineTab.tsx": {
+      "when": "cleanup-hub",
+      "source": "plugins/cleanup-hub/files/apps/web/src/components/pivot/ArtifactQuarantineTab.tsx"
+    },
+    "apps/web/src/components/pivot/ArtifactReviewQueueTab.tsx": {
+      "when": "cleanup-hub",
+      "source": "plugins/cleanup-hub/files/apps/web/src/components/pivot/ArtifactReviewQueueTab.tsx"
+    },
+    "apps/web/src/components/settings/SettingsPanels.tsx": {
+      "edits": [
+        "plugins/cleanup-hub/edits/apps/web/src/components/settings/SettingsPanels.tsx.kit"
+      ]
+    },
+    "apps/web/src/routes/_chat.cleanup-hub.tsx": {
+      "when": "cleanup-hub",
+      "source": "plugins/cleanup-hub/files/apps/web/src/routes/_chat.cleanup-hub.tsx"
+    },
+    "packages/contracts/src/pivotArtifactCleanup.ts": {
+      "when": "cleanup-hub",
+      "source": "plugins/cleanup-hub/files/packages/contracts/src/pivotArtifactCleanup.ts"
     }
   }
 }

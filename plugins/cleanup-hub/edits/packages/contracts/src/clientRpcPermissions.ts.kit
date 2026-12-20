@@ -1,0 +1,13 @@
+@@ 5 0 5100 cleanup-hub
+  AuthFilesystemReadScope,
+@@ 99 0 5101 cleanup-hub
+  [WS_METHODS.pivotCleanupUpdateConfig]: AuthSettingsWriteScope,
+  [WS_METHODS.pivotCleanupScanNow]: AuthFilesystemReadScope,
+  [WS_METHODS.pivotCleanupApplyActions]: AuthFilesystemWriteScope,
+  [WS_METHODS.pivotCleanupRunTier1]: AuthFilesystemWriteScope,
+  [WS_METHODS.pivotCleanupRestoreQuarantine]: AuthFilesystemWriteScope,
+  [WS_METHODS.pivotCleanupPurgeQuarantine]: AuthFilesystemWriteScope,
+  [WS_METHODS.pivotCleanupBenchmarkModels]: AuthOrchestrationOperateScope,
+  [WS_METHODS.pivotCleanupAskProjectAgent]: AuthOrchestrationOperateScope,
+@@ 5 0 5102 cleanup-hub&!memory
+  AuthFilesystemWriteScope,

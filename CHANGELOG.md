@@ -1,3 +1,34 @@
+# v0.1.7 · T3 Code v0.1.16
+
+## Cleanup Hub · 清理中心
+
+A trace file, a backup and a client delivery can all look temporary. Open **Cleanup Hub → Scan Projects** to see which request produced a file, when it was last modified and why it was flagged. **Ask Project Agent** can check code references and recent commits. Pin a file to keep it.
+
+- **Preview** leaves project files in place. Scheduled sweeps default to preview.
+- **Quarantine** moves files out of the project. Restore them before expiry, 7 days by default. A name conflict preserves both copies.
+- **Cache deletion and purge are permanent.** Quarantined files still occupy space. Check inactive projects first and verify the rebuild command before deleting a cache directory.
+
+[Cleanup walkthrough](https://github.com/mnsgdhr/t3code-plugins/blob/v0.1.7/plugins/cleanup-hub/README.md) · [Install](https://github.com/mnsgdhr/t3code-plugins/blob/v0.1.7/INSTALL.md) · [Verification](https://github.com/mnsgdhr/t3code-plugins/blob/v0.1.7/docs/verification.md)
+
+临时日志、回滚备份和交付文件可能放在同一个目录里。打开**清理中心 → 扫描项目**，查看文件对应的请求、最近修改时间和判定理由。还拿不准时，点「问项目 Agent」检查代码引用和近期提交。重要文件可以永久固定。
+
+- **试扫预览**保留原文件。定时任务默认只做预演。
+- **隔离区**默认保留文件 7 天。到期前可以还原。原路径已有同名文件时，会另存一份。
+- **删除缓存和彻底清除无法撤销。** 隔离文件仍占磁盘空间。急需腾出空间时，先看闲置项目，确认能重建后再删除缓存目录。
+
+[中文操作示例](https://github.com/mnsgdhr/t3code-plugins/blob/v0.1.7/plugins/cleanup-hub/README.zh-CN.md) · [安装和升级](https://github.com/mnsgdhr/t3code-plugins/blob/v0.1.7/INSTALL.md#中文安装说明)
+
+## Other updates · 其他更新
+
+- Incremental scans reuse prior decisions and limit model triage to six candidates per scan. Git checks now look for nested repositories. The cleanup header accommodates Windows title bars.
+- Provider setup links retain the environment and target instance where available in the model picker, group chat and assistant.
+- 增量扫描复用已有判断，每轮最多选 6 项交给模型初筛。Git 检查覆盖嵌套仓库。清理页面为 Windows 标题栏预留空间。
+- 模型选择器、群聊和助理跳转到服务商设置时，会保留当前环境和可确定的实例。
+
+**Compatibility** · 15 selectable source plugins for T3 Code v0.1.16. Use a fresh checkout or remove the previous selection with its original installer. Scans can read session history and use model quota.
+
+**兼容范围** · 共 15 个可单独安装的源码插件，首次安装需要 T3 Code v0.1.16。升级请使用新副本，或先用原安装器卸载旧版。扫描可能读取会话历史并消耗模型额度。
+
 # v0.1.6 · T3 Code v0.1.16
 
 All 14 source plugins now target [T3 Code v0.1.16](https://github.com/pingdotgg/t3code/releases/tag/v0.1.16). The installer checks the exact upstream commit. This release adapts to thread groups, the new speech controls, service wiring and the upstream session importer. Archived Codex history now uses the fix included in T3 Code.

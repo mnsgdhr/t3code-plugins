@@ -1,21 +1,35 @@
-![t3code-plugins · 14 个可按需安装的非官方源码插件](docs/images/zh-CN/t3code-plugins.svg)
+![t3code-plugins · 15 个可按需安装的非官方源码插件](docs/images/zh-CN/t3code-plugins.svg)
 
 [English](README.md) · [安装说明](INSTALL.md) · [截图与动图](docs/gallery.zh-CN.md) · [与原版的区别](docs/upstream.md#中文对照) · [验证结果](docs/verification.md) · [版本发布](https://github.com/mnsgdhr/t3code-plugins/releases)
 
 **t3code-plugins 是适用于 T3 Code v0.1.16 的非官方源码插件合集**，独立维护，与 T3 Tools, Inc. 无隶属或背书关系。目前为源码预览版，需要本地开发环境。可在 T3 Code 的语言设置中切换简体中文和英文。
 
-**已经在用 T3 Code v0.1.17？** 插件集 v0.1.6 首次安装需要 v0.1.16 源码。请[在新目录中克隆指定版本](#manual-install)，无需回退现有项目。
+**已经在用 T3 Code v0.1.17？** 插件集 v0.1.7 首次安装需要 v0.1.16 源码。请[在新目录中克隆指定版本](#manual-install)，无需回退现有项目。
 
 <a id="pick-a-plugin"></a>
 
-# t3code-plugins · 7 个新增功能，7 个原版增强
+# t3code-plugins · 8 个新增功能，7 个原版增强
 
-**5 个精选插件**　[多 Agent 群聊](#group-chat) · [智能路由](#smart-router) · [结构化侧边栏](#sidebar) · [项目开发日志](#devlog) · [记忆与技能库](#memory) · [其余 9 个插件](#more)
+**6 个精选插件**　[清理中心](#cleanup-hub) · [多 Agent 群聊](#group-chat) · [智能路由](#smart-router) · [结构化侧边栏](#sidebar) · [项目开发日志](#devlog) · [记忆与技能库](#memory) · [其余 9 个插件](#more)
 
-把下面这段话交给你的编程 Agent，或[自己预览改动](#manual-install)。想单独安装其他功能，请先[按任务查找插件 ID](plugins/)，再用它替换下方的 `group-chat`。
+<a id="cleanup-hub"></a>
+
+## 新增 · [清理中心](plugins/cleanup-hub/README.zh-CN.md) · `cleanup-hub`
+
+**Agent 留下的压缩包，是临时备份，还是交付给客户的唯一副本？** 展开文件组，查看占用空间、最近修改时间和关联的用户请求。拿不准时，点「问项目 Agent」，让它结合代码引用和提交记录给出理由。
+
+| 你想做什么 | 清理中心怎么处理 |
+| --- | --- |
+| 先看看能删哪些文件 | 选「试扫预览」，原文件留在原处。 |
+| 清走临时文件，又担心明天还要用 | 移入隔离区，默认保留 **7 天**。同名文件已存在时，还原会另存一份。 |
+| 现在就腾出空间 | 先查闲置项目的 `node_modules`、`.venv` 等缓存。**删除整个目录，跳过隔离区**。请先确认能重建。 |
+
+隔离中的文件仍占磁盘空间。需要保留的文件可以永久固定。[查看完整示例、自动清理规则和恢复步骤 →](plugins/cleanup-hub/README.zh-CN.md)
+
+把下面这段话交给你的编程 Agent，或[自己预览改动](#manual-install)。想单独安装其他功能，请先[按任务查找插件 ID](plugins/)，再用它替换下方的 `cleanup-hub`。
 
 ```text
-请从 https://github.com/mnsgdhr/t3code-plugins 的 v0.1.6 版本只安装 group-chat。
+请从 https://github.com/mnsgdhr/t3code-plugins 的 v0.1.7 版本只安装 cleanup-hub。
 先读 INSTALL.md，在独立的上游 v0.1.16 源码副本里预览、安装并验证，
 最后告诉我怎么打开和卸载。不要动现有应用、真实数据、凭据或模型账号。
 ```
@@ -152,32 +166,32 @@
 
 <a id="manual-install"></a>
 
-## 预览并安装多 Agent 群聊
+## 预览并安装清理中心
 
-准备 Git 和 Node.js 22 或更高版本，在空目录中运行以下命令。预览会列出 `group-chat` 将改动的文件，宿主源码保持原样。
+准备 Git 和 Node.js 22 或更高版本，在空目录中运行以下命令。预览会列出 `cleanup-hub` 将改动的文件，宿主源码保持原样。
 
 ```sh
-git clone --branch v0.1.6 --depth 1 https://github.com/mnsgdhr/t3code-plugins.git
+git clone --branch v0.1.7 --depth 1 https://github.com/mnsgdhr/t3code-plugins.git
 git clone --branch v0.1.16 --depth 1 -c core.autocrlf=false -c core.longpaths=true https://github.com/pingdotgg/t3code.git host
-node t3code-plugins/kit.mjs plan host group-chat
+node t3code-plugins/kit.mjs plan host cleanup-hub
 ```
 
 核对文件清单后再继续。启动本地应用需要 [Vite+](https://viteplus.dev/) 和宿主项目指定的 Node 版本。
 
 ```sh
-node t3code-plugins/kit.mjs install host group-chat
+node t3code-plugins/kit.mjs install host cleanup-hub
 node t3code-plugins/kit.mjs status host
 cd host
 vp i --frozen-lockfile
 vp run dev
 ```
 
-打开终端给出的私密配对链接，进入会话，点击顶部的**群聊**。打开面板即可检查安装结果，发起讨论可能消耗模型额度。
+打开终端给出的私密配对链接，在侧边栏打开**清理中心**。首次预演请用测试项目。扫描可能读取会话记录并消耗模型额度。
 
-如需卸载，先停止开发服务，再在 `host` 目录运行以下命令。已有讨论数据会保留。
+卸载前，请先还原需要的隔离文件。停止开发服务后，在 `host` 目录运行以下命令。
 
 ```sh
-node ../t3code-plugins/kit.mjs remove . group-chat
+node ../t3code-plugins/kit.mjs remove . cleanup-hub
 ```
 
 ## 安装前须知

@@ -1,4 +1,4 @@
-@@ 207 0 151 smart-router|memory|bot|devlog
+@@ 207 0 151 smart-router|memory|bot|devlog|cleanup-hub
 import { LocalRouterRuntimeServiceLive } from "./pivot/LocalRouterRuntimeService.ts";
 @@ 207 0 152 smart-router|bot
 import { RouterEvalStoreLive } from "./pivot/RouterEvalStore.ts";
@@ -15,7 +15,7 @@ import * as PivotAssistantHttp from "./pivot/PivotAssistantHttp.ts";
     PivotAssistantHttp.layer,
 @@ 1005 0 173 desktop-mcp&!group-chat&!bot
   Layer.provide(PivotComputerUseServiceLive),
-@@ 827 0 4003 smart-router|devlog|memory|bot|group-chat
+@@ 827 0 4003 smart-router|devlog|memory|bot|group-chat|cleanup-hub
 // @kit devlog
     Layer.provideMerge(ProjectDevlogServiceLive),
 // @kit *
@@ -28,7 +28,7 @@ import * as PivotAssistantHttp from "./pivot/PivotAssistantHttp.ts";
 // @kit smart-router|bot
     Layer.provideMerge(RouterEvalServiceLive.pipe(Layer.provide(RouterEvalStoreLive))),
 // @kit *
-// @kit smart-router|memory|bot|devlog
+// @kit smart-router|memory|bot|devlog|cleanup-hub
     Layer.provideMerge(LocalRouterRuntimeServiceLive),
 // @kit *
 ).pipe(
