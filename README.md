@@ -4,6 +4,8 @@
 
 **Independent, unofficial source plugins for T3 Code v0.1.16.** No affiliation with or endorsement by T3 Tools, Inc. Early preview for a local source checkout. Choose English or Simplified Chinese in T3 Code’s language settings.
 
+**Already on T3 Code v0.1.17?** The v0.1.6 installer requires v0.1.16 for a first install. [Clone it in a separate folder](#manual-install) and keep your current checkout unchanged.
+
 <a id="pick-a-plugin"></a>
 
 # t3code-plugins · 7 new features and 7 upstream enhancements
