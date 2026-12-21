@@ -20,10 +20,12 @@ url.searchParams.set("title", "[Usage] Plugin feedback");
 url.searchParams.set("body", [
   "### Installed / 已安装", ...plugins.map(id => "- [x] " + id),
   "### Used / 实际使用", ...plugins.map(id => "- [" + (used.includes(id) ? "x" : " ") + "] " + id),
-  "### Confirmation / 确认", "- [x] Personal use / 非开发测试",
+  "### Confirmation / 确认", "- [ ] Personal use / 非开发测试",
 ].join("\n"));
 console.log("Installed / 已安装", plugins.join(", "));
 console.log("Used / 实际使用", used.join(", "));
 console.log("Nothing sent. Submit only for personal use. Your account and choices will be public.");
 console.log("尚未发送。仅供真实用户自愿提交。账号和勾选内容将公开。");
+console.log("For a real install, change the final [ ] to [x] in the draft before submitting.");
+console.log("如为真实安装，请在提交前将草稿最后一项的 [ ] 改为 [x]。");
 console.log(url.href);
