@@ -106,10 +106,14 @@ Only report successful installs and plugins you used to complete real work. Skip
 
 只反馈安装成功的插件。完成过实际任务才算使用。请排除 CI、演示和开发测试。GitHub 会公开账号和选项。统计包含已关闭的反馈，按账号去重。可编辑原反馈更新选项。取消确认勾选后，后续统计会排除该条反馈，公开历史仍会保留。
 
-For a local check, save [usage.mjs](https://github.com/mnsgdhr/t3code-plugins/blob/main/usage.mjs) beside the original kit.mjs if missing. From the parent of both clones, replace group-chat with the installed IDs you actually used, separated by spaces. Omit IDs to report installation alone. The helper runs status and prints a draft link. It sends nothing. Review the draft. For a real install, change the final `[ ]` to `[x]` before submitting. Unconfirmed reports do not count. Agents must never submit on your behalf.
+For a local check, save [usage.mjs](https://github.com/mnsgdhr/t3code-plugins/blob/main/usage.mjs) beside the original `kit.mjs` if missing. Run this command from the parent of both clones. It checks installed files and prints a draft link without sending anything.
 
-如需本机核验，若原安装器目录没有 [usage.mjs](https://github.com/mnsgdhr/t3code-plugins/blob/main/usage.mjs)，将其保存到原 kit.mjs 旁。在两个仓库的共同上级目录执行下方命令。把 group-chat 换成实际用过的插件 ID，多个用空格分隔。省略 ID 仅反馈安装。此命令只在本机核验并生成草稿链接。请自行核对草稿。如为真实安装，请在公开提交前把最后一项的 `[ ]` 改为 `[x]`。未确认的反馈不计入统计。禁止 Agent 代交。
+如需本机核验，若原安装器目录没有 [usage.mjs](https://github.com/mnsgdhr/t3code-plugins/blob/main/usage.mjs)，将其保存到原 `kit.mjs` 旁。在两个仓库的共同上级目录运行以下命令。它会核验安装文件并生成草稿链接，不会发送数据。
 
 ```sh
-node t3code-plugins/usage.mjs host group-chat
+node t3code-plugins/usage.mjs host
 ```
+
+The draft selects installed plugins only. Under **Used**, change `[ ]` to `[x]` only for plugins you actually used. Leave that section unchecked for installation alone. Check **Confirmation** yourself before submitting. Unconfirmed reports do not count. Agents must never submit on your behalf.
+
+草稿只预选已安装的插件。在**实际使用**一栏，仅将用过的插件从 `[ ]` 改为 `[x]`。只反馈安装时请留空。提交前请亲自勾选最后的**确认**项。未确认的反馈不计入统计。禁止 Agent 代交。
