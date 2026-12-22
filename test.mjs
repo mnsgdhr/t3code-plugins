@@ -36,8 +36,11 @@ try {
       const source = readFileSync(join(root, page), "utf8");
       const images = [...source.matchAll(/images\/([a-zA-Z0-9./-]+\.(?:png|gif|svg))/g)];
       if (page === home || page === gallery) {
-        assert.equal(images.filter(([, name]) => name.endsWith(".gif")).length, 5);
-        assert.equal(images.filter(([, name]) => name.endsWith(".png")).length, page === home ? 5 : 9);
+        assert.equal(images.filter(([, name]) => name.endsWith(".gif")).length, 6);
+        assert.equal(images.filter(([, name]) => name.endsWith(".png")).length, page === home ? 6 : 10);
+        for (const ext of ["gif", "png"]) {
+          assert(images.some(([, name]) => name === language + "/cleanup-hub." + ext), page);
+        }
       }
       for (const [, name] of images) {
         assert(name.startsWith(language + "/"), page + " uses " + name);

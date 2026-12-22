@@ -2,7 +2,21 @@
 
 [Home](../README.md) · [中文图集](gallery.zh-CN.md) · [Compare with upstream](upstream.md)
 
-This page stays still. Open a GIF link to watch a demo. The captures use T3 Code v0.1.14’s Chromium component tests with all 14 plugins installed. The Atlas project, provider catalogs, replies, devices and thread rows are fixtures. The group setup and discussion are separate views. The clips use a pointer highlight and edited timing. No paid model calls, external accounts or remote machines were involved.
+This page stays still. Open a GIF link to watch a demo.
+
+## [Cleanup Hub](../plugins/cleanup-hub/)
+
+**New feature**　[GIF](images/en/cleanup-hub.gif)
+
+Scan two logs, move only the 860 KB `render-preview.log` to quarantine, then restore it to its original path. The second log stays in place.
+
+![Two logs in the review queue with separate actions for each file](images/en/cleanup-hub.png)
+
+Recorded in Chromium with only Cleanup Hub installed on T3 Code v0.1.16. The restored test file matched the original byte for byte. We highlighted the pointer and shortened waits.
+
+---
+
+The remaining captures use T3 Code v0.1.14’s Chromium component tests with all 14 plugins installed. The Atlas project, provider catalogs, replies, devices and thread rows are fixtures. The group setup and discussion are separate views. The clips use a pointer highlight and edited timing. No paid model calls, external accounts or remote machines were involved.
 
 ## [Agent Council](../plugins/group-chat/)
 

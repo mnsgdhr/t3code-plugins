@@ -28,6 +28,21 @@
 
 隔离中的文件仍占磁盘空间。需要保留的文件可以永久固定。[查看完整示例、自动清理规则和恢复步骤 →](plugins/cleanup-hub/README.zh-CN.md)
 
+<p align="center">
+  <img src="docs/images/zh-CN/cleanup-hub.gif" alt="扫描项目，在人工复核队列中隔离一份日志，再从 7 天隔离区还原">
+</p>
+
+扫描两份日志，只把 860 KB 的 `render-preview.log` 移入隔离区，再将它还原到原路径。另一份日志留在原处。
+
+<details>
+<summary>静态截图 · 人工复核队列中的两份日志和各自的处理选项</summary>
+
+![人工复核队列中的两份日志和各自的处理选项](docs/images/zh-CN/cleanup-hub.png)
+
+在原版 T3 Code v0.1.16 上仅安装清理中心，用 Chromium 操作测试项目。还原后的文件与原文件逐字节一致。动图加了指针提示，缩短了等待时间。
+
+</details>
+
 把下面这段话交给你的编程 Agent，或[自己预览改动](#manual-install)。想单独安装其他功能，请先[按任务查找插件 ID](plugins/)，再用它替换下方的 `cleanup-hub`。
 
 ```text

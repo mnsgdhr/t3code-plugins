@@ -28,6 +28,21 @@ Tried a plugin? [Report installs and real use](https://github.com/mnsgdhr/t3code
 
 Quarantined files still take up space. Pin files you want to keep. [Walk through a cleanup, automatic sweeps and recovery →](plugins/cleanup-hub/)
 
+<p align="center">
+  <img src="docs/images/en/cleanup-hub.gif" alt="Scan a project, quarantine one log from the review queue and restore it from quarantine">
+</p>
+
+Scan two logs, move only the 860 KB `render-preview.log` to quarantine, then restore it to its original path. The second log stays in place.
+
+<details>
+<summary>Screenshot · Two logs in the review queue with separate actions for each file</summary>
+
+![Two logs in the review queue with separate actions for each file](docs/images/en/cleanup-hub.png)
+
+Recorded in Chromium with only Cleanup Hub installed on T3 Code v0.1.16. The restored test file matched the original byte for byte. We highlighted the pointer and shortened waits.
+
+</details>
+
 Give this to your coding agent or [preview the changes yourself](#manual-install). To install a different feature, [find its plugin ID by task](plugins/) and replace `cleanup-hub` in the prompt.
 
 ```text
