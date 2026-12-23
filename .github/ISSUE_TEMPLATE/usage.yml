@@ -7,8 +7,8 @@ body:
       value: |
         Your account and choices will be public. Skip tests and automation. Edit your existing report to update it. We count distinct accounts, including closed reports. Uncheck the confirmation to withdraw.
         账号和选项将公开。请勿提交测试或自动化数据。可编辑原反馈更新选项。统计按账号去重，包含已关闭的反馈。取消最后的确认勾选可退出统计。
-        Check installed IDs with `node kit.mjs status host`. Mark a plugin as used only after completing a real task with it. Do not paste logs.
-        先用 `node kit.mjs status host` 核对安装结果。只有用插件完成过实际任务才勾选实际使用。请勿粘贴日志。
+        From the folder containing both clones, check installed IDs with `node t3code-plugins/kit.mjs status host`. Mark a plugin as used only after completing a real task with it. Do not paste logs.
+        在两个仓库的共同上级目录运行 `node t3code-plugins/kit.mjs status host`，核对已安装的插件。只有用插件完成过实际任务才勾选实际使用。请勿粘贴日志。
   - type: checkboxes
     id: installed
     attributes:
