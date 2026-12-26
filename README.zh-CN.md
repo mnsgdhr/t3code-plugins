@@ -1,10 +1,10 @@
 ![t3code-plugins · 15 个可按需安装的非官方源码插件](docs/images/zh-CN/t3code-plugins.svg)
 
-[English](README.md) · [安装说明](INSTALL.md) · [截图与动图](docs/gallery.zh-CN.md) · [与原版的区别](docs/upstream.md#中文对照) · [验证结果](docs/verification.md) · [版本发布](https://github.com/mnsgdhr/t3code-plugins/releases)
+[English](README.md) · [按任务选插件](plugins/) · [安装说明](INSTALL.md) · [截图与动图](docs/gallery.zh-CN.md) · [与原版的区别](docs/upstream.md#中文对照) · [验证结果](docs/verification.md) · [版本发布](https://github.com/mnsgdhr/t3code-plugins/releases)
 
 **t3code-plugins 是适用于 T3 Code v0.1.16 的非官方源码插件合集**，独立维护，与 T3 Tools, Inc. 无隶属或背书关系。目前为源码预览版，需要本地开发环境。可在 T3 Code 的语言设置中切换简体中文和英文。
 
-**已经在用 T3 Code v0.1.17？** 插件集 v0.1.7 首次安装需要 v0.1.16 源码。请[在新目录中克隆指定版本](#manual-install)，无需回退现有项目。
+**已经在用 T3 Code v0.1.17 或更高版本？** 插件集 v0.1.7 首次安装需要 v0.1.16 源码。请[在新目录中克隆指定版本](#manual-install)，无需回退现有项目。
 
 <a id="pick-a-plugin"></a>
 

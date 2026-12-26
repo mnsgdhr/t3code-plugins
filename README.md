@@ -1,10 +1,10 @@
 ![t3code-plugins. Pick a feature. Ask your agent to install it.](docs/images/en/t3code-plugins.svg)
 
-[简体中文](README.zh-CN.md) · [Install with an agent](INSTALL.md) · [Gallery](docs/gallery.md) · [What’s new vs upstream?](docs/upstream.md) · [Verification](docs/verification.md) · [Release notes](https://github.com/mnsgdhr/t3code-plugins/releases)
+[简体中文](README.zh-CN.md) · [Find a plugin by task](plugins/) · [Install with an agent](INSTALL.md) · [Gallery](docs/gallery.md) · [What’s new vs upstream?](docs/upstream.md) · [Verification](docs/verification.md) · [Release notes](https://github.com/mnsgdhr/t3code-plugins/releases)
 
 **Independent, unofficial source plugins for T3 Code v0.1.16.** No affiliation with or endorsement by T3 Tools, Inc. Early preview for a local source checkout. Choose English or Simplified Chinese in T3 Code’s language settings.
 
-**Already on T3 Code v0.1.17?** The v0.1.7 installer requires v0.1.16 for a first install. [Clone it in a separate folder](#manual-install) and keep your current checkout unchanged.
+**Already on T3 Code v0.1.17 or later?** The v0.1.7 installer requires v0.1.16 for a first install. [Clone it in a separate folder](#manual-install) and keep your current checkout unchanged.
 
 <a id="pick-a-plugin"></a>
 
