@@ -124,6 +124,17 @@ try {
   run("remove", ...ids);
   clean();
   console.log("OK composition, conflicts and complete removal");
+  const other = join(dir, "other-host");
+  git("init", "-q", other);
+  git("-C", other, "-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+    "commit", "--no-gpg-sign", "--allow-empty", "-q", "-m", "unrelated root");
+  assert.throws(() => invoke("install", other, "sidebar"), (error) => {
+    assert.match(error.stderr, /First install requires T3 Code v0\.1\.16/);
+    assert.match(error.stderr, /首次安装需要/);
+    assert.match(error.stderr, /git clone --branch v0\.1\.16/);
+    return true;
+  });
+  assert.equal(git("-C", other, "status", "--porcelain"), "");
 } finally {
   rmSync(dir, { recursive: true, force: true });
 }

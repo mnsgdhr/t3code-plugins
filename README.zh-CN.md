@@ -4,7 +4,7 @@
 
 **t3code-plugins 是适用于 T3 Code v0.1.16 的非官方源码插件合集**，独立维护，与 T3 Tools, Inc. 无隶属或背书关系。目前为源码预览版，需要本地开发环境。可在 T3 Code 的语言设置中切换简体中文和英文。
 
-**已经在用 T3 Code v0.1.17 或更高版本？** 插件集 v0.1.7 首次安装需要 v0.1.16 源码。请[在新目录中克隆指定版本](#manual-install)，无需回退现有项目。
+**已经在用 T3 Code v0.1.17 或更高版本？** 插件集 v0.1.8 首次安装需要 v0.1.16 源码。请[在新目录中克隆指定版本](#manual-install)，无需回退现有项目。
 
 <a id="pick-a-plugin"></a>
 
@@ -46,7 +46,7 @@
 把下面这段话交给你的编程 Agent，或[自己预览改动](#manual-install)。想单独安装其他功能，请先[按任务查找插件 ID](plugins/)，再用它替换下方的 `cleanup-hub`。
 
 ```text
-请从 https://github.com/mnsgdhr/t3code-plugins 的 v0.1.7 版本只安装 cleanup-hub。
+请从 https://github.com/mnsgdhr/t3code-plugins 的 v0.1.8 版本只安装 cleanup-hub。
 先读 INSTALL.md，在独立的上游 v0.1.16 源码副本里预览、安装并验证，
 最后告诉我怎么打开和卸载。不要动现有应用、真实数据、凭据或模型账号。
 ```
@@ -188,7 +188,7 @@
 准备 Git 和 Node.js 22 或更高版本，在空目录中运行以下命令。预览会列出 `cleanup-hub` 将改动的文件，宿主源码保持原样。
 
 ```sh
-git clone --branch v0.1.7 --depth 1 https://github.com/mnsgdhr/t3code-plugins.git
+git clone --branch v0.1.8 --depth 1 https://github.com/mnsgdhr/t3code-plugins.git
 git clone --branch v0.1.16 --depth 1 -c core.autocrlf=false -c core.longpaths=true https://github.com/pingdotgg/t3code.git host
 node t3code-plugins/kit.mjs plan host cleanup-hub
 ```

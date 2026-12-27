@@ -8,6 +8,8 @@ Refresh external coding sessions on connect and every two minutes while visible.
 
 T3 Code v0.1.16 already has an [external session importer](https://github.com/pingdotgg/t3code/blob/v0.1.16/apps/server/src/project/AgentSessionImporter.ts). Refresh on connection and every two minutes while visible. Scheduled polling is opt-in, even with the tree installed.
 
+After a Codex rewind, the importer counts the thread once and selects the rewound transcript, even if both files have the same modification time. Older copies no longer use extra import slots.
+
 ## Try it
 
 Install on a development server. With project snapshots ready, open an existing project that has local provider history. Update that session externally and look for new messages after the next refresh. Pairs with sidebar for manual controls.
@@ -18,7 +20,7 @@ Opt-in background reads across eligible connected projects. Imported history per
 
 ## Ask your agent
 
-> Follow [INSTALL.md](../../INSTALL.md) from mnsgdhr/t3code-plugins at v0.1.7. Install only `session-sync` in a separate v0.1.16 source checkout. Show me the diff and the verification result. Leave accounts, real data and OS permissions untouched.
+> Follow [INSTALL.md](../../INSTALL.md) from mnsgdhr/t3code-plugins at v0.1.8. Install only `session-sync` in a separate v0.1.16 source checkout. Show me the diff and the verification result. Leave accounts, real data and OS permissions untouched.
 
 From the plugin repository, preview the changes. These commands assume the adjacent `host` checkout from the [installation guide](../../INSTALL.md).
 

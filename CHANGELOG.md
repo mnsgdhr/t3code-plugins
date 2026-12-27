@@ -1,3 +1,17 @@
+# v0.1.8 · T3 Code v0.1.16
+
+## Codex session import · Codex 会话导入
+
+**Sidebar and Session Sync** now count a rewound Codex thread once. An older transcript no longer takes another slot in the 100-thread import. If the timestamps match, the importer uses the rewound transcript. This adapts [upstream #60071](https://github.com/pingdotgg/t3code/pull/60071) for T3 Code v0.1.16.
+
+**Compatibility** · Install these 15 source plugins on a separate T3 Code **v0.1.16** checkout. On v0.1.17 or v0.1.18, the installer stops before writing files and prints a clone command. To upgrade, use a fresh checkout or remove the previous selection with its original installer.
+
+**结构化侧边栏和会话同步**现在只统计一次回退过的 Codex 会话。旧记录不会再占用 100 个导入名额中的另一个。两份文件修改时间相同时，导入器选用回退后的记录。
+
+**兼容范围** · 15 个源码插件仍需安装在单独的 T3 Code **v0.1.16** 副本中。遇到 v0.1.17 或 v0.1.18 时，安装器会在写入前停止，并提示如何克隆兼容版本。升级时请使用新副本，或用原版本的安装器卸载旧插件。
+
+[Install](https://github.com/mnsgdhr/t3code-plugins/blob/v0.1.8/INSTALL.md) · [中文安装说明](https://github.com/mnsgdhr/t3code-plugins/blob/v0.1.8/INSTALL.md#中文安装说明) · [Verification](https://github.com/mnsgdhr/t3code-plugins/blob/v0.1.8/docs/verification.md)
+
 # v0.1.7 · T3 Code v0.1.16
 
 ## Cleanup Hub · 清理中心

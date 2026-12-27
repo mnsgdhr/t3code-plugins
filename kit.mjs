@@ -21,7 +21,7 @@ const guard = (ok, message) => {
 };
 const lockName = ".t3code-plugins.json";
 const legacyLockName = ".pivot-kit.json";
-const lockVersion = "0.1.7";
+const lockVersion = "0.1.8";
 
 function active(condition, ids) {
   return (
@@ -136,6 +136,13 @@ function run() {
     Object.keys(previous.files).every((file) => Object.hasOwn(spec.files, file)),
     "Unexpected path in lock file",
   );
+  if (!lock)
+    guard(
+      git("rev-parse", "HEAD").trim() === spec.base,
+      "First install requires T3 Code v0.1.16. Keep your checkout and clone a separate copy.\n" +
+        "首次安装需要 T3 Code v0.1.16。请保留当前项目，在空目录中执行以下命令。\n" +
+        "git clone --branch v0.1.16 --depth 1 -c core.autocrlf=false -c core.longpaths=true https://github.com/pingdotgg/t3code.git host",
+    );
   guard(git("merge-base", "--is-ancestor", spec.base, "HEAD") === "", "Incompatible checkout");
   const after = new Set(command === "set" ? [] : before);
   for (const id of args) command === "remove" ? after.delete(id) : after.add(id);
@@ -143,11 +150,6 @@ function run() {
     git("rev-parse", "--verify", spec.base + "^{commit}").trim() === spec.base,
     "Missing upstream v0.1.16",
   );
-  if (!lock)
-    guard(
-      git("rev-parse", "HEAD").trim() === spec.base,
-      "Use a clean checkout at upstream v0.1.16",
-    );
   const files = {};
   const writes = [];
   const conflicts = [];

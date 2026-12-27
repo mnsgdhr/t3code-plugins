@@ -4,7 +4,7 @@
 
 **Independent, unofficial source plugins for T3 Code v0.1.16.** No affiliation with or endorsement by T3 Tools, Inc. Early preview for a local source checkout. Choose English or Simplified Chinese in T3 Code’s language settings.
 
-**Already on T3 Code v0.1.17 or later?** The v0.1.7 installer requires v0.1.16 for a first install. [Clone it in a separate folder](#manual-install) and keep your current checkout unchanged.
+**Already on T3 Code v0.1.17 or later?** The v0.1.8 installer requires v0.1.16 for a first install. [Clone it in a separate folder](#manual-install) and keep your current checkout unchanged.
 
 <a id="pick-a-plugin"></a>
 
@@ -46,7 +46,7 @@ Recorded in Chromium with only Cleanup Hub installed on T3 Code v0.1.16. The res
 Give this to your coding agent or [preview the changes yourself](#manual-install). To install a different feature, [find its plugin ID by task](plugins/) and replace `cleanup-hub` in the prompt.
 
 ```text
-Install only cleanup-hub from https://github.com/mnsgdhr/t3code-plugins at v0.1.7.
+Install only cleanup-hub from https://github.com/mnsgdhr/t3code-plugins at v0.1.8.
 Read INSTALL.md, use a separate upstream v0.1.16 source checkout, preview
 the changes, install, verify and tell me how to start it and undo it.
 Leave my installed app, data, credentials and provider accounts alone.
@@ -189,7 +189,7 @@ Filter by Payments and project knowledge, then switch to Deploy.
 Start in an empty directory with Git and Node.js 22 or newer. The preview lists the files that `cleanup-hub` would change. It leaves the host checkout untouched.
 
 ```sh
-git clone --branch v0.1.7 --depth 1 https://github.com/mnsgdhr/t3code-plugins.git
+git clone --branch v0.1.8 --depth 1 https://github.com/mnsgdhr/t3code-plugins.git
 git clone --branch v0.1.16 --depth 1 -c core.autocrlf=false -c core.longpaths=true https://github.com/pingdotgg/t3code.git host
 node t3code-plugins/kit.mjs plan host cleanup-hub
 ```

@@ -12,6 +12,8 @@ Browse Device → Agent → Project → Thread. Hide branches and bring them bac
 
 T3 Code v0.1.16 already has [project grouping](https://github.com/pingdotgg/t3code/blob/v0.1.16/apps/web/src/sidebarProjectGrouping.ts). Browse a Device → Agent → Project → Thread tree, hide and restore branches, and sync a selected scope manually.
 
+After a Codex rewind, the importer counts the thread once and selects the rewound transcript, even if both files have the same modification time. Older copies no longer use extra import slots.
+
 ## Try it
 
 Click the tree switch above the thread list. Expand a device and agent, collapse a project, then try Show hidden items. The normal list stays the initial view. The refresh action imports selected external sessions on demand. Add session-sync only for background imports.
@@ -22,7 +24,7 @@ Visibility is a local preference. Manual imports can copy external agent history
 
 ## Ask your agent
 
-> Follow [INSTALL.md](../../INSTALL.md) from mnsgdhr/t3code-plugins at v0.1.7. Install only `sidebar` in a separate v0.1.16 source checkout. Show me the diff and the verification result. Leave accounts, real data and OS permissions untouched.
+> Follow [INSTALL.md](../../INSTALL.md) from mnsgdhr/t3code-plugins at v0.1.8. Install only `sidebar` in a separate v0.1.16 source checkout. Show me the diff and the verification result. Leave accounts, real data and OS permissions untouched.
 
 From the plugin repository, preview the changes. These commands assume the adjacent `host` checkout from the [installation guide](../../INSTALL.md).
 

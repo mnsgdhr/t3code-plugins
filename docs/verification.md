@@ -1,3 +1,12 @@
+# v0.1.8 · Codex session import
+
+- Reproduced both failures on an unmodified T3 Code v0.1.16 checkout at `64fe9a63cd58b36bf61ef950796c1a2f7fcfcbff` with generated Codex transcripts. A rewind inflated the thread count to 101 and left 99 unique threads in a 100-thread import. Matching file times could select the original transcript.
+- All 50 scanner and importer tests passed in each of three configurations on that checkout. We tested Sidebar alone, Session Sync alone and all 15 plugins together. The combined desktop bundle built successfully. Removal left a clean checkout.
+- The installer tests covered each plugin, composition, conflicts, full removal and rejection of an unrelated Git history. An installation plan on a separate v0.1.18 checkout at `54edf6af83e72fefa86c2977afdd762b9075101c` showed bilingual v0.1.16 instructions and left the tree clean.
+- This release does not install on v0.1.18. The import tests use local fixture data without provider accounts.
+
+在原版 v0.1.16 上复现了重复计数和相同时间戳下选错记录的问题。分别单装侧边栏、单装会话同步和合装全部 15 个插件，每组 50 项扫描与导入测试均通过。合装后桌面构建通过，卸载后工作区干净。v0.1.18 仅验证了安装前拦截和中英文提示。
+
 # v0.1.7 · Cleanup Hub
 
 Tested against a separate T3 Code v0.1.16 checkout at `64fe9a63cd58b36bf61ef950796c1a2f7fcfcbff` with disposable files.

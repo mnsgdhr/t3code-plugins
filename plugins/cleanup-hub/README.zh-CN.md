@@ -39,7 +39,7 @@
 
 ## 单独安装
 
-按[安装说明](../../INSTALL.md#中文安装说明)准备插件 v0.1.7 和 T3 Code v0.1.16。先从两个仓库的共同上级目录预览改动。
+按[安装说明](../../INSTALL.md#中文安装说明)准备插件 v0.1.8 和 T3 Code v0.1.16。先从两个仓库的共同上级目录预览改动。
 
 ```sh
 node t3code-plugins/kit.mjs plan host cleanup-hub

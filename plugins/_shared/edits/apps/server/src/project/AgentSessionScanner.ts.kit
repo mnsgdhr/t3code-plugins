@@ -3,6 +3,16 @@ const MAX_IMPORTED_MESSAGES = 1000;
 @@ 94 0 121 sidebar|session-sync
 const CANDIDATES_CACHE_TTL_MS = 5_000;
 const FUTURE_MTIME_TOLERANCE_MS = 5 * 60 * 1000;
+@@ 204 0 1501 sidebar|session-sync
+const codexThreadId = (filePath: string) => CODEX_ROLLOUT_ID_PATTERN.exec(filePath)?.[1];
+// Newest first. On an mtime tie the later path wins: Codex rollout paths sort by their
+// start time, and a rewound rollout's `_<rollout ID>` sorts after its original's `.jsonl`.
+const compareTranscriptsNewestFirst = (
+  left: { readonly mtimeMs: number; readonly filePath: string },
+  right: { readonly mtimeMs: number; readonly filePath: string },
+) =>
+  right.mtimeMs - left.mtimeMs ||
+  (left.filePath < right.filePath ? 1 : left.filePath > right.filePath ? -1 : 0);
 @@ 253 0 122 sidebar|session-sync
 export interface AgentSessionRecentThreadsOptions {
   readonly providerInstanceId?: ProviderInstanceId | undefined;
@@ -116,6 +126,16 @@ function createCodexHistoryWindow() {
                       : source === "codex"
                         ? codexHistory.droppedMessageCount()
                         : 0,
+@@ 1825 1 1502 sidebar|session-sync
+          const threadId = codexThreadId(transcript.filePath);
+@@ 1945 1 1503 sidebar|session-sync
+      threadCount:
+        source === "codex"
+          ? new Set(group.transcripts.map(({ filePath }) => codexThreadId(filePath) ?? filePath))
+              .size
+          : group.transcripts.length,
+@@ 2098 4 1504 sidebar|session-sync
+      transcriptCandidates.sort(compareTranscriptsNewestFirst);
 @@ 2127 0 129 sidebar|session-sync
   let cachedCandidatesAtMs: number | null = null;
 @@ 2130 0 130 sidebar|session-sync
@@ -148,6 +168,19 @@ function createCodexHistoryWindow() {
       }
 @@ 2313 1 137 sidebar|session-sync
           transcript.mtimeMs > nowMs + FUTURE_MTIME_TOLERANCE_MS
+@@ 2324 6 1505 sidebar|session-sync
+    eligibleTranscripts.sort((left, right) =>
+      compareTranscriptsNewestFirst(left.transcript, right.transcript),
+    );
+@@ 2424 0 1506 sidebar|session-sync
+          // A rewind leaves the older rollouts on disk. Keep them for history_base,
+          // but don't spend another import slot on a thread we've already read.
+          if (candidate.source === "codex") {
+            const id = codexThreadId(transcript.filePath);
+            if (id && importedSessions.has(`${candidate.providerInstanceId}\0${id}`)) {
+              return Option.none<AgentSessionRecentThread>();
+            }
+          }
 @@ 2557 1 145 sidebar|session-sync
     options,
   ) => Stream.unwrap(prepareRecentThreads(workspaceRoot, completedSources, options));

@@ -39,7 +39,7 @@ Scans can index local Codex, Antigravity and Pi session records. Incremental sca
 
 ## Install only this plugin
 
-Follow [INSTALL.md](../../INSTALL.md) to prepare plugin release v0.1.7 and T3 Code v0.1.16. Preview from the parent directory of both checkouts.
+Follow [INSTALL.md](../../INSTALL.md) to prepare plugin release v0.1.8 and T3 Code v0.1.16. Preview from the parent directory of both checkouts.
 
 ```sh
 node t3code-plugins/kit.mjs plan host cleanup-hub
