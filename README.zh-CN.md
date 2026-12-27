@@ -1,6 +1,6 @@
 ![t3code-plugins · 15 个可按需安装的非官方源码插件](docs/images/zh-CN/t3code-plugins.svg)
 
-[English](README.md) · [按任务选插件](plugins/) · [安装说明](INSTALL.md) · [截图与动图](docs/gallery.zh-CN.md) · [与原版的区别](docs/upstream.md#中文对照) · [验证结果](docs/verification.md) · [版本发布](https://github.com/mnsgdhr/t3code-plugins/releases)
+[English](README.md) · [按任务选插件](plugins/) · [安装说明](INSTALL.md#中文安装说明) · [截图与动图](docs/gallery.zh-CN.md) · [与原版的区别](docs/upstream.md#中文对照) · [验证结果](docs/verification.md) · [版本发布](https://github.com/mnsgdhr/t3code-plugins/releases)
 
 **t3code-plugins 是适用于 T3 Code v0.1.16 的非官方源码插件合集**，独立维护，与 T3 Tools, Inc. 无隶属或背书关系。目前为源码预览版，需要本地开发环境。可在 T3 Code 的语言设置中切换简体中文和英文。
 
@@ -215,7 +215,7 @@ node ../t3code-plugins/kit.mjs remove . cleanup-hub
 
 - 可以在同一份源码里增装或卸载。部分插件共享组件、类型和 SQLite 迁移。卸载只还原源码，会保留已产生的数据。
 - 目前支持本地源码版 Web 和对应服务端。已安装的桌面二进制、在线托管版及手机原生客户端不能直接加载。
-- 自动同步会导入外部会话，记忆可能进入后续模型请求。Bot 和桌面 MCP 可以执行实际操作。请先阅读[权限说明](INSTALL.md)。
+- 自动同步会导入外部会话，记忆可能进入后续模型请求。Bot 和桌面 MCP 可以执行实际操作。请先阅读[权限说明](INSTALL.md#权限说明)。
 - 截图来自带模拟数据的真实组件测试。中英文页面分别使用对应语言的界面实录。
 
 觉得好用，可以点个 **Star**。如果遇到问题，请附上插件 ID 和最小复现步骤[提交反馈](https://github.com/mnsgdhr/t3code-plugins/issues/new/choose)。

@@ -86,9 +86,11 @@ Removal restores managed source files. It does not erase databases, imported ses
 
 仍在使用 T3 Code v0.1.14 的用户请按 [插件 v0.1.5 安装说明](https://github.com/mnsgdhr/t3code-plugins/blob/v0.1.5/INSTALL.md) 操作。
 
-让 Agent 在空目录按上方命令克隆两个指定版本，替换插件 ID 后先预览文件清单。确认无误，再执行安装命令。增删插件时，回到两个仓库的共同上级目录，只复制[对应操作](#change-or-remove)的命令。安装器只需要 Git 和 Node 22+，运行宿主还需要 Vite+。第一次安装固定为上游 v0.1.16，已有应用无需卸载。保留安装器生成的 `.t3code-plugins.json`，用同一版本的安装器增删插件。从 v0.1.0 至 v0.1.6 升级时，请使用新副本，或先用原版本卸载。遇到本地修改冲突请另外建干净副本，切勿覆盖自己的改动。
+让 Agent 在空目录按[克隆和预览命令](#agent-checklist)克隆两个指定版本，替换插件 ID 后先预览文件清单。确认无误，再执行安装命令。增删插件时，回到两个仓库的共同上级目录，只复制[对应操作](#change-or-remove)的命令。安装器只需要 Git 和 Node 22+，运行宿主还需要 Vite+。第一次安装固定为上游 v0.1.16，已有应用无需卸载。保留安装器生成的 `.t3code-plugins.json`，用同一版本的安装器增删插件。从 v0.1.0 至 v0.1.6 升级时，请使用新副本，或先用原版本卸载。遇到本地修改冲突请另外建干净副本，切勿覆盖自己的改动。
 
 从 `host` 目录执行 `vp i --frozen-lockfile` 和 `vp run dev`，在本机打开终端打印的配对链接，不要分享链接。只需检查构建时，在安装依赖后从 `host/apps/web` 执行 `vp run build`。变更前先停掉自己启动的开发进程。移除插件仅还原源码，不删除导入历史、数据库、下载模型或外部授权。
+
+### 权限说明
 
 [清理中心](plugins/cleanup-hub/README.zh-CN.md)会扫描所选设备的项目和会话历史。模型分析可能向服务商发送项目上下文。定时任务默认预演，手动删除缓存和彻底清除会立即生效，无法撤销。卸载前请还原需要的文件。
 
