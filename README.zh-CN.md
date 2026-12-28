@@ -43,7 +43,7 @@
 
 </details>
 
-把下面这段话交给你的编程 Agent，或[自己预览改动](#manual-install)。想单独安装其他功能，请先[按任务查找插件 ID](plugins/)，再用它替换下方的 `cleanup-hub`。
+复制下面的指令给编程 Agent，或[自己预览改动](#manual-install)。其他精选插件的演示下方也有各自的安装指令。
 
 ```text
 请从 https://github.com/mnsgdhr/t3code-plugins 的 v0.1.8 版本只安装 cleanup-hub。
@@ -68,6 +68,17 @@
 切换成员模型，设置最多 6 轮，再查看示例讨论的上下文。
 
 <details>
+<summary>只安装 group-chat · 复制给编程 Agent</summary>
+
+```text
+请从 https://github.com/mnsgdhr/t3code-plugins 的 v0.1.8 版本只安装 group-chat。
+先读 INSTALL.md，在独立的上游 v0.1.16 源码副本里预览、安装并验证，
+最后告诉我怎么打开和卸载。不要动现有应用、真实数据、凭据或模型账号。
+```
+
+</details>
+
+<details>
 <summary>静态截图 · 三个 Agent 讨论支付回调重试</summary>
 
 ![三个智能体讨论支付回调重试](docs/images/zh-CN/group-chat.png)
@@ -87,6 +98,17 @@
 </p>
 
 调整分档模型和思考强度，再恢复推荐配置。
+
+<details>
+<summary>只安装 smart-router · 复制给编程 Agent</summary>
+
+```text
+请从 https://github.com/mnsgdhr/t3code-plugins 的 v0.1.8 版本只安装 smart-router。
+先读 INSTALL.md，在独立的上游 v0.1.16 源码副本里预览、安装并验证，
+最后告诉我怎么打开和卸载。不要动现有应用、真实数据、凭据或模型账号。
+```
+
+</details>
 
 <details>
 <summary>静态截图 · 路由规则与返工自动升档</summary>
@@ -110,6 +132,17 @@
 依次收起项目、Agent 和设备，再逐层展开。
 
 <details>
+<summary>只安装 sidebar · 复制给编程 Agent</summary>
+
+```text
+请从 https://github.com/mnsgdhr/t3code-plugins 的 v0.1.8 版本只安装 sidebar。
+先读 INSTALL.md，在独立的上游 v0.1.16 源码副本里预览、安装并验证，
+最后告诉我怎么打开和卸载。不要动现有应用、真实数据、凭据或模型账号。
+```
+
+</details>
+
+<details>
 <summary>静态截图 · 两台设备上的项目与会话分支</summary>
 
 ![设备、项目和会话分支](docs/images/zh-CN/sidebar.png)
@@ -131,6 +164,17 @@
 悬停查看回调验证、失败重试和上线三个节点的子任务。
 
 <details>
+<summary>只安装 devlog · 复制给编程 Agent</summary>
+
+```text
+请从 https://github.com/mnsgdhr/t3code-plugins 的 v0.1.8 版本只安装 devlog。
+先读 INSTALL.md，在独立的上游 v0.1.16 源码副本里预览、安装并验证，
+最后告诉我怎么打开和卸载。不要动现有应用、真实数据、凭据或模型账号。
+```
+
+</details>
+
+<details>
 <summary>静态截图 · 结账项目的六个需求节点</summary>
 
 ![结账项目的六个需求节点](docs/images/zh-CN/devlog.png)
@@ -150,6 +194,17 @@
 </p>
 
 用 「支付」标签和项目知识交叉筛选，再切换到 「部署」标签。
+
+<details>
+<summary>只安装 memory · 复制给编程 Agent</summary>
+
+```text
+请从 https://github.com/mnsgdhr/t3code-plugins 的 v0.1.8 版本只安装 memory。
+先读 INSTALL.md，在独立的上游 v0.1.16 源码副本里预览、安装并验证，
+最后告诉我怎么打开和卸载。不要动现有应用、真实数据、凭据或模型账号。
+```
+
+</details>
 
 <details>
 <summary>静态截图 · 记忆详情与升格为技能的入口</summary>

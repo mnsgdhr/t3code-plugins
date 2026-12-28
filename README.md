@@ -43,7 +43,7 @@ Recorded in Chromium with only Cleanup Hub installed on T3 Code v0.1.16. The res
 
 </details>
 
-Give this to your coding agent or [preview the changes yourself](#manual-install). To install a different feature, [find its plugin ID by task](plugins/) and replace `cleanup-hub` in the prompt.
+Copy this prompt to your coding agent or [preview the changes yourself](#manual-install). Each featured demo below has its own install prompt.
 
 ```text
 Install only cleanup-hub from https://github.com/mnsgdhr/t3code-plugins at v0.1.8.
@@ -69,6 +69,18 @@ How would three agents prevent duplicate payments? Give 2–6 agents the same pr
 Switch models, set a six-round limit and inspect the example discussion.
 
 <details>
+<summary>Install only group-chat · Copy the agent prompt</summary>
+
+```text
+Install only group-chat from https://github.com/mnsgdhr/t3code-plugins at v0.1.8.
+Read INSTALL.md, use a separate upstream v0.1.16 source checkout, preview
+the changes, install, verify and tell me how to start it and undo it.
+Leave my installed app, data, credentials and provider accounts alone.
+```
+
+</details>
+
+<details>
 <summary>Screenshot · Three agents review webhook retries</summary>
 
 ![Three agents review webhook retries](docs/images/en/group-chat.png)
@@ -88,6 +100,18 @@ Keep a small model for routine edits and a stronger one for architecture reviews
 </p>
 
 Change a tier’s model and reasoning effort, then restore recommendations.
+
+<details>
+<summary>Install only smart-router · Copy the agent prompt</summary>
+
+```text
+Install only smart-router from https://github.com/mnsgdhr/t3code-plugins at v0.1.8.
+Read INSTALL.md, use a separate upstream v0.1.16 source checkout, preview
+the changes, install, verify and tell me how to start it and undo it.
+Leave my installed app, data, credentials and provider accounts alone.
+```
+
+</details>
 
 <details>
 <summary>Screenshot · Routing rules and automatic escalation</summary>
@@ -111,6 +135,18 @@ T3 Code groups projects by repository or path. This view adds **Device → Agent
 Collapse a project, an agent and a machine, then reopen each level.
 
 <details>
+<summary>Install only sidebar · Copy the agent prompt</summary>
+
+```text
+Install only sidebar from https://github.com/mnsgdhr/t3code-plugins at v0.1.8.
+Read INSTALL.md, use a separate upstream v0.1.16 source checkout, preview
+the changes, install, verify and tell me how to start it and undo it.
+Leave my installed app, data, credentials and provider accounts alone.
+```
+
+</details>
+
+<details>
 <summary>Screenshot · Two machines with project and thread branches</summary>
 
 ![Two machines with project and thread branches](docs/images/en/sidebar.png)
@@ -132,6 +168,18 @@ Follow a checkout feature from its first request to rollout. Group related conve
 Hover over three cards to inspect verification, retries and release steps.
 
 <details>
+<summary>Install only devlog · Copy the agent prompt</summary>
+
+```text
+Install only devlog from https://github.com/mnsgdhr/t3code-plugins at v0.1.8.
+Read INSTALL.md, use a separate upstream v0.1.16 source checkout, preview
+the changes, install, verify and tell me how to start it and undo it.
+Leave my installed app, data, credentials and provider accounts alone.
+```
+
+</details>
+
+<details>
 <summary>Screenshot · Six requirements on a checkout timeline</summary>
 
 ![Six requirements on a checkout timeline](docs/images/en/devlog.png)
@@ -151,6 +199,18 @@ Find the fix for a recurring webhook failure across past threads. Review extract
 </p>
 
 Filter by Payments and project knowledge, then switch to Deploy.
+
+<details>
+<summary>Install only memory · Copy the agent prompt</summary>
+
+```text
+Install only memory from https://github.com/mnsgdhr/t3code-plugins at v0.1.8.
+Read INSTALL.md, use a separate upstream v0.1.16 source checkout, preview
+the changes, install, verify and tell me how to start it and undo it.
+Leave my installed app, data, credentials and provider accounts alone.
+```
+
+</details>
 
 <details>
 <summary>Screenshot · A saved fix with the option to create a skill</summary>
