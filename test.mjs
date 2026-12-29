@@ -50,6 +50,7 @@ try {
   }
   assert.throws(() => run("install", "unknown"));
   assert.throws(() => run("install"));
+  assert.deepEqual(run("status"), { plugins: [], changes: [] });
   const catalog = "apps/web/src/i18n/translations/zh.json";
   const translations = () => JSON.parse(readFileSync(join(dir, catalog), "utf8"));
   const upstream = translations();
@@ -80,7 +81,7 @@ try {
     if (id !== "group-chat") assert(!files.includes("PivotGroupChatRunner.ts"));
     for (const file of plan.changes)
       assert(!readFileSync(join(dir, file), "utf8").includes("// @kit "), file);
-    assert.deepEqual(run("status").changes, []);
+    assert.deepEqual(run("status"), { plugins: [id], changes: [] });
     run("remove", id);
     clean();
     console.log("OK", id);
@@ -122,6 +123,7 @@ try {
   assert.deepEqual(run("install", ...ids).changes, []);
   git("diff", "--check");
   run("remove", ...ids);
+  assert.deepEqual(run("status"), { plugins: [], changes: [] });
   clean();
   console.log("OK composition, conflicts and complete removal");
   const other = join(dir, "other-host");

@@ -248,11 +248,24 @@ git clone --branch v0.1.16 --depth 1 -c core.autocrlf=false -c core.longpaths=tr
 node t3code-plugins/kit.mjs plan host cleanup-hub
 ```
 
-核对文件清单后再继续。启动本地应用需要 [Vite+](https://viteplus.dev/) 和宿主项目指定的 Node 版本。
+核对文件清单后，安装插件并检查结果。
 
 ```sh
 node t3code-plugins/kit.mjs install host cleanup-hub
 node t3code-plugins/kit.mjs status host
+```
+
+首次只安装清理中心时，`status` 应正常退出并显示以下结果。
+
+```json
+{ "plugins": ["cleanup-hub"], "changes": [] }
+```
+
+先看 `plugins` 是否包含 `cleanup-hub`，再看 `changes` 是否为空。未安装任何插件的干净副本也会显示 `"changes": []`。
+
+进入 `host` 目录后，用 [Vite+](https://viteplus.dev/) 启动 T3 Code v0.1.16。它会根据宿主的 `package.json` 选择 Node.js 26.14.0。
+
+```sh
 cd host
 vp i --frozen-lockfile
 vp run dev

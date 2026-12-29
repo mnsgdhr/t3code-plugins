@@ -254,11 +254,24 @@ git clone --branch v0.1.16 --depth 1 -c core.autocrlf=false -c core.longpaths=tr
 node t3code-plugins/kit.mjs plan host cleanup-hub
 ```
 
-Review the list before continuing. To install and start the local app, use [Vite+](https://viteplus.dev/) with the Node version pinned by the host.
+Review the preview, then install and check the result.
 
 ```sh
 node t3code-plugins/kit.mjs install host cleanup-hub
 node t3code-plugins/kit.mjs status host
+```
+
+For this fresh install, `status` should exit successfully and show the following result.
+
+```json
+{ "plugins": ["cleanup-hub"], "changes": [] }
+```
+
+Check both fields. `plugins` lists installed IDs. An empty `changes` means the files match. A clean checkout with no plugins also shows `"changes": []`.
+
+To start T3 Code v0.1.16, run [Vite+](https://viteplus.dev/) inside `host`. It selects Node.js 26.14.0 from the host’s `package.json`.
+
+```sh
 cd host
 vp i --frozen-lockfile
 vp run dev
