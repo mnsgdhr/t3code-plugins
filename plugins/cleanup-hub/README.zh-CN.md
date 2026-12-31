@@ -45,13 +45,16 @@
 node t3code-plugins/kit.mjs plan host cleanup-hub
 ```
 
-确认后安装，再按安装说明启动宿主。远程设备也需要安装并重启对应服务端。
+确认预览中的文件后，在同一目录安装并检查状态。
 
 ```sh
 node t3code-plugins/kit.mjs install host cleanup-hub
+node t3code-plugins/kit.mjs status host
 ```
 
-卸载前，先还原需要的文件，再停止宿主。用同一版本的安装器移除插件源码。
+确认 `plugins` 包含 `cleanup-hub`，且 `changes` 为空，再按安装说明启动宿主。远程设备也需要安装并重启对应服务端。
+
+卸载前，先还原需要的文件，再停止宿主。回到两个仓库的共同上级目录。用同一版本的安装器移除插件源码。
 
 ```sh
 node t3code-plugins/kit.mjs remove host cleanup-hub

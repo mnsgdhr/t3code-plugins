@@ -22,21 +22,23 @@ Reads the thread’s existing plan and tool events. Providers that omit these ma
 
 > Follow [INSTALL.md](../../INSTALL.md) from mnsgdhr/t3code-plugins at v0.1.8. Install only `checklist` in a separate v0.1.16 source checkout. Show me the diff and the verification result. Leave accounts, real data and OS permissions untouched.
 
-From the plugin repository, preview the changes. These commands assume the adjacent `host` checkout from the [installation guide](../../INSTALL.md).
+Follow the [installation guide](../../INSTALL.md#agent-checklist) to clone both repositories. Run these commands from the folder containing `t3code-plugins` and `host`. Preview the changes first.
 
 ```sh
-node kit.mjs plan ../host checklist
+node t3code-plugins/kit.mjs plan host checklist
 ```
 
-Review the preview, then install and check the result. Restart the development app.
+Review the plan. Install and check the result from the same directory.
 
 ```sh
-node kit.mjs install ../host checklist
-node kit.mjs status ../host
+node t3code-plugins/kit.mjs install host checklist
+node t3code-plugins/kit.mjs status host
 ```
 
-To uninstall later, stop the dev server and run this separately.
+Check that `plugins` includes `checklist` and `changes` is empty before starting the development app.
+
+To uninstall, stop the dev server and return to the folder containing both repositories.
 
 ```sh
-node kit.mjs remove ../host checklist
+node t3code-plugins/kit.mjs remove host checklist
 ```

@@ -34,6 +34,20 @@ try {
     const gallery = "docs/gallery" + suffix + ".md";
     for (const page of [home, gallery, ...ids.map((id) => "plugins/" + id + "/" + home)]) {
       const source = readFileSync(join(root, page), "utf8");
+      if (page.startsWith("plugins/")) {
+        const id = page.split("/")[1];
+        const kitFromParent = "node t3code-plugins/kit.mjs";
+        assert.deepEqual(
+          source.match(/^node .*kit\.mjs .+$/gm),
+          [
+            `${kitFromParent} plan host ${id}`,
+            `${kitFromParent} install host ${id}`,
+            `${kitFromParent} status host`,
+            `${kitFromParent} remove host ${id}`,
+          ],
+          page,
+        );
+      }
       const images = [...source.matchAll(/images\/([a-zA-Z0-9./-]+\.(?:png|gif|svg))/g)];
       if (page === home || page === gallery) {
         assert.equal(images.filter(([, name]) => name.endsWith(".gif")).length, 6);

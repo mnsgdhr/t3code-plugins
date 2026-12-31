@@ -45,13 +45,16 @@ Follow [INSTALL.md](../../INSTALL.md) to prepare plugin release v0.1.8 and T3 Co
 node t3code-plugins/kit.mjs plan host cleanup-hub
 ```
 
-Install after reviewing the plan. Follow the host startup instructions. For remote use, install and restart the server on that machine too.
+Review the plan. Install and check the result from the same directory.
 
 ```sh
 node t3code-plugins/kit.mjs install host cleanup-hub
+node t3code-plugins/kit.mjs status host
 ```
 
-Before removal, restore any files you need and stop the host. Use the same installer version to remove the source changes.
+Check that `plugins` includes `cleanup-hub` and `changes` is empty before starting the host. For remote use, install and restart the server on that machine too.
+
+Before removal, restore any files you need and stop the host. Return to the parent directory of both checkouts. Use the same installer version to remove the source changes.
 
 ```sh
 node t3code-plugins/kit.mjs remove host cleanup-hub
