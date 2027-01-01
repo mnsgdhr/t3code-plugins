@@ -279,6 +279,14 @@ vp run dev
 
 Open the private pairing link from your terminal. Open **Cleanup Hub** in the sidebar. Use a disposable project for your first preview. Scans can read session records and use model quota.
 
+**Optional · Check your install locally.** After a successful install, run this from `host` before removing the plugin. It prints a [feedback draft](INSTALL.md#usage-feedback) and sends nothing.
+
+```sh
+node ../t3code-plugins/usage.mjs .
+```
+
+Only installed plugins are preselected. A demo does not count as real use. Submit the draft yourself only if you want to share your GitHub account and choices publicly. Skip development and test installs.
+
 To remove the plugin, stop the dev server and run this from `host`. Restore any quarantined files you need before removal.
 
 ```sh

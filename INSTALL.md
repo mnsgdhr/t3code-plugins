@@ -112,9 +112,17 @@ Only report successful installs and plugins you used to complete real work. Skip
 
 只反馈安装成功的插件。完成过实际任务才算使用。请排除 CI、演示和开发测试。GitHub 会公开账号和选项。统计包含已关闭的反馈，按账号去重。可编辑原反馈更新选项。取消确认勾选后，后续统计会排除该条反馈，公开历史仍会保留。
 
-For a local check, save [usage.mjs](https://github.com/mnsgdhr/t3code-plugins/blob/main/usage.mjs) beside the original `kit.mjs` if missing. Run this command from the parent of both clones. It checks installed files and prints a draft link without sending anything.
+The local check prints a draft link without sending anything. If the original installer lacks [usage.mjs](https://github.com/mnsgdhr/t3code-plugins/blob/main/usage.mjs), save it beside the original `kit.mjs`. Choose **one** command based on your current directory.
 
-如需本机核验，若原安装器目录没有 [usage.mjs](https://github.com/mnsgdhr/t3code-plugins/blob/main/usage.mjs)，将其保存到原 `kit.mjs` 旁。在两个仓库的共同上级目录运行以下命令。它会核验安装文件并生成草稿链接，不会发送数据。
+本机核验只打印草稿链接，不发送数据。若原安装器缺少 [usage.mjs](https://github.com/mnsgdhr/t3code-plugins/blob/main/usage.mjs)，请将它保存到原 `kit.mjs` 旁。根据当前目录**任选一条**命令。
+
+**Inside `host` after startup · 已按首页步骤进入 `host`**
+
+```sh
+node ../t3code-plugins/usage.mjs .
+```
+
+**From the parent of both clones · 在两个仓库的共同上级目录**
 
 ```sh
 node t3code-plugins/usage.mjs host
