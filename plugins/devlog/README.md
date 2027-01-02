@@ -18,6 +18,8 @@ T3 Code v0.1.16 already has [thread management](https://github.com/pingdotgg/t3c
 
 Open Timeline from a project thread. Sync the project, select a card and follow the original thread. Merge duplicates, split an iteration or edit a title. With sidebar installed the project row also has a shortcut.
 
+After sync, open `docs/project-log/CHANGES.md` in the project. In the [sample export](../../docs/examples/devlog/en/CHANGES.md), find `src/webhook.ts` in the table. Follow `REQ-001` and `REQ-002` below it to see why the same file changed for both payment checks and duplicate receipts.
+
 ## Access and limits
 
 Reads project history. Workspace export may write Markdown containing prompts and project details. Review the diff before sharing.

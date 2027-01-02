@@ -165,7 +165,7 @@ Follow a checkout feature from its first request to rollout. Group related conve
   <img src="docs/images/en/devlog.gif" alt="Hover over three cards to inspect verification, retries and release steps.">
 </p>
 
-Hover over three cards to inspect verification, retries and release steps.
+Why did `src/webhook.ts` change twice? [Open the exported Markdown](docs/examples/devlog/en/CHANGES.md) to trace both edits to their requirements. The example uses sample checkout data.
 
 <details>
 <summary>Install only devlog · Copy the agent prompt</summary>

@@ -161,7 +161,7 @@
   <img src="docs/images/zh-CN/devlog.gif" alt="悬停查看回调验证、失败重试和上线三个节点的子任务。">
 </p>
 
-悬停查看回调验证、失败重试和上线三个节点的子任务。
+为什么 `src/webhook.ts` 改了两次？[打开导出的 Markdown](docs/examples/devlog/zh-CN/CHANGES.md)，查出每次修改对应的需求。示例使用模拟的结账数据。
 
 <details>
 <summary>只安装 devlog · 复制给编程 Agent</summary>
